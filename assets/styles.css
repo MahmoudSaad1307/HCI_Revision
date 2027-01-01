@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+}
+
+.en, [dir="ltr"] {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+code, pre, .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.diagram-frame {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid #e2e8f0;
+  cursor: zoom-in;
+  display: inline-block;
+  max-width: 100%;
+}
+
+html.dark .diagram-frame {
+  background-color: #ffffff;
+  border-color: #475569;
+}
+
+.diagram-frame img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.hidden-answer {
+  display: none;
+}
+.hidden-answer.open {
+  display: block;
+}
+
+@media print {
+  header, #search-results-panel, .no-print {
+    display: none !important;
+  }
+}

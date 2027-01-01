@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حل امتحان Final 2024-25 (20/1/2025) — مراجعة HCI</title>
+  <script>
+    if (localStorage.getItem('hci_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
+        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">امتحان 2025</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="relative w-48 sm:w-64">
+          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
+            <div id="search-results-list"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">امتحان 2025</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+<div class="mb-6 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200">امتحان كامل (3 من 3 صفحات)</span>
+    <span class="text-xs text-slate-500 en">INF416 — 20/1/2025 (1st Term 2024-25)</span>
+  </div>
+  <h1 class="text-2xl sm:text-3xl font-extrabold">حل امتحان الفاينال 2024-25 (20/1/2025)</h1>
+  <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">د. رانيا الجوهري ود. نيفين عاطف — الدرجة الكلية: 50 درجة — الزمن: ساعتان (الملف كامل من 3 صفحات)</p>
+</div>
+
+<!-- Question 1 -->
+<section class="mb-8 space-y-4">
+  <h2 class="text-xl font-extrabold border-b pb-2 dark:border-slate-800">Question 1: Choose the Correct Answer (10 Marks)</h2>
+  
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-indigo-700 dark:text-indigo-300">Q1.1 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
+        <a href="lec07.html#sec-computer" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 hover:underline">🔗 Lec 7: Computer Prototype</a>
+      </div>
+      <p class="en font-semibold text-sm sm:text-base">A good prototyping technique for evaluating efficiency is:</p>
+      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A- Scenario</li><li class="en text-sm">B- Computer prototype</li><li class="en text-sm">C- Paper prototype</li><li class="en text-sm">D- Wizard of Oz</li></ul>
+      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B- Computer prototype</span></div>
+        <div><strong>الشرح:</strong> في Lecture 7 Slide 32: نماذج الكمبيوتر بتكشف مشاكل الـ Efficiency (الأزرار كبيرة كفاية؟ قريبة؟)، بينما النماذج الورقية لا تصلح أبداً لقياس الكفاءة لأن الإنسان اللي بيبدل الورق أبطأ من الكمبيوتر (Slide 29).</div>
+        <div class="text-xs text-slate-600 dark:text-slate-300"><strong>ليه باقي الاختيارات غلط؟</strong> C (Paper prototype) ده فخ مشهور — علامة الورقة كانت غلط! وA وD لا يقيسان كفاءة الأداء المباشرة.</div>
+      </div>
+    </div>
+  
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-indigo-700 dark:text-indigo-300">Q1.2 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
+        <a href="lec08.html#sec-heuristics" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 hover:underline">🔗 Lec 8: Shneiderman's Rules</a>
+      </div>
+      <p class="en font-semibold text-sm sm:text-base">Which of the following is golden rule for interface design?</p>
+      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A- Attempt for consistency</li><li class="en text-sm">B- Reduce short-term memory load</li><li class="en text-sm">C- Offer error prevention and simple error handling</li><li class="en text-sm">D- All of the above</li></ul>
+      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">D- All of the above</span></div>
+        <div><strong>الشرح:</strong> الثلاثة اختيارات هم من قواعد Shneiderman الذهبية الثمانية الموجودة في Lecture 8 Slide 25.</div>
+        <div class="text-xs text-slate-600 dark:text-slate-300"><strong>ليه باقي الاختيارات غلط؟</strong> كل اختيار لوحده صحيح، لذا D هو الإجابة الصحيحة.</div>
+      </div>
+    </div>
+  
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-indigo-700 dark:text-indigo-300">Q1.3 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
+        <a href="lec06.html#sec-storyboarding" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 hover:underline">🔗 Lec 6: Storyboarding</a>
+      </div>
+      <p class="en font-semibold text-sm sm:text-base">Which of the following is NOT to be involved in a storyboard?</p>
+      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A- Scenario</li><li class="en text-sm">B- User interface toolkit</li><li class="en text-sm">C- Persona</li><li class="en text-sm">D- Sketches</li></ul>
+      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B- User interface toolkit</span></div>
+        <div><strong>الشرح:</strong> الـ Storyboard تصميم مفاهيمي بيتكون من سيناريو، شخصية (Persona)، ورسومات كروكي (Sketches) — ومش بيدخل فيه أي أدوات برمجة واجهة (UI toolkit).</div>
+        <div class="text-xs text-slate-600 dark:text-slate-300"><strong>ليه باقي الاختيارات غلط؟</strong> A وC وD كلها مكونات أساسية للـ Storyboard.</div>
+      </div>
+    </div>
+  
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-indigo-700 dark:text-indigo-300">Q1.4 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
+        <a href="lec03.html#sec-steering-law" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 hover:underline">🔗 Lec 3: Steering Law</a>
+      </div>
+      <p class="en font-semibold text-sm sm:text-base">Cascading submenus are hard to use. This follows ........ principle.</p>
+      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A- Fitt's Law</li><li class="en text-sm">B- Steering Law</li><li class="en text-sm">C- Power Law</li><li class="en text-sm">D- None of the above</li></ul>
+      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B- Steering Law</span></div>
+        <div><strong>الشرح:</strong> القوائم الفرعية المتداخلة بتفرض على المؤشر يمشي جوه نفق ضيق من غير ما يخرج برا الحدود، وده تطبيق مباشر لـ Steering Law (Lecture 3 Slides 21–23).</div>
+        <div class="text-xs text-slate-600 dark:text-slate-300"><strong>ليه باقي الاختيارات غلط؟</strong> Fitts' Law للنقر على هدف، مش للمشي في ممر/نفق.</div>
+      </div>
+    </div>
+  
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-indigo-700 dark:text-indigo-300">Q1.5 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
+        <a href="lec03.html#sec-fitts-law" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 hover:underline">🔗 Lec 3: Pie vs Linear Menu</a>
+      </div>
+      <p class="en font-semibold text-sm sm:text-base">Which of the following menu type optimizes the expected movement time from the cursor (placed on the menu label) to a random option inside the menu?</p>
+      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A- A linear menu</li><li class="en text-sm">B- A pie menu</li><li class="en text-sm">C- A rectangular menu</li><li class="en text-sm">D- All of the above</li></ul>
+      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B- A pie menu</span></div>
+        <div><strong>الشرح:</strong> في الـ Pie menu كل العناصر محيطة بالمؤشر على نفس المسافة القريبة وبأهداف عريضة، فمتوسط وقت الحركة (Fitts' Law) أقل ما يمكن (Lec 3 Slide 20).</div>
+        <div class="text-xs text-slate-600 dark:text-slate-300"><strong>ليه باقي الاختيارات غلط؟</strong> القائمة الخطية أو المستطيلة آخر عناصرها بتكون بعيدة (D كبيرة).</div>
+      </div>
+    </div>
+  
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-indigo-700 dark:text-indigo-300">Q1.6 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
+        <a href="lec05.html#sec-ucd" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 hover:underline">🔗 Lec 5: UCD Core Values</a>
+      </div>
+      <p class="en font-semibold text-sm sm:text-base">Which of the following options best represents the core values of user-centered design?</p>
+      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A- Focusing on users and their tasks in the design process</li><li class="en text-sm">B- Measuring progress towards usability goals throughout development</li><li class="en text-sm">C- Developing and testing in several cycles</li><li class="en text-sm">D- All of the above</li></ul>
+      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">D- All of the above</span></div>
+        <div><strong>الشرح:</strong> الثلاث نقاط هي القيم الأساسية للـ UCD: التركيز على المستخدم ومهامه، قياس التقدم، والتطوير والاختبار في دورات تكرارية (Lec 5).</div>
+        <div class="text-xs text-slate-600 dark:text-slate-300"><strong>ليه باقي الاختيارات غلط؟</strong> اختيار A لوحده ناقص لأن UCD بتشمل التقييم القياسي والدورات التكرارية أيضاً.</div>
+      </div>
+    </div>
+  
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-indigo-700 dark:text-indigo-300">Q1.7 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
+        <a href="lec08.html#sec-eval-types" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 hover:underline">🔗 Lec 8: User Testing</a>
+      </div>
+      <p class="en font-semibold text-sm sm:text-base">Which of the following evaluation methods involves participants that are chosen to represent the intended user communities and then perform tasks with the interface?</p>
+      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A- User Testing</li><li class="en text-sm">B- Heuristic evaluation</li><li class="en text-sm">C- Participatory design</li><li class="en text-sm">D- All of the above</li></ul>
+      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">A- User Testing</span></div>
+        <div><strong>الشرح:</strong> اختبار المستخدم (User Testing) هو اللي بنجيب فيه مشاركين يمثلوا الفئة المستهدفة ينفذوا مهام فعلية على الواجهة (Lec 8).</div>
+        <div class="text-xs text-slate-600 dark:text-slate-300"><strong>ليه باقي الاختيارات غلط؟</strong> Heuristic evaluation بيعمله خبراء مش المستخدمين؛ وParticipatory design مرحلة تصميم مش تقييم بالمهام.</div>
+      </div>
+    </div>
+  
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-indigo-700 dark:text-indigo-300">Q1.8 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
+        <a href="lec02.html#sec-interaction-styles" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 hover:underline">🔗 Lec 2: Interaction Styles</a>
+      </div>
+      <p class="en font-semibold text-sm sm:text-base">By emphasizing recall over Recognition with the use of command line interfaces, which of the following user groups will benefit most?</p>
+      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A- Beginner users</li><li class="en text-sm">B- Intermediate users</li><li class="en text-sm">C- Expert Users</li><li class="en text-sm">D- Users with visual impairment</li></ul>
+      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">C- Expert Users</span></div>
+        <div><strong>الشرح:</strong> الجدول في Lecture 2 Slide 14 بينص صراحة: CLI أفضل لـ Expert Users اللي حافظين الأوامر وعايزين سرعة وسكربتات، بينما المبتدئين بيفضلوا Menus/DM.</div>
+        <div class="text-xs text-slate-600 dark:text-slate-300"><strong>ليه باقي الاختيارات غلط؟</strong> A وB بيحتاجوا Recognition؛ وD الإتاحة ميزة إضافية للـ CLI مقارنة بالرسم، بس مش الفئة المقصودة بميزة Recall over Recognition.</div>
+      </div>
+    </div>
+  
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-indigo-700 dark:text-indigo-300">Q1.9 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
+        <a href="lec02.html#sec-metaphors" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 hover:underline">🔗 Lec 2: Metaphors</a>
+      </div>
+      <p class="en font-semibold text-sm sm:text-base">An idea from the world used in the interface to help the user understand what to do is the concept of:</p>
+      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A- Affordance</li><li class="en text-sm">B- Metaphor</li><li class="en text-sm">C- Natural Mapping</li><li class="en text-sm">D- None of the Above</li></ul>
+      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B- Metaphor</span></div>
+        <div><strong>الشرح:</strong> استعارة فكرة من العالم الواقعي (زي سلة المهملات أو سطح المكتب) لمساعدة المستخدم على فهم الواجهة هو تعريف الـ Metaphor (Lec 2 Slide 24).</div>
+        <div class="text-xs text-slate-600 dark:text-slate-300"><strong>ليه باقي الاختيارات غلط؟</strong> Affordance هي خصائص العنصر اللي توحي بطريقة استخدامه، وNatural Mapping ترتيب عناصر التحكم.</div>
+      </div>
+    </div>
+  
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-indigo-700 dark:text-indigo-300">Q1.10 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
+        <a href="lec07.html#sec-fidelity" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 hover:underline">🔗 Lec 7: Low vs High Fidelity</a>
+      </div>
+      <p class="en font-semibold text-sm sm:text-base">Which of the following is a problem with low-level prototype?</p>
+      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A- They take too long to build</li><li class="en text-sm">B- Testers tend to comment on trivial aspects and not content</li><li class="en text-sm">C- User Expectations can be too high</li><li class="en text-sm">D- None of the above</li></ul>
+      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">D- None of the above</span></div>
+        <div><strong>الشرح:</strong> فخ امتحان ممتاز! الاختيارات A وB وC كلها عيوب الـ High-fidelity prototypes مش الـ Low-level prototypes! لذلك الإجابة D.</div>
+        <div class="text-xs text-slate-600 dark:text-slate-300"><strong>ليه باقي الاختيارات غلط؟</strong> الـ Low-level/Low-fidelity بالعكس: سريع البناء، بيخلي المختبرين يركزوا على المحتوى والهيكل، ولا يرفع التوقعات.</div>
+      </div>
+    </div>
+</section>
+
+<!-- Question 2 -->
+<section class="mb-8 space-y-4">
+  <h2 class="text-xl font-extrabold border-b pb-2 dark:border-slate-800">Question 2: Scenarios &amp; Short Answers (15 Marks)</h2>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q2.1 [2 marks]</span><a href="lec09.html#sec-ubicomp" class="text-xs text-indigo-600 hover:underline">🔗 Lec 9: Ubicomp &amp; Context</a></div>
+    <p class="en text-sm">"While listening to music using my Bluetooth headphones, I notice my mother trying to talk to me, so I take one headphone out to better hear her—and to my delight, my music paused automatically!" This is an example of .......... and .......... [Complete]</p>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm">
+      <div class="en"><strong>Model Answer:</strong> <strong>Context-Awareness (Ubiquitous Computing)</strong> and <strong>Implicit Input</strong> (also reflects <strong>Feedback / Natural Mapping</strong>).</div>
+      <div class="mt-1"><strong>التفسير:</strong> السماعة استشعرت بالحساسات إنك شلتها من ودنك من غير ما تضغط زرار (<span class="en">Implicit Input</span>) وفهمت السياق ووقفت الصوت تلقائياً (<span class="en">Context-Awareness</span>).</div>
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q2.2 [2 marks]</span><a href="lec07.html#sec-paper" class="text-xs text-indigo-600 hover:underline">🔗 Lec 7: Paper Prototype</a></div>
+    <p class="en text-sm">A colleague has sketched up a new ordering system on a few sheets of paper... changes the screens when someone "clicks" on a button by touching it with a pencil. This sketch describes a "............" [Complete]</p>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm">
+      <div class="en"><strong>Model Answer:</strong> <strong>Paper Prototype</strong> (Low-fidelity interactive prototype).</div>
+      <div class="mt-1"><strong>التفسير:</strong> تعريف مباشر من محاضرة 7: شاشات مرسومة على ورق وإنسان بيبدلها لما المستخدم يشاور على زرار.</div>
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q2.3 [3 marks]</span><a href="lec04.html#sec-human-error" class="text-xs text-indigo-600 hover:underline">🔗 Lec 4: Human Error</a></div>
+    <p class="en text-sm">A colleague went to his car, turned on the engine, and intended to shift into gear but instead put the lights on, and it was daytime. What is it called? Justify your answer.</p>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm">
+      <div class="en"><strong>Model Answer:</strong> This is a <strong>Description Slip</strong>.<br>
+      <strong>Justification:</strong> The driver had the correct intention (shifting into gear to drive), but accidentally activated the wrong control (the headlight stalk) because both controls are mounted similarly near the steering wheel and operated by similar physical hand motions/locations.</div>
+      <div><strong>التفسير:</strong> النية صح بس التنفيذ غلط بسبب تشابه المكان وشكل ذراع التحكم جنب عجلة القيادة ← <span class="en">Description Slip</span>.</div>
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q2.4 [3 marks]</span><a href="lec05.html#sec-task-domain" class="text-xs text-indigo-600 hover:underline">🔗 Lec 5: Task Analysis</a></div>
+    <p class="en text-sm">Design a system for desk clerks in a bank office. Is it a good idea to play the role of desk clerk yourself for some time, as part of the Analysis Phase of UCD? If yes, state which part of the analysis activity.</p>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm">
+      <div class="en"><strong>Model Answer:</strong> <strong>Yes, it is a very good idea.</strong> Experiencing the clerk's job firsthand reveals real workflow details, edge cases, and pain points that users might forget to mention in interviews. This is part of <strong>Task Analysis</strong>, specifically <strong>Participant Observation</strong>.</div>
+      <div><strong>التفسير:</strong> لعب دور المستخدم بنفسك في مرحلة التحليل اسمه <span class="en">Participant Observation</span> وبيتبع نشاط <span class="en">Task Analysis</span> (Lec 5 Slides 28–30).</div>
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q2.5 [3 marks]</span><a href="lec03.html#sec-efficiency-intro" class="text-xs text-indigo-600 hover:underline">🔗 Lec 2 &amp; Lec 3 &amp; Lec 8</a></div>
+    <p class="en text-sm">Engineers said: "The users seem to be getting stuck on one screen even though the information they need to answer the questions was shown two screens back. Can't they just remember things?" Explain what the engineers did wrong. What design principle(s) did they violate?</p>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm">
+      <div class="en"><strong>Model Answer:</strong><br>
+      • <strong>What they did wrong:</strong> They relied on users' limited short-term (working) memory (which only holds 7&plusmn;2 chunks for ~10 seconds) across multiple screens instead of displaying needed context on the current screen, forgetting that <em>"you are not the user"</em>.<br>
+      • <strong>Violated Principles:</strong> <strong>Recognition over Recall</strong> (Lec 2), <strong>Reduce Short-Term Memory Load</strong> (Shneiderman's 8th Golden Rule, Lec 8), and <strong>Anticipation</strong> (putting needed info within user's reach, Lec 3).</div>
+      <div><strong>التفسير:</strong> الذاكرة العاملة ما بتشيلش المعلومات عبر الشاشات؛ الواجهة لازم تعرض المعلومات المطلوبة قدام اليوزر (<span class="en">Recognition not Recall</span>).</div>
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q2.6 [2 marks]</span><a href="lec03.html#sec-fitts-law" class="text-xs text-indigo-600 hover:underline">🔗 Lec 3: Fitts' Law &amp; Edges</a></div>
+    <p class="en text-sm">The MacOS has a single menu bar at the top of the screen, which changes contents to suit whatever application is currently active. State one Advantage and one Disadvantage of the MacOS menubar.</p>
+    
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec03-slide18-edge.png" alt="شريط MacOS عند الحافة العلوية (Lecture 3 Slide 18)." data-caption="شريط MacOS عند الحافة العلوية (Lecture 3 Slide 18)." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">شريط MacOS عند الحافة العلوية (Lecture 3 Slide 18).</figcaption>
+    </figure>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm">
+      <div class="en"><strong>Model Answer:</strong><br>
+      • <strong>Advantage:</strong> Positioned at the top screen edge, giving it <strong>infinite vertical target height</strong> under Fitts' Law — users can fling the mouse upward without overshooting, making it faster to acquire.<br>
+      • <strong>Disadvantage:</strong> Increases <strong>pointing distance (D)</strong> when working in windows far from the top (or on large/multi-monitor setups), and can cause mode/context confusion about which window's menu is active.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Question 3 -->
+<section class="mb-8 space-y-4">
+  <h2 class="text-xl font-extrabold border-b pb-2 dark:border-slate-800">Question 3: Concepts, Menu Design &amp; KLM (15 Marks)</h2>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q3.1 [4 marks = 2+2]</span><a href="lec02.html#sec-learning-principles" class="text-xs text-indigo-600 hover:underline">🔗 Lec 2: Consistency &amp; Mapping</a></div>
+    <p class="en text-sm">In no more than 2 sentences, clarify: i. The importance of "Consistency". ii. Natural Mapping.</p>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm en space-y-2">
+      <div><strong>i. Consistency:</strong> Consistency follows the principle of "Least Surprise" so similar elements look and behave in similar ways while different things look visibly different. It speeds up learning, prevents errors, and builds user confidence across the interface.</div>
+      <div><strong>ii. Natural Mapping:</strong> Natural mapping means matching the physical arrangement and movement of controls to the arrangement and behavior of the functions they control. It relies on intuitive mental models so users immediately know which control affects which function without memorizing labels.</div>
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q3.2 [2 marks]</span><a href="lec08.html#sec-think-aloud" class="text-xs text-indigo-600 hover:underline">🔗 Lec 8: Think Aloud</a></div>
+    <p class="en text-sm">Mention one advantage and one disadvantage with 'thinking aloud' Technique.</p>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm en">
+      <strong>Advantage:</strong> Gives direct insight into users' mental models, motives, and the root causes of usability problems.<br>
+      <strong>Disadvantage:</strong> Talking continuously is unnatural and distracting, which slows users down and prevents accurate measurement of task completion time/efficiency.
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q3.3 [4 marks]</span><a href="lec02.html#sec-interaction-styles" class="text-xs text-indigo-600 hover:underline">🔗 Lec 2 &amp; Lec 3</a></div>
+    <p class="en text-sm">Describe two situations where you as a UX designer would not use a menu in an interface.</p>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm en">
+      1. <strong>Continuous spatial/visual tasks (Direct Manipulation):</strong> Drawing shapes, resizing photos, rotating a map, or dragging sliders — where direct manipulation is far more natural and immediate than picking menu options.<br>
+      2. <strong>High-frequency expert commands or complex scripting:</strong> Frequent repetitive operations (Copy, Paste, Delete) or system administration/automation tasks where keyboard shortcuts or a Command Line Interface (CLI) are much faster and avoid Steering Law overhead of cascading menus.
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q3.4 KLM Calculation [5 marks]</span><a href="lec03.html#sec-klm" class="text-xs text-indigo-600 hover:underline">🔗 Lec 3: KLM</a></div>
+    <p class="en text-sm">Delete a file on desktop using keyboard shortcut: (i) You are on desktop; file icon is on desktop. (ii) Point to the file and use CTRL+D from the keyboard. Hand starts and ends on mouse. (K=0.28s, B=0.1s, P=1.1s, H=0.4s, M=1.2s)</p>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm space-y-2">
+      <div class="en">
+        <strong>Step-by-step Operators:</strong>
+        <ol class="list-decimal pl-5 mt-1 space-y-0.5 font-mono text-xs sm:text-sm">
+          <li><strong>M</strong> (1.2s) — Mentally prepare for the delete task</li>
+          <li><strong>P</strong> (1.1s) — Point to the file icon on desktop</li>
+          <li><strong>BB</strong> (2 &times; 0.1 = 0.2s) — Click (press &amp; release) to select the file</li>
+          <li><strong>H</strong> (0.4s) — Home hand from mouse to keyboard</li>
+          <li><strong>M</strong> (1.2s) — Mentally recall/prepare shortcut <code>CTRL+D</code></li>
+          <li><strong>K</strong> (0.28s) — Press <code>CTRL</code></li>
+          <li><strong>K</strong> (0.28s) — Press <code>D</code> (modifier + key = 2K, matching Shift-click in Lec 3 Slide 42)</li>
+          <li><strong>H</strong> (0.4s) — Home hand back to mouse</li>
+        </ol>
+        <div class="mt-2 font-bold">Total = 2M + P + 2B + 2H + 2K = 2(1.2) + 1.1 + 2(0.1) + 2(0.4) + 2(0.28) = 2.4 + 1.1 + 0.2 + 0.8 + 0.56 = <span class="text-base text-emerald-700 dark:text-emerald-300">5.06 sec</span></div>
+      </div>
+      <div class="text-xs text-slate-700 dark:text-slate-300">
+        <strong>ملاحظة:</strong> في الورقة المسحوبة كان مكتوباً بالرصاص <code>6.08</code> وده ناتج غير دقيق حسابياً (أغلب الظن بسبب خطأ جمع أو حساب أحرف). الحساب الدقيق هو <strong>5.06 ثانية</strong> (ولو احتسبت <code>CTRL+D</code> كضغطة واحدة <code>1K</code> = <code>4.78 sec</code>، ولو لم تحسب كليك الاختيار <code>BB</code> = <code>4.86 sec</code>). الأهم كتابة الجدول والخطوات واضحة!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Question 4 -->
+<section class="mb-8 space-y-4">
+  <h2 class="text-xl font-extrabold border-b pb-2 dark:border-slate-800">Question 4: UI Screenshots Critique (10 Marks)</h2>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q4.1 InstaPay Screen [4 marks]</span><a href="lec06.html#sec-visual-design" class="text-xs text-indigo-600 hover:underline">🔗 Lec 2, 3, 4, 6, 8</a></div>
+    <p class="en text-sm">Mention at least four <strong>usability principles</strong> which are applied here.</p>
+    
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/exam-2025-q4-1.png" alt="لقطة شاشة InstaPay من Q4.1 امتحان 20/1/2025." data-caption="لقطة شاشة InstaPay من Q4.1 امتحان 20/1/2025." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">لقطة شاشة InstaPay من Q4.1 امتحان 20/1/2025.</figcaption>
+    </figure>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm en space-y-1">
+      1. <strong>Consistency &amp; Standards (Internal &amp; External):</strong> Uniform rounded square icons with clear text labels below each icon, plus standard top-left back arrow <code>&lt;</code>.<br>
+      2. <strong>Simplicity, Alignment &amp; White Space (Visual Design):</strong> Clean 3&times;2 grid layout with generous white space and clear alignment, avoiding visual clutter.<br>
+      3. <strong>Recognition rather than Recall &amp; Affordance:</strong> Every icon has both a visual metaphor (trash can, key, card) and descriptive text label, plus clickable button styling and clear touch targets (Fitts' Law / Mobile UI).<br>
+      4. <strong>User Control &amp; Freedom / Security &amp; Privacy:</strong> Clear back navigation (<code>&lt;</code>), account management actions (Set As Default, Change PIN, Delete Account), and masked card number (<code>PREPAID ****0000</code>).
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q4.2 Profile Registration Form [3 marks]</span><a href="lec03.html#sec-efficiency-principles" class="text-xs text-indigo-600 hover:underline">🔗 Lec 3 &amp; Lec 6</a></div>
+    <p class="en text-sm">Mention <strong>two usability principles</strong> which are applied here. Justify your answer.</p>
+    
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/exam-2025-q4-2.png" alt="لقطة شاشة Profile Registration Form من Q4.2 امتحان 20/1/2025." data-caption="لقطة شاشة Profile Registration Form من Q4.2 امتحان 20/1/2025." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">لقطة شاشة Profile Registration Form من Q4.2 امتحان 20/1/2025.</figcaption>
+    </figure>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm en space-y-1">
+      1. <strong>Smart Defaults &amp; Efficiency (Minimizing Typing):</strong> Country code (<code>+1</code>) and Language (<code>English (United States)</code>) are pre-filled with common defaults via dropdown selectors, and input placeholders (<code>First Name</code>, <code>(555) 666-7779</code>) guide valid input format.<br>
+      2. <strong>Visual Design — Alignment, Grouping &amp; Appropriate Widgets (Simplicity):</strong> Fields are cleanly aligned vertically/horizontally without unnecessary boxes, required fields are consistently marked with <code>*</code>, and 1-of-N constrained choices use dropdowns instead of free text (Error Prevention).
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700 dark:text-indigo-300">Q4.3 Confirmation Dialog [3 marks]</span><a href="lec04.html#sec-confirmation" class="text-xs text-indigo-600 hover:underline">🔗 Lec 4: Confirmation Dialogs</a></div>
+    <p class="en text-sm">Given the following confirmation message, mention <strong>two usability principles it applies and/or violates</strong>. Justify your answer.</p>
+    
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/exam-2025-q4-3.png" alt="لقطة شاشة Delete Multiple Items من Q4.3 امتحان 20/1/2025." data-caption="لقطة شاشة Delete Multiple Items من Q4.3 امتحان 20/1/2025." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">لقطة شاشة Delete Multiple Items من Q4.3 امتحان 20/1/2025.</figcaption>
+    </figure>
+    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm en space-y-1">
+      1. <strong>Applies Error Prevention &amp; Informative Feedback:</strong> Since permanent deletion is irreversible, the dialog warns the user with a warning icon and explicitly specifies the consequence and count (<em>"permanently delete these 2 items"</em>).<br>
+      2. <strong>Violates Clear Action Labeling &amp; Safe Defaults (User Control / Error Prevention):</strong> Uses generic <code>Yes</code> / <code>No</code> labels instead of descriptive action buttons (<code>Delete</code> / <code>Cancel</code>), and sets <code>Yes</code> (the destructive action, outlined as default) as the default focus instead of the safer <code>No / Cancel</code> button.
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
+    <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
+      <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
+    </div>
+  </div>
+
+  <script src="assets/search-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

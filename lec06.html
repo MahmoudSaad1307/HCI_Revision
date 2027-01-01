@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 6: Design — مراجعة HCI</title>
+  <script>
+    if (localStorage.getItem('hci_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
+        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="relative w-48 sm:w-64">
+          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
+            <div id="search-results-list"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+  <div>
+    <div class="flex items-center gap-2 mb-1">
+      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">أهمية #5 في الامتحان</span>
+      <span class="text-xs text-slate-500 dark:text-slate-400">52 سلايد</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="en">Lecture 6: Design</span></h1>
+    <p class="text-slate-600 dark:text-slate-300 mt-1"><span class="en">Conceptual Design (Scenarios &amp; Storyboards), Interface Design (Patterns &amp; Widgets), Visual Design (Simplicity, Contrast, White Space, Alignment)</span></p>
+  </div>
+  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">
+    <input type="checkbox" data-lec-done="lec06" class="w-4 h-4 accent-emerald-600" />
+    <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">خلصت المحاضرة دي</span>
+  </label>
+</div>
+
+<!-- 1. Big Picture -->
+<section class="mb-6 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
+  <p class="leading-relaxed text-slate-800 dark:text-slate-200">
+    بعد مرحلة التحليل، بنبدأ نصمّم على 3 مستويات: (1) <strong>التصميم المفاهيمي (<span class="en">Conceptual Design</span>)</strong> باستخدام السيناريوهات والـ <span class="en">Storyboards</span> عشان نتخيل تجربة المستخدم من برّه، (2) <strong>تصميم الواجهة (<span class="en">Interface Design</span>)</strong> باختيار الأنماط والـ <span class="en">Standard Widgets</span> الصح لكل نوع اختيار، (3) <strong>التصميم البصري (<span class="en">Visual Design</span>)</strong> وأهم مبدأ فيه هو <strong>البساطة (<span class="en">Simplicity</span>)</strong> مع المساحات البيضاء (<span class="en">White Space</span>) والتناسق والمحاذاة (<span class="en">Alignment</span>).
+  </p>
+</section>
+
+<!-- 2. Sections -->
+<section class="mb-8 space-y-6">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
+
+  <!-- Sec 1: Conceptual Design & Storyboarding -->
+  <div id="sec-storyboarding" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">أولاً: التصميم المفاهيمي والـ <span class="en">Scenarios &amp; Storyboarding</span></h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.4; Final 2024-25 Q1.3</span></span>
+    </div>
+    <p class="leading-relaxed mb-3 text-sm sm:text-base">
+      <span class="en font-bold">Conceptual Design:</span> يركز على <strong>اللي المستخدم عايز يعمله</strong> من وجهة نظره (الأهداف والسياق)، مش شاشات وتفاصيل برمجية. أدواته:
+    </p>
+    <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base mb-3">
+      <li><span class="en font-bold">Scenarios:</span> قصة مكتوبة بتوصف خطوات تفاعل المستخدم (<span class="en">Persona</span>) مع السيستم في موقف معين (بتبدأ بعد جمع <span class="en">Users, Tasks, Domain, Requirements</span>).</li>
+      <li><span class="en font-bold">Storyboarding:</span> قصص مصورة مرسومة (<span class="en">Sketches + Scenario + Persona + short text</span>) بتوريك كيف يتفاعل المستخدم مع النظام في سياق حياته الحقيقي (<span class="en">real-world context</span>). <strong>لا يدخل فيها تفاصيل الـ <span class="en">User Interface Toolkit</span></strong> (دي حتة جاية في امتحان 2025!).</li>
+      <li><strong>عناصر الـ Storyboard (سلايد 14–18):</strong>
+        (1) <em>Level of detail:</em> بلاش تفاصيل وشوش زيادة عشان تحافظ على العمومية (<span class="en">Universality</span> - Scott McCloud)، (2) <em>Inclusion of text:</em> ضروري أحياناً بس خليه قصير، (3) <em>People &amp; emotions:</em> اعرض مشاعر الناس (فرح، إحباط) عشان تبيّن قيمة التصميم.
+      </li>
+      <li><strong>تحديات/عيوب الـ Storyboarding (سلايد 19 — جه في 2026 Q1.4!):</strong>
+        <ul class="list-circle pr-5 mt-1 text-rose-800 dark:text-rose-200">
+          <li>مش كل المصممين بيعرفوا يرسموا كويس (<span class="en">Requires artistic ability</span>).</li>
+          <li>بيأخد وقت أحياناً للتفكير وتنسيق القصة.</li>
+          <li><strong>لا يعرض التفاعل التفصيلي خطوة بخطوة (<span class="en">Do not show detailed interaction</span>)</strong> — لأنه بيركز على القصة والسياق مش تفاصيل الضغطات.</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="grid sm:grid-cols-3 gap-3">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide12-storyboard.png" alt="مثال Storyboard (Slide 12): قصة تطبيق لياقة ومنافسة بين صديقين بالرسم والنص القصير." data-caption="مثال Storyboard (Slide 12): قصة تطبيق لياقة ومنافسة بين صديقين بالرسم والنص القصير." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مثال Storyboard (Slide 12): قصة تطبيق لياقة ومنافسة بين صديقين بالرسم والنص القصير.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide15-detail.png" alt="مستوى التفاصيل (Slide 15): قاعدة Scott McCloud — قلة التفاصيل بتخلي الرسم يعبر عن ناس أكتر (Universality)." data-caption="مستوى التفاصيل (Slide 15): قاعدة Scott McCloud — قلة التفاصيل بتخلي الرسم يعبر عن ناس أكتر (Universality)." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مستوى التفاصيل (Slide 15): قاعدة Scott McCloud — قلة التفاصيل بتخلي الرسم يعبر عن ناس أكتر (Universality).</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide16-text.png" alt="استخدام النص في Storyboard (Slide 16): نص مختصر أسفل كل مشهد." data-caption="استخدام النص في Storyboard (Slide 16): نص مختصر أسفل كل مشهد." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">استخدام النص في Storyboard (Slide 16): نص مختصر أسفل كل مشهد.</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <!-- Sec 2: Interface Design - Patterns & Widgets -->
+  <div id="sec-widgets" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثانياً: تصميم الواجهة (<span class="en">Patterns &amp; Standard Widgets</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.5</span></span>
+    </div>
+    <p class="leading-relaxed mb-3 text-sm sm:text-base">
+      <span class="en font-bold">Design Patterns:</span> حلول مجربة لمشاكل متكررة، منها: <span class="en">Structural Patterns</span> (<span class="en">Wizard, Center Stage, High-density display</span>) و<span class="en">Navigation Patterns</span> (<span class="en">Breadcrumbs, Pagination</span>).
+    </p>
+    <p class="leading-relaxed mb-2 text-sm sm:text-base">
+      <span class="en font-bold">Standard Widgets:</span> عناصر جاهزة (<span class="en">Listbox, Dropdown, Combobox, Tree, Pulldown menu, Radio buttons, Checkboxes, Tabs, Accordion</span>):
+    </p>
+    <ul class="list-disc pr-6 text-sm space-y-1 mb-3">
+      <li><strong>اختيار الـ Widget الصح:</strong>
+        <ul class="list-circle pr-5">
+          <li><strong><span class="en">1-of-N choices:</span></strong> Radio buttons، Dropdown menu، Single-selection listbox، Toggle buttons.</li>
+          <li><strong><span class="en">1-of-2 choices:</span></strong> Checkbox أو Toggle button (وتجنب إن الـ Label يكون غامض زي "Sort in ascending order" أو "Insert vs. overstrike"!).</li>
+          <li><strong><span class="en">K-of-N choices:</span></strong> N Checkboxes أو Multiple-selection listbox.</li>
+          <li><strong><span class="en">Window Organization:</span></strong> Tab widget، Accordion widget، Table of contents.</li>
+        </ul>
+      </li>
+      <li><strong>مميزات وعيوب Standard Widgets (سلايد 29 — جه 2026 Q1.5!):</strong>
+        <span class="text-emerald-700 dark:text-emerald-300 font-semibold">المميزات:</span> بتوفر وقت التطوير (<span class="en">save programmer time</span>)، وبتزود التناسق الخارجي (<span class="en">External consistency</span>) والاعتمادية.
+        <span class="text-rose-700 dark:text-rose-300 font-semibold">العيوب:</span> بتقيد مرونة التصميم (<span class="en font-bold">Limit design flexibility / creativity</span>)، وغالباً مناسبة أكتر لـ <span class="en">Menus &amp; Forms</span> مش الـ <span class="en">Direct Manipulation</span>، وبتحتاج توازن لو عايز واجهتك تتميز.</li>
+    </ul>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide22-structural.png" alt="أنماط هيكلية (Slide 22): Wizard مقابل Center Stage وHigh-density display." data-caption="أنماط هيكلية (Slide 22): Wizard مقابل Center Stage وHigh-density display." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">أنماط هيكلية (Slide 22): Wizard مقابل Center Stage وHigh-density display.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide24-widgets.png" alt="Standard Widgets (Slide 24): Listbox, Dropdown, Combobox, Tree, Pulldown menu." data-caption="Standard Widgets (Slide 24): Listbox, Dropdown, Combobox, Tree, Pulldown menu." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Standard Widgets (Slide 24): Listbox, Dropdown, Combobox, Tree, Pulldown menu.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide25-1ofn.png" alt="Widgets لـ 1-of-N (Slide 25): Radio buttons, Dropdown, Listbox, Toggle." data-caption="Widgets لـ 1-of-N (Slide 25): Radio buttons, Dropdown, Listbox, Toggle." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Widgets لـ 1-of-N (Slide 25): Radio buttons, Dropdown, Listbox, Toggle.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide26-1of2.png" alt="Widgets لـ 1-of-2 (Slide 26): Checkbox وToggle وما يجب تجنبه." data-caption="Widgets لـ 1-of-2 (Slide 26): Checkbox وToggle وما يجب تجنبه." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Widgets لـ 1-of-2 (Slide 26): Checkbox وToggle وما يجب تجنبه.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide28-org.png" alt="تنظيم النوافذ (Slide 28): Tab, Accordion, Table of contents." data-caption="تنظيم النوافذ (Slide 28): Tab, Accordion, Table of contents." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">تنظيم النوافذ (Slide 28): Tab, Accordion, Table of contents.</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <!-- Sec 3: Visual Design & Simplicity -->
+  <div id="sec-visual-design" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثالثاً: التصميم البصري، البساطة (<span class="en">Simplicity</span>)، والتنظيم</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.7, Q3.1(ii); Final 2024-25 Q4.2</span></span>
+    </div>
+    <p class="leading-relaxed mb-3">
+      <span class="en font-bold">Simplicity:</span> <span class="en font-semibold">Achieving maximum communicative effect with minimal elements — keeping the interface focused, clear, and free of unnecessary clutter so users can accomplish tasks easily.</span>
+      ("عالمين Google زمان والنهارده نموذج للبساطة، بعكس الريموت المليان زراير!").
+    </p>
+    <p class="font-bold text-sm mb-2">تقنيات البساطة الثلاث (<span class="en">3 Techniques for Simplicity</span> — slides 34–37):</p>
+    <ol class="list-decimal pr-6 text-sm space-y-1.5 mb-4">
+      <li><span class="en font-bold">Reduction:</span> احذف أي عنصر غير ضروري (<span class="en">Remove inessential elements</span>) — حدد الأساسي، افحص كل عنصر، وشيله لو مش ضروري.</li>
+      <li><span class="en font-bold">Double-Duty:</span> خلي عنصر واحد يعمل وظيفتين (<span class="en">Combine elements for leverage</span>) زي: <span class="en">Title bar</span>، <span class="en">Scrollbar thumb</span> (مكان + تحريك + حجم)، <span class="en">Breadcrumbs</span>، <span class="en">Pagination</span>، <span class="en">Help prompt</span>.</li>
+      <li><span class="en font-bold">Regularity:</span> استخدم نمط منتظم (<span class="en">same font, color, line width, alignment</span>) وقلّل الاختلاف غير الضروري (<span class="en">Limit inessential variation</span>) عشان الحاجة المميزة تبان بوضوح.</li>
+    </ol>
+    <div class="grid sm:grid-cols-3 gap-3 mb-4">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide34-reduction.png" alt="Reduction (Slide 34): مقارنة Google البسيطة بريموت معقد." data-caption="Reduction (Slide 34): مقارنة Google البسيطة بريموت معقد." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Reduction (Slide 34): مقارنة Google البسيطة بريموت معقد.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide36-doubleduty.png" alt="Double-Duty (Slide 36): عناصر بتؤدي أكثر من دور في نفس الوقت." data-caption="Double-Duty (Slide 36): عناصر بتؤدي أكثر من دور في نفس الوقت." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Double-Duty (Slide 36): عناصر بتؤدي أكثر من دور في نفس الوقت.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide37-regularity.png" alt="Regularity (Slide 37): التوحيد في القوالب والمحاذاة لتقليل التشتت." data-caption="Regularity (Slide 37): التوحيد في القوالب والمحاذاة لتقليل التشتت." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Regularity (Slide 37): التوحيد في القوالب والمحاذاة لتقليل التشتت.</figcaption>
+    </figure>
+    </div>
+
+    <h4 class="font-bold mb-2">باقي مبادئ التصميم البصري (Slides 38–47):</h4>
+    <ul class="list-disc pr-6 text-sm space-y-1.5 mb-3">
+      <li><span class="en font-bold">Contrast &amp; Visual Variables:</span> استخدم التباين لعمل تدرج بصري (<span class="en">Visual hierarchy</span>) بين المهم والأقل أهمية، لكن ما تبوظش المقروئية بخلفيات زحمة أو ألوان متقاربة.</li>
+      <li><span class="en font-bold">White Space (المساحات البيضاء):</span> استخدم الفراغ للتجميع (<span class="en">grouping</span>) بدل الخطوط والبراويز الزحمة! والفراغ بيمنع الازدحام (<span class="en">Crowding inhibits scanning</span>) وبيشيل الضوضاء البصرية (<span class="en">Visual noise</span>).</li>
+      <li><span class="en font-bold">Balance &amp; Symmetry:</span> توزيع الكتلة والمساحة حول محور (غالباً رأسي) زي صفحة Google.</li>
+      <li><span class="en font-bold">Alignment &amp; Grids:</span> محاذاة التسميات والحقول على خطوط شبكية منظمة بتخلي المسح البصري أسرع وأشيك بكتير (وخد بالك: المحاذاة بتندرج تحت <span class="en">Regularity</span> اللي هي نفسها جزء من <span class="en">Simplicity</span>!).</li>
+    </ul>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide41-crowded.png" alt="Crowded Dialog (Slide 41): مثال سيء مليان خطوط وبراويز بتخنق العين." data-caption="Crowded Dialog (Slide 41): مثال سيء مليان خطوط وبراويز بتخنق العين." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Crowded Dialog (Slide 41): مثال سيء مليان خطوط وبراويز بتخنق العين.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide42-whitespace.png" alt="White Space بدل الخطوط (Slide 42): الفرق بين (a) براويز كتير و(b) مساحات بيضاء ومحاذاة واضحة." data-caption="White Space بدل الخطوط (Slide 42): الفرق بين (a) براويز كتير و(b) مساحات بيضاء ومحاذاة واضحة." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">White Space بدل الخطوط (Slide 42): الفرق بين (a) براويز كتير و(b) مساحات بيضاء ومحاذاة واضحة.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide43-noise.png" alt="إزالة Visual Noise (Slide 43): استبدال خطوط الشبكة السوداء بفواصل بيضاء داخل الأعمدة." data-caption="إزالة Visual Noise (Slide 43): استبدال خطوط الشبكة السوداء بفواصل بيضاء داخل الأعمدة." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">إزالة Visual Noise (Slide 43): استبدال خطوط الشبكة السوداء بفواصل بيضاء داخل الأعمدة.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide45-symmetry.png" alt="Symmetry Example (Slide 45): توازن العناصر يمين ويسار محور الوسط." data-caption="Symmetry Example (Slide 45): توازن العناصر يمين ويسار محور الوسط." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Symmetry Example (Slide 45): توازن العناصر يمين ويسار محور الوسط.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide46-alignment.png" alt="Alignment (Slide 46): محاذاة الأزرار والحقول بشكل منظم." data-caption="Alignment (Slide 46): محاذاة الأزرار والحقول بشكل منظم." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Alignment (Slide 46): محاذاة الأزرار والحقول بشكل منظم.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec06-slide47-grids.png" alt="Grids Are Effective (Slide 47): الشبكة بتوحد مقاسات ومواقع كل العناصر." data-caption="Grids Are Effective (Slide 47): الشبكة بتوحد مقاسات ومواقع كل العناصر." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Grids Are Effective (Slide 47): الشبكة بتوحد مقاسات ومواقع كل العناصر.</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. How it comes in the exam -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">4. كيف تأتي في الامتحان؟</h2>
+  <div class="space-y-3 text-sm">
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>1. تعريف Simplicity في جملتين (Final 2025-26 Q3.1-ii):</strong>
+      <p class="mt-1 en bg-emerald-50 dark:bg-emerald-950/40 p-2 rounded">Simplicity means reducing unnecessary elements, visual clutter, and variation (using reduction, double-duty, and regularity) so only essential content remains. It keeps the interface clean, easy to scan, and focused on the user's tasks.</p>
+    </div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>2. MCQs متكررة:</strong> عيب <span class="en">Storyboards</span> (<span class="en">Do not show detailed interaction</span>)، إيه اللي مش جوه الـ Storyboard (<span class="en">User interface toolkit</span>)، عيب <span class="en">Standard Widgets</span> (<span class="en">Limit design flexibility</span>)، ومبدأ محاذاة العناصر (<span class="en">Regularity / Simplicity</span>).
+    </div>
+  </div>
+</section>
+
+<!-- 5. Keep in mind -->
+<section class="mb-8 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-amber-900 dark:text-amber-200 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
+  <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base">
+    <li><span class="en font-bold">Storyboard contents:</span> Scenario + Persona + Sketches + Short Text (NOT UI toolkit!).</li>
+    <li><span class="en font-bold">Storyboard limitation:</span> Does NOT show detailed step-by-step interaction.</li>
+    <li><span class="en font-bold">Standard widgets drawback:</span> Limit design flexibility / creativity.</li>
+    <li><span class="en font-bold">3 Simplicity techniques:</span> Reduction, Double-Duty, Regularity (Alignment is a part of Regularity -> Simplicity).</li>
+    <li><span class="en font-bold">White space:</span> Use for grouping instead of lines/boxes; prevents crowding &amp; visual noise.</li>
+  </ul>
+</section>
+
+<!-- 6. Mnemonics -->
+<section class="mb-8 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
+  <p class="text-sm">تقنيات الـ Simplicity التلاتة: <span class="en font-bold">R-D-R</span> — <strong>R</strong>eduction (شيل الزيادة)، <strong>D</strong>ouble-Duty (عنصر بمهمتين)، <strong>R</strong>egularity (وحد النمط والمحاذاة) — زي اسم <strong>رادار</strong>، بيصطاد الزحمة في الشاشة!</p>
+</section>
+
+<!-- 7. Self Test -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">7. اختبر نفسك (<span class="en">Quick Self-Test</span>)</h2>
+  <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+    <p class="font-semibold en mb-2">Q1 (MCQ): Which simplicity technique does a scrollbar thumb (showing position, viewport size, and allowing drag) demonstrate?</p>
+    <p class="text-sm en text-slate-600 dark:text-slate-300 mb-2">A. Reduction &nbsp;|&nbsp; B. Double-Duty &nbsp;|&nbsp; C. Regularity &nbsp;|&nbsp; D. Symmetry</p>
+    <button type="button" data-toggle-answer="l6-q1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">إظهار الإجابة</button>
+    <div id="l6-q1" class="hidden-answer mt-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-sm">
+      <strong>الإجابة: B (Double-Duty)</strong> — لأنه بيؤدي كذا وظيفة في نفس العنصر (يعرض مكانك، نسبة المعروض، ويساعدك تسحب).
+    </div>
+  </div>
+</section>
+
+<div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
+  <a href="lec07.html" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">← السابق: Lecture 7</a>
+  <a href="lec04.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">التالي: Lecture 4 →</a>
+</div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
+    <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
+      <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
+    </div>
+  </div>
+
+  <script src="assets/search-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

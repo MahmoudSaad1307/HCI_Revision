@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 9: Mobile &amp; Ubiquitous Computing — مراجعة HCI</title>
+  <script>
+    if (localStorage.getItem('hci_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
+        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="relative w-48 sm:w-64">
+          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
+            <div id="search-results-list"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+  <div>
+    <div class="flex items-center gap-2 mb-1">
+      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200">أهمية #8 في الامتحان</span>
+      <span class="text-xs text-slate-500 dark:text-slate-400">41 سلايد</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="en">Lecture 9: Mobile UI &amp; Ubiquitous Computing</span></h1>
+    <p class="text-slate-600 dark:text-slate-300 mt-1">تحديات ومبادئ تصميم واجهات الموبايل، والحوسبة الشاملة (<span class="en">Ubiquitous Computing / Context-Awareness / Implicit Input</span>)</p>
+  </div>
+  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">
+    <input type="checkbox" data-lec-done="lec09" class="w-4 h-4 accent-emerald-600" />
+    <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">خلصت المحاضرة دي</span>
+  </label>
+</div>
+
+<!-- 1. Big Picture -->
+<section class="mb-6 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
+  <p class="leading-relaxed text-slate-800 dark:text-slate-200">
+    آخر محاضرة بتاخدنا برا حدود الكمبيوتر المكتبي لعالمين: (1) <strong>تطبيقات الموبايل (<span class="en">Mobile UIs</span>)</strong> وإزاي نتغلب على الشاشة الصغيرة ومشكلة الصابع العريض (<span class="en">Fat-Finger</span>) وصعوبة الكتابة، (2) <strong>الحوسبة الشاملة (<span class="en">Ubiquitous Computing</span>)</strong> اللي فيها التكنولوجيا بتختفي جوه البيئة حوالينا وتتفاعل معانا تلقائياً عن طريق الحساسات (<span class="en">Implicit Input &amp; Context-Awareness</span>) زي السماعة اللي بتوقف الأغنية لوحدها لما تشيلها من ودنك!
+  </p>
+</section>
+
+<!-- 2. Sections -->
+<section class="mb-8 space-y-6">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
+
+  <!-- Sec 1: Mobile Challenges -->
+  <div id="sec-mobile-challenges" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">أولاً: تحديات واجهات الموبايل (<span class="en">Mobile UI Challenges</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.3</span></span>
+    </div>
+    <ul class="list-disc pr-6 text-sm sm:text-base space-y-1.5 mb-3">
+      <li><span class="en font-bold">Small Screen:</span> مساحة عرض محدودة جداً مقارنة بالكمبيوتر (قارن موقع NYTimes على الديسكتوب والموبايل).</li>
+      <li><span class="en font-bold">"Fat Finger" Problem:</span> مساحة ملامسة الصابع أكبر بكتير من مؤشر الماوس، وكمان الصابع بيغطي الجزء اللي بتلمسه.</li>
+      <li><span class="en font-bold">Slow &amp; Error-Prone Text Input:</span> الكيبورد الصغيرة بتزيد الأخطاء؛ أسرع الناس على الموبايل بيكتبوا بنص سرعتهم على الكيبورد الكاملة.</li>
+      <li><span class="en font-bold">Touch Gestures:</span> تحديات اكتشاف وتعلم الإيماءات (النقر، السحب، التكبير بصابعين، التدوير) وغياب الـ Hover.</li>
+      <li><span class="en font-bold">Mobile Context &amp; Hardware:</span> المستخدم بيتحرك، مشتت، في شمس أو مطر، وكمان في قيود البطارية (<span class="en">Power/battery</span>) والشبكة (<span class="en">Latency/bandwidth</span>) والمعالج (<span class="en">CPU</span>).</li>
+    </ul>
+    <div class="grid sm:grid-cols-2 gap-4">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec09-slide05-smallscreen.png" alt="مشكلة الشاشة الصغيرة (Slide 5): إعادة تصميم صفحة NYTimes لتناسب عرض الموبايل." data-caption="مشكلة الشاشة الصغيرة (Slide 5): إعادة تصميم صفحة NYTimes لتناسب عرض الموبايل." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مشكلة الشاشة الصغيرة (Slide 5): إعادة تصميم صفحة NYTimes لتناسب عرض الموبايل.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec09-slide06-fatfinger.png" alt="مشكلة Fat Finger (Slide 6): طرف الإصبع بيغطي مساحة أكبر من مؤشر الماوس الدقيق." data-caption="مشكلة Fat Finger (Slide 6): طرف الإصبع بيغطي مساحة أكبر من مؤشر الماوس الدقيق." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مشكلة Fat Finger (Slide 6): طرف الإصبع بيغطي مساحة أكبر من مؤشر الماوس الدقيق.</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <!-- Sec 2: Designing for Mobile -->
+  <div id="sec-mobile-design" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثانياً: مبادئ تصميم الموبايل (<span class="en">Designing for Mobile</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900/40 dark:text-amber-200 dark:border-amber-700">📌 Asked before (جاء سابقاً) <span class="font-normal opacity-90">— مرتبط بسؤال Q2.1 Google Maps 2026 &amp;amp; Q4.1 InstaPay 2025</span></span>
+    </div>
+    <ul class="list-disc pr-6 text-sm sm:text-base space-y-1.5 mb-3">
+      <li><span class="en font-bold">Distinct Screens:</span> اعرض محتوى كل مهمة في شاشة مستقلة نظيفة بدل تزاحم النوافذ.</li>
+      <li><span class="en font-bold">Finger-Sized Targets:</span> كبّر الأزرار (حوالى 44px في القوائم مثل iOS) لتناسب الإصبع وتطبق Fitts' Law.</li>
+      <li><span class="en font-bold">Minimize Text Input:</span> استخدم الاختيار، الإكمال التلقائي، والموقع الجغرافي بدل الكتابة.</li>
+      <li><span class="en font-bold">Simplify, Simplify, Simplify!:</span> احذف البيانات الزائدة (مثال خريطة GPS المبسطة مقابل المليانة أرقام).</li>
+      <li><span class="en font-bold">Mobile Widgets, Menus &amp; Touch Gestures:</span> قوائم السياق والاختيارات المدمجة والإيماءات الطبيعية (مثل الضغط والتمرير والتكبير والتدوير).</li>
+    </ul>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec09-slide10-distinct.png" alt="Distinct Screens (Slide 10): تقسيم الإيميل لقائمة، قراءة، وكتابة." data-caption="Distinct Screens (Slide 10): تقسيم الإيميل لقائمة، قراءة، وكتابة." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Distinct Screens (Slide 10): تقسيم الإيميل لقائمة، قراءة، وكتابة.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec09-slide14-simplify.png" alt="Simplify! (Slide 14): مقارنة شاشة GPS معقدة بأخرى بسيطة وواضحة أثناء القيادة." data-caption="Simplify! (Slide 14): مقارنة شاشة GPS معقدة بأخرى بسيطة وواضحة أثناء القيادة." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Simplify! (Slide 14): مقارنة شاشة GPS معقدة بأخرى بسيطة وواضحة أثناء القيادة.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec09-slide16-menus.png" alt="Mobile Menus (Slide 16): Options icon menu وExpanded menu وContext menu." data-caption="Mobile Menus (Slide 16): Options icon menu وExpanded menu وContext menu." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Mobile Menus (Slide 16): Options icon menu وExpanded menu وContext menu.</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <!-- Sec 3: Ubiquitous Computing -->
+  <div id="sec-ubicomp" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثالثاً: الحوسبة الشاملة (<span class="en">Ubiquitous Computing - Ubicomp</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.10; Final 2024-25 Q2.1</span></span>
+    </div>
+    <p class="leading-relaxed mb-3 text-sm sm:text-base">
+      التعريف الحرفي من المحاضرة (Slide 20 — جه بالنص في امتحان 2026!):<br>
+      <span class="en font-bold bg-indigo-50 dark:bg-indigo-950/40 px-2 py-1 rounded inline-block mt-1">"Ubiquitous computing is the method of enhancing computer use by making many computers available throughout the physical environment, but making them effectively invisible to the user."</span> (Mark Weiser, 1993).
+    </p>
+    <p class="text-sm mb-2">يعني الكمبيوتر بيخرج برا الديسكتوب ويتزرع في البيئة حوالينا (زي Nike+iPod في الحذاء، ثلاجة ذكية، موزّع صابون أوتوماتيك).</p>
+    <p class="font-bold text-sm mb-1">مقاييس الأجهزة عند Mark Weiser (Slides 29–32):</p>
+    <ul class="list-disc pr-6 text-sm space-y-1 mb-3">
+      <li><span class="en font-bold">Inch-scale (Tabs):</span> أجهزة شخصية صغيرة يمتلك الشخص منها الكثير (أجهزة استشعار، شارات، جوالات).</li>
+      <li><span class="en font-bold">Foot-scale (Pads):</span> تابلت، نوتبوك، ورق رقمي (يمتلك الفرد عدة أجهزة لكن مش لازم معاه دايماً).</li>
+      <li><span class="en font-bold">Yard-scale (Boards):</span> سبورات ذكية وشاشات كبيرة تملكها المؤسسات ويتشاركها الجميع.</li>
+    </ul>
+    <p class="font-bold text-sm mb-1">تحديات التفاعل في Ubicomp (<span class="en">Implicit Input &amp; Context-Awareness</span> — Slides 34–39):</p>
+    <ul class="list-disc pr-6 text-sm space-y-1 mb-3">
+      <li><span class="en font-bold">Implicit Input:</span> إدخال يعتمد على الحساسات (<span class="en">sensor-based input</span> مثل RFID, tilt sensors, proximity IR sensors) بيتجاوز الإدخال الصريح بالكيبورد والماوس عشان يدي النظام "وعي" (<span class="en">awareness</span>) بهوية ومكان ونشاط المستخدم بمجرد وجوده وحركته الطبيعية.</li>
+      <li><span class="en font-bold">Context-Awareness:</span> قدرة النظام على استشعار سياق المستخدم والتصرف بناءً عليه تلقائياً (مثل توقف الموسيقى عند خلع سماعة البلوتوث، أو كتم الصوت عند قلبه).</li>
+      <li><strong>مخاوف وتحديات:</strong> الخصوصية (<span class="en">Privacy</span>)، فقدان السيطرة أو الفهم، والتنبؤ بتصرفات غير متوقعة.</li>
+    </ul>
+    <div class="grid sm:grid-cols-2 gap-4">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec09-slide22-ubicomp.png" alt="Ubiquitous Computing (Slide 22): حذاء Nike + iPod لقياس الجري تلقائياً." data-caption="Ubiquitous Computing (Slide 22): حذاء Nike + iPod لقياس الجري تلقائياً." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Ubiquitous Computing (Slide 22): حذاء Nike + iPod لقياس الجري تلقائياً.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec09-slide35-sensors.png" alt="Different Inputs &amp;amp; Sensors (Slide 35): طاولة باللمس السعوي وحساسات القرب والميل واللمس في PDA." data-caption="Different Inputs &amp;amp; Sensors (Slide 35): طاولة باللمس السعوي وحساسات القرب والميل واللمس في PDA." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Different Inputs &amp; Sensors (Slide 35): طاولة باللمس السعوي وحساسات القرب والميل واللمس في PDA.</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. How it comes in the exam -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">4. كيف تأتي في الامتحان؟</h2>
+  <div class="space-y-3 text-sm">
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>1. MCQs مباشرة:</strong> تحديات اللمس في الموبايل (<span class="en">Fat-Finger, Small keyboards increase errors, Touch Gestures -> All of the above</span>)، وتعريف <span class="en">Ubiquitous Computing</span> حرفياً من سلايد 20.
+    </div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>2. سيناريو سماعة البلوتوث (Final 2024-25 Q2.1):</strong> لما تخلع فردة السماعة والموسيقى تقف تلقائياً — ده مثال على <span class="en font-bold">Context-Awareness (Ubiquitous Computing)</span> و<span class="en font-bold">Implicit Input</span> (كما يعكس <span class="en">Feedback / Natural Mapping</span>).
+    </div>
+  </div>
+</section>
+
+<!-- 5. Keep in mind -->
+<section class="mb-8 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-amber-900 dark:text-amber-200 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
+  <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base">
+    <li><span class="en font-bold">Mobile touch challenges:</span> Fat-Finger, small keyboards (more errors), touch gestures, small screen, mobile context.</li>
+    <li><span class="en font-bold">Ubicomp definition:</span> Making many computers available throughout the physical environment, effectively invisible to the user.</li>
+    <li><span class="en font-bold">Weiser's 3 scales:</span> Inch (Tabs), Foot (Pads), Yard (Boards).</li>
+    <li><span class="en font-bold">Implicit Input:</span> Sensor-based input determining identity, location, affect, or activity without explicit commands.</li>
+  </ul>
+</section>
+
+<!-- 6. Mnemonics -->
+<section class="mb-8 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
+  <p class="text-sm">مقاييس أجهزة Ubicomp بتكبر من البوصة للياردة: <strong>I-F-Y</strong> — <strong>I</strong>nch (في الجيب) → <strong>F</strong>oot (في الشنطة/الإيد) → <strong>Y</strong>ard (على الحائط).</p>
+</section>
+
+<!-- 7. Self Test -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">7. اختبر نفسك (<span class="en">Quick Self-Test</span>)</h2>
+  <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+    <p class="font-semibold en mb-2">Q1: When you walk into a smart classroom and the projector automatically loads your slides based on your phone's RFID badge, what Ubicomp concept is this?</p>
+    <button type="button" data-toggle-answer="l9-q1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">إظهار الإجابة</button>
+    <div id="l9-q1" class="hidden-answer mt-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-sm">
+      <span class="en font-bold">Implicit Input &amp; Context-Awareness</span> (sensor-based recognition of user identity &amp; location without explicit commands).
+    </div>
+  </div>
+</section>
+
+<div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
+  <a href="lec05.html" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">← السابق: Lecture 5</a>
+  <a href="lec01.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">التالي: Lecture 1 →</a>
+</div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
+    <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
+      <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
+    </div>
+  </div>
+
+  <script src="assets/search-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 5: UX &amp; UCD Analysis — مراجعة HCI</title>
+  <script>
+    if (localStorage.getItem('hci_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
+        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="relative w-48 sm:w-64">
+          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
+            <div id="search-results-list"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+  <div>
+    <div class="flex items-center gap-2 mb-1">
+      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200">أهمية #7 في الامتحان</span>
+      <span class="text-xs text-slate-500 dark:text-slate-400">44 سلايد</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="en">Lecture 5: User Experience &amp; UCD Analysis</span></h1>
+    <p class="text-slate-600 dark:text-slate-300 mt-1">أساسيات الـ <span class="en">UX</span>، التصميم المتمحور حول المستخدم (<span class="en">UCD</span>)، تحليل المستخدم (<span class="en">Personas</span>)، تحليل المهام (<span class="en">Participant Observation</span>)، تحليل النطاق والمتطلبات</p>
+  </div>
+  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">
+    <input type="checkbox" data-lec-done="lec05" class="w-4 h-4 accent-emerald-600" />
+    <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">خلصت المحاضرة دي</span>
+  </label>
+</div>
+
+<!-- 1. Big Picture -->
+<section class="mb-6 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
+  <p class="leading-relaxed text-slate-800 dark:text-slate-200">
+    أول خطوة قبل ما ترسم أي شاشة هي إنك تفهم <strong>بتصمّم لمين؟ وعايز يعمل إيه؟ وبيشتغل في أي بيئة؟</strong>
+    المحاضرة دي بتعرفك خصائص تجربة المستخدم الكويسة (<span class="en">Usable, Equitable, Enjoyable, Useful</span>)، وبعدين بتشرح عملية الـ <span class="en">User-Centered Design (UCD)</span> التكرارية، وتدخل في تفاصيل مرحلة التحليل (<span class="en">Analysis Phase</span>): تحليل المستخدمين والـ <span class="en">Personas</span>، تحليل المهام وطرق البحث زي الـ <span class="en">Participant Observation</span>، تحليل النطاق (<span class="en">Domain Analysis</span>)، وأخيراً صياغة المتطلبات (<span class="en">Requirements</span>).
+  </p>
+</section>
+
+<!-- 2. Sections -->
+<section class="mb-8 space-y-6">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
+
+  <!-- Sec 1: UX Foundations -->
+  <div id="sec-ux" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">أولاً: أساسيات تجربة المستخدم (<span class="en">UX Foundations</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600">📝 Not seen in past exams (لم يظهر في الامتحانات المتاحة) <span class="font-normal opacity-90">— مفهوم أساسي (Slides 4–10)</span></span>
+    </div>
+    <p class="leading-relaxed mb-2 text-sm sm:text-base">
+      الـ <span class="en font-bold">User Experience (UX)</span> هي كيف يشعر المستخدم تجاه كل تفاعل مع المنتج. عشان التجربة تكون ممتازة، المنتج لازم يكون:
+    </p>
+    <ul class="list-disc pr-6 text-sm space-y-1">
+      <li><span class="en font-bold">Usable:</span> سهل الاستخدام، التصميم والهيكل والغرض واضحين للجميع (مثال زجاجة الكاتشب المقلوبة!).</li>
+      <li><span class="en font-bold">Equitable:</span> عادل وشامل لكل الناس بمختلف قدراتهم وخلفياتهم ولغاتهم (<span class="en">diverse abilities &amp; backgrounds</span>).</li>
+      <li><span class="en font-bold">Enjoyable:</span> ممتع في الاستخدام ويبني علاقة إيجابية مع المستخدم.</li>
+      <li><span class="en font-bold">Useful:</span> مفيد وبيحل مشكلة حقيقية للمستخدم (<span class="en">solves our problems</span>).</li>
+    </ul>
+  </div>
+
+  <!-- Sec 2: UCD -->
+  <div id="sec-ucd" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثانياً: التصميم المتمحور حول المستخدم (<span class="en">User-Centered Design - UCD</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2024-25 Q1.6</span></span>
+    </div>
+    <p class="leading-relaxed mb-3 text-sm sm:text-base">
+      فلسفة تصميم بتحط المستخدم واحتياجاته في قلب كل مرحلة. <strong>قيمها الأساسية (<span class="en">Core Values</span> — جه MCQ في 2025!):</strong>
+    </p>
+    <ul class="list-disc pr-6 text-sm space-y-1 mb-3">
+      <li><strong>التركيز المبكر على المستخدمين ومهامهم (<span class="en">Focusing on users and their tasks</span>).</strong></li>
+      <li><strong>قياس التقدم نحو أهداف الاستخدام طوال التطوير (<span class="en">Measuring progress towards usability goals</span>).</strong></li>
+      <li><strong>التصميم التكراري (<span class="en">Iterative design — developing and testing in several cycles</span>):</strong> <span class="en">Analyze → Design → Implement (Prototyping) → Evaluate</span>، وإشراك المستخدمين في كل دورة.</li>
+    </ul>
+    <div class="grid sm:grid-cols-2 gap-4">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec05-slide15-ucd-cycle.png" alt="مراحل UCD الأربعة (Slide 15): Understand -&gt; Specify needs -&gt; Design solutions -&gt; Evaluate against needs." data-caption="مراحل UCD الأربعة (Slide 15): Understand -&gt; Specify needs -&gt; Design solutions -&gt; Evaluate against needs." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مراحل UCD الأربعة (Slide 15): Understand -> Specify needs -> Design solutions -> Evaluate against needs.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec05-slide16-ucd-loop.png" alt="حلقة UCD التكرارية (Slide 16): Analyze -&gt; Design -&gt; Implement -&gt; Evaluate." data-caption="حلقة UCD التكرارية (Slide 16): Analyze -&gt; Design -&gt; Implement -&gt; Evaluate." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">حلقة UCD التكرارية (Slide 16): Analyze -> Design -> Implement -> Evaluate.</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <!-- Sec 3: User Analysis & Personas -->
+  <div id="sec-personas" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثالثاً: تحليل المستخدم (<span class="en">User Analysis</span>) والـ <span class="en">Personas</span></h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.1</span></span>
+    </div>
+    <p class="leading-relaxed mb-2 text-sm sm:text-base">
+      <span class="en font-bold">User Analysis:</span> نعرف مين هو المستخدم (العمر، التعليم، اللغة، القيود الجسدية، الخبرة بالتقنية وبالمجال، بيئة العمل، وعلاقات التواصل) ونحدد <span class="en">Multiple Classes of Users</span> (مثلاً نظام الأوليمبياد: Athletes, Family &amp; Friends, Operators, Sysadmins).
+    </p>
+    <p class="leading-relaxed mb-3 text-sm sm:text-base">
+      <span class="en font-bold">Persona:</span> شخصية خيالية (<span class="en">fictitious character</span>) بتوصف ممثل محدد لفئة من المستخدمين (ليها اسم وحياة وشخصية، زي "Nerdy Nina" أو "Yoshi").
+      <strong>ليه بنستخدمها؟</strong> <span class="en font-semibold">To keep the design focused on target users</span> — بتدينا اسم نتكلم بيه، بتركز على المستخدم النموذجي بدل الحالات المتطرفة، وبتشجع التعاطف (<span class="en">empathy</span>).
+      <strong>عيوبها:</strong> ممكن تكون مضللة أو توقعنا في فخ التنميط (<span class="en">Stereotype trap</span>) — وما ينفعش أبداً تستبدل المستخدمين الحقيقيين في التقييم!
+    </p>
+    
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec05-slide22-persona.png" alt="مثال Persona Card (Slide 22): Nerdy Nina — بيانات ديموغرافية، أهداف، إحباطات، وعادات." data-caption="مثال Persona Card (Slide 22): Nerdy Nina — بيانات ديموغرافية، أهداف، إحباطات، وعادات." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مثال Persona Card (Slide 22): Nerdy Nina — بيانات ديموغرافية، أهداف، إحباطات، وعادات.</figcaption>
+    </figure>
+  </div>
+
+  <!-- Sec 4: Task, Domain, and Requirements Analysis -->
+  <div id="sec-task-domain" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">رابعاً: تحليل المهام والنطاق والمتطلبات (<span class="en">Task, Domain &amp; Requirements Analysis</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2024-25 Q2.4</span></span>
+    </div>
+    <ul class="list-disc pr-6 text-sm space-y-2 mb-3">
+      <li><span class="en font-bold">Task Analysis (ما يحتاج المستخدم فعله):</span> نسأل عن الأهداف (<span class="en">Goals</span>)، المهام الفرعية (<span class="en">Subtasks</span>)، التسلسل والشروط المسبقة، التكرار، القيود الزمنية، وماذا لو حصل خطأ.</li>
+      <li><strong>أدوات تحليل المستخدم والمهام (Slides 28–34):</strong>
+        <ul class="list-circle pr-5 mt-1 space-y-1">
+          <li><strong>الملاحظة (<span class="en">Observation</span>):</strong> مشاهدة المستخدمين في بيئتهم الحقيقية (<span class="en">Contextual Inquiry</span>).</li>
+          <li><strong>ملاحظة بالمشاركة (<span class="en font-bold">Participant Observation</span>):</strong> إنك <strong>تنزل تشتغل بنفسك دور المستخدم</strong> (مثلاً تلعب دور موظف الشباك في البنك في مرحلة التحليل!) — فكرة ممتازة جداً (<span class="en">Good idea</span>) عشان تفهم تفاصيل الشغل والصعوبات من جوه! (ده جه بالحرف في Final 2024-25 Q2.4!).</li>
+          <li><strong>المقابلات (<span class="en">Interviews</span>):</strong> مفيدة لكن لوحدها مش كفاية لأن المستخدم ممكن ينسى أو يتكسف أو يخلط بين اللي المفروض يحصل واللي بيحصل فعلاً.</li>
+        </ul>
+      </li>
+      <li><span class="en font-bold">Domain Analysis:</span> استخراج عناصر النطاق (<span class="en">People, Physical objects, Information objects</span>)، العلاقات بينهم (<span class="en">Relations</span>)، والتعددية (<span class="en">Multiplicities: ! = 1, ? = 0..1, + = 1+, * = 0+</span>).</li>
+      <li><span class="en font-bold">Requirements Analysis:</span> تجميع مخرجات (Users + Tasks + Domain) لصياغة الوظائف المطلوبة والخصائص غير الوظيفية (<span class="en">Nonfunctional</span> مثل دعم 12 لغة أو زمن استجابة &lt; 30 ثانية).</li>
+    </ul>
+    <div class="grid sm:grid-cols-2 gap-3">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec05-slide38-domain-mult.png" alt="Domain Analysis مع Multiplicities (Slide 38): الكيانات والعلاقات والأعداد." data-caption="Domain Analysis مع Multiplicities (Slide 38): الكيانات والعلاقات والأعداد." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Domain Analysis مع Multiplicities (Slide 38): الكيانات والعلاقات والأعداد.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec05-slide39-req.png" alt="Requirements Analysis (Slide 39): مدخلاتها الثلاثة Users + Tasks + Domain." data-caption="Requirements Analysis (Slide 39): مدخلاتها الثلاثة Users + Tasks + Domain." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Requirements Analysis (Slide 39): مدخلاتها الثلاثة Users + Tasks + Domain.</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. How it comes in the exam -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">4. كيف تأتي في الامتحان؟</h2>
+  <div class="space-y-3 text-sm">
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>1. سؤال موظف البنك (Final 2024-25 Q2.4 — 3 marks):</strong> هل فكرة كويسة تلعب دور موظف الشباك بنفسك أثناء مرحلة التحليل؟ وما اسم النشاط؟
+      <p class="mt-1 en bg-emerald-50 dark:bg-emerald-950/40 p-2 rounded"><strong>Yes, it is a great idea</strong> because it helps you experience the real workflow, pain points, and constraints firsthand. This belongs to <strong>Task Analysis (specifically Participant Observation)</strong>.</p>
+    </div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>2. MCQs:</strong> الغرض من الـ <span class="en">Personas</span> (<span class="en">To keep the design focused on target users</span> — مش <span class="en">replace real users</span>!)، والقيم الأساسية لـ <span class="en">UCD</span> (<span class="en">All of the above</span>).
+    </div>
+  </div>
+</section>
+
+<!-- 5. Keep in mind -->
+<section class="mb-8 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-amber-900 dark:text-amber-200 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
+  <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base">
+    <li><span class="en font-bold">UX 4 Pillars:</span> Usable, Equitable, Enjoyable, Useful.</li>
+    <li><span class="en font-bold">Personas:</span> Fictitious characters representing user classes; keep design focused &amp; build empathy; do NOT replace real users.</li>
+    <li><span class="en font-bold">Participant Observation:</span> Playing the role of the actual user during Task Analysis.</li>
+    <li><span class="en font-bold">Analysis 4 Parts:</span> User analysis, Task analysis, Domain analysis, Requirements analysis.</li>
+  </ul>
+</section>
+
+<!-- 6. Mnemonics -->
+<section class="mb-8 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
+  <p class="text-sm">خطوات التحليل الأربعة: <span class="en font-bold">U-T-D-R</span> (<strong>U</strong>ser — <strong>T</strong>ask — <strong>D</strong>omain — <strong>R</strong>equirements) = بالترتيب: "مين <strong>U</strong> ← هيعمل إيه <strong>T</strong> ← فين ومع إيه <strong>D</strong> ← يطلّع متطلبات <strong>R</strong>".</p>
+</section>
+
+<!-- 7. Self Test -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">7. اختبر نفسك (<span class="en">Quick Self-Test</span>)</h2>
+  <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+    <p class="font-semibold en mb-2">Q1 (MCQ): Why are interviews alone often insufficient for Task Analysis?</p>
+    <p class="text-sm en text-slate-600 dark:text-slate-300 mb-2">A. Users may forget details or confuse what actually happens with what is supposed to happen &nbsp;|&nbsp; B. Users never talk &nbsp;|&nbsp; C. Interviews replace prototypes &nbsp;|&nbsp; D. None</p>
+    <button type="button" data-toggle-answer="l5-q1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">إظهار الإجابة</button>
+    <div id="l5-q1" class="hidden-answer mt-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-sm">
+      <strong>الإجابة: A</strong> — عشان كده بنجمع بين المقابلات والملاحظة المباشرة (<span class="en">Observation / Participant Observation</span>).
+    </div>
+  </div>
+</section>
+
+<div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
+  <a href="lec04.html" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">← السابق: Lecture 4</a>
+  <a href="lec09.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">التالي: Lecture 9 →</a>
+</div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
+    <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
+      <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
+    </div>
+  </div>
+
+  <script src="assets/search-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

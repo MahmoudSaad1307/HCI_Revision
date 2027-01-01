@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 1: Introduction to HCI — مراجعة HCI</title>
+  <script>
+    if (localStorage.getItem('hci_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
+        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="relative w-48 sm:w-64">
+          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
+            <div id="search-results-list"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+  <div>
+    <div class="flex items-center gap-2 mb-1">
+      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">أساس نظري (#9)</span>
+      <span class="text-xs text-slate-500 dark:text-slate-400">34 سلايد</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="en">Lecture 1: Introduction to HCI</span></h1>
+    <p class="text-slate-600 dark:text-slate-300 mt-1">تعريف <span class="en">HCI</span> وأهميته، العلوم المرتبطة، الفرق بين <span class="en">UI</span> و<span class="en">UX</span>، تطور الشاشات، وأبعاد الـ <span class="en">Usability</span></p>
+  </div>
+  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">
+    <input type="checkbox" data-lec-done="lec01" class="w-4 h-4 accent-emerald-600" />
+    <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">خلصت المحاضرة دي</span>
+  </label>
+</div>
+
+<!-- 1. Big Picture -->
+<section class="mb-6 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
+  <p class="leading-relaxed text-slate-800 dark:text-slate-200">
+    دي المحاضرة التأسيسية للمنهج كله: بتعرفنا يعني إيه <span class="en">HCI</span>، وليه تصميم الواجهة الوحش بيكلف فلوس ووقت وأخطاء (أو حتى أرواح زي في الطيران والطب!)، وبتعرض تطور تصميم الشاشات من السبعينات لحد النهارده، وتختم بتعريف <strong>أبعاد القابلية للاستخدام (<span class="en">Usability: Learnability, Efficiency, Safety</span>)</strong> اللي كل محاضرات المنهج الجاية بتتشرح عشانهم.
+  </p>
+</section>
+
+<!-- 2. Sections -->
+<section class="mb-8 space-y-6">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
+
+  <!-- Sec 1: What is HCI & Disciplines -->
+  <div id="sec-hci-intro" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">أولاً: ما هو الـ <span class="en">HCI</span> والعلوم المتداخلة فيه؟</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600">📝 Not seen in past exams (لم يظهر في الامتحانات المتاحة) <span class="font-normal opacity-90">— أساس للمنهج (Slides 3–13)</span></span>
+    </div>
+    <p class="leading-relaxed mb-3 text-sm sm:text-base">
+      <span class="en font-bold">Human-Computer Interaction (HCI):</span> مجال بيهتم بـ <strong>تصميم وتقييم وتنفيذ</strong> أنظمة حاسوبية تفاعلية للاستخدام البشري (<span class="en">design, evaluation and implementation of interactive computing systems for human use</span>).
+      والمصطلح الأشمل اليومين دول هو <span class="en font-bold">User Experience (UX)</span>.
+    </p>
+    <ul class="list-disc pr-6 text-sm space-y-1 mb-3">
+      <li><strong>أهمية HCI:</strong> الواجهة السيئة بتضيع وقت المستخدم، تزود الأخطاء وتكاليف الدعم (<span class="en">costly user errors</span>)، وبتفشل المنتجات في السوق؛ كمان ليها بُعد اجتماعي وأخلاقي (تجنّب أزمات زي خطأ التصويت أو الحوادث الطبية).</li>
+      <li><strong>3 مجالات رئيسية بتكوّن HCI:</strong> فهم البشر (<span class="en">Psychology, Social Science, Linguistics</span>)، تصميم التقنية (<span class="en">Interaction/Industrial/Graphic Design</span>)، وبناء التقنية (<span class="en">Computer Science, Engineering, Robotics</span>).</li>
+      <li><strong>الفرق بين <span class="en">UI</span> و<span class="en">UX</span>:</strong> الـ <span class="en">UI</span> هو الشاشة والأدوات اللي بتلمسها (<span class="en">tangible controls</span>)، أما الـ <span class="en">UX</span> هو الشعور والانطباع الكلي أثناء وبعد الاستخدام.</li>
+    </ul>
+    
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec01-slide07-disciplines.png" alt="دوائر العلوم المرتبطة بـ HCI (Slide 7): تقاطع Understanding Humans + Designing Tech + Building Tech." data-caption="دوائر العلوم المرتبطة بـ HCI (Slide 7): تقاطع Understanding Humans + Designing Tech + Building Tech." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">دوائر العلوم المرتبطة بـ HCI (Slide 7): تقاطع Understanding Humans + Designing Tech + Building Tech.</figcaption>
+    </figure>
+  </div>
+
+  <!-- Sec 2: History & UI Hall of Shame -->
+  <div id="sec-history" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثانياً: تطور الشاشات وأمثلة <span class="en">UI Hall of Shame</span></h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600">📝 Not seen in past exams (لم يظهر في الامتحانات المتاحة) <span class="font-normal opacity-90">— توضيح أخطاء التصميم (Slides 18–25)</span></span>
+    </div>
+    <ul class="list-disc pr-6 text-sm space-y-1 mb-3">
+      <li><strong>السبعينات (1970s):</strong> شاشة مزدحمة، اختصارات مبهمة (<span class="en">PUD, RD, MPD</span>)، رسائل خطأ غامضة (<span class="en">ENTRY ERROR XX4656...</span>)، ونص أخضر على خلفية سوداء.</li>
+      <li><strong>الثمانينات (1980s):</strong> تجميع ومحاذاة أفضل، عناوين واضحة، رسائل مفهومة، وأوامر باستخدام مفاتيح الوظائف (<span class="en">F1-Help, F3-Exit</span>).</li>
+      <li><strong>التسعينات وما بعدها (1990s+):</strong> حدود وبراويز بصرية، قوائم منسدلة (<span class="en">Drop-downs</span>)، وأزرار ورسوم (<span class="en">GUI</span>).</li>
+      <li><strong>أمثلة سيئة (<span class="en">UI Hall of Shame</span>):</strong> اختيار شهادة عن طريق Scrollbar أفقي (الأحسن Listbox + Preview)، ساعة بعقارب بتظبطها بكليك يمين وشمال، وClippy المزعج!</li>
+    </ul>
+    <div class="grid sm:grid-cols-3 gap-3">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec01-slide18-1970s.png" alt="شاشة السبعينات (Slide 18): ازدحام، تسميات مبهمة، ورسالة خطأ غير مفهومة." data-caption="شاشة السبعينات (Slide 18): ازدحام، تسميات مبهمة، ورسالة خطأ غير مفهومة." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">شاشة السبعينات (Slide 18): ازدحام، تسميات مبهمة، ورسالة خطأ غير مفهومة.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec01-slide19-1980s.png" alt="شاشة الثمانينات (Slide 19): تجميع واضح وتسميات مفهومة ومفاتيح وظائف." data-caption="شاشة الثمانينات (Slide 19): تجميع واضح وتسميات مفهومة ومفاتيح وظائف." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">شاشة الثمانينات (Slide 19): تجميع واضح وتسميات مفهومة ومفاتيح وظائف.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec01-slide20-1990s.png" alt="شاشة التسعينات (Slide 20): حدود بصرية، Dropdowns، وأزرار." data-caption="شاشة التسعينات (Slide 20): حدود بصرية، Dropdowns، وأزرار." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">شاشة التسعينات (Slide 20): حدود بصرية، Dropdowns، وأزرار.</figcaption>
+    </figure>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-3 mt-3">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec01-slide21-shame.png" alt="Hall of Shame (Slide 21): اختيار نمط شهادة عن طريق Scrollbar!" data-caption="Hall of Shame (Slide 21): اختيار نمط شهادة عن طريق Scrollbar!" loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Hall of Shame (Slide 21): اختيار نمط شهادة عن طريق Scrollbar!</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec01-slide22-redesigned.png" alt="النسخة المحسّنة (Slide 22): استبدال الـ Scrollbar بـ Listbox واضحة." data-caption="النسخة المحسّنة (Slide 22): استبدال الـ Scrollbar بـ Listbox واضحة." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">النسخة المحسّنة (Slide 22): استبدال الـ Scrollbar بـ Listbox واضحة.</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <!-- Sec 3: Usability Goals -->
+  <div id="sec-usability" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثالثاً: أهداف القابلية للاستخدام (<span class="en">Usability Dimensions</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900/40 dark:text-amber-200 dark:border-amber-700">📌 Asked before (جاء سابقاً) <span class="font-normal opacity-90">— أساس لكل أسئلة Critique (Slides 26–34)</span></span>
+    </div>
+    <p class="leading-relaxed mb-2 text-sm sm:text-base">
+      <span class="en font-bold">Usability:</span> مدى سهولة وفاعلية استخدام المنتج بواسطة مستخدم معين لتحقيق هدف محدد. أبعادها الأساسية في هذا المنهج:
+    </p>
+    <ul class="list-disc pr-6 text-sm space-y-1.5">
+      <li><span class="en font-bold">Learnability:</span> سهولة تعلّم الواجهة في أول مرة.</li>
+      <li><span class="en font-bold">Efficiency:</span> سرعة الأداء للخبير بعد ما يتعلمها.</li>
+      <li><span class="en font-bold">Safety (Low error rate &amp; Error recovery):</span> تقليل الأخطاء وسهولة التراجع عنها.</li>
+      <li><span class="en font-bold">Memorability:</span> سهولة التذكر لو رجعت للواجهة بعد فترة انقطاع.</li>
+      <li><span class="en font-bold">Satisfaction:</span> مدى رضا ومتعة المستخدم.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. How it comes in the exam -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">4. كيف تأتي في الامتحان؟</h2>
+  <p class="text-sm">المحاضرة دي تمهيدية، ولم يأتِ منها سؤال مباشر بمفرده في امتحاني 2025 و2026، لكنها بتوفر لك المفاهيم العامة لأسئلة الـ <span class="en">UI Critique</span> (زي ذكر أبعاد الـ Usability: Learnability, Efficiency, Safety).</p>
+</section>
+
+<!-- 5. Keep in mind -->
+<section class="mb-8 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-amber-900 dark:text-amber-200 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
+  <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base">
+    <li><span class="en font-bold">3 Main Usability Focus Areas in this course:</span> Learnability (Lec 2), Efficiency (Lec 3), Safety (Lec 4).</li>
+    <li><span class="en font-bold">UI vs UX:</span> UI is the interface elements/controls; UX is the overall user feeling &amp; experience.</li>
+    <li><span class="en font-bold">Remember:</span> You (the developer) are NOT the user! Always design for the real user.</li>
+  </ul>
+</section>
+
+<!-- 6. Mnemonics -->
+<section class="mb-8 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
+  <p class="text-sm">ركائز الـ Usability الخمسة: <span class="en font-bold">L-E-M-E-S</span> (<strong>L</strong>earnability — <strong>E</strong>fficiency — <strong>M</strong>emorability — <strong>E</strong>rrors/Safety — <strong>S</strong>atisfaction) = كلمة <strong>"لَمَس"</strong>!</p>
+</section>
+
+<!-- 7. Self Test -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">7. اختبر نفسك (<span class="en">Quick Self-Test</span>)</h2>
+  <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+    <p class="font-semibold en mb-2">Q1: What were the main usability flaws in 1970s screens compared to 1980s/1990s screens?</p>
+    <button type="button" data-toggle-answer="l1-q1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">إظهار الإجابة</button>
+    <div id="l1-q1" class="hidden-answer mt-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-sm">
+      <span class="en">Vague/abbreviated captions (e.g., PUD, RD), visual clutter with no grouping, and cryptic error messages (e.g., ENTRY ERROR XX4656...).</span>
+    </div>
+  </div>
+</section>
+
+<div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
+  <a href="lec09.html" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">← السابق: Lecture 9</a>
+  <a href="exam-2026.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">حل امتحان 2026 →</a>
+</div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
+    <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
+      <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
+    </div>
+  </div>
+
+  <script src="assets/search-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأسئلة الأكثر تكراراً — مراجعة HCI</title>
+  <script>
+    if (localStorage.getItem('hci_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
+        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="relative w-48 sm:w-64">
+          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
+            <div id="search-results-list"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+<div class="mb-6 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h1 class="text-2xl sm:text-3xl font-extrabold">🔥 الأسئلة والأنماط الأكثر تكراراً في الامتحانات</h1>
+  <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">مبني على مقارنة كاملة لامتحاني الفاينال 2025-26 (4/1/2026) و2024-25 (20/1/2025). التنبؤ يعتمد على الامتحانات المتاحة فقط؛ لا تهمل باقي المنهج.</p>
+</div>
+
+<div class="space-y-4">
+  <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900">
+    <div class="flex justify-between items-center mb-2">
+      <h2 class="text-lg font-extrabold text-rose-700 dark:text-rose-300">1. مسألة KLM (5 درجات ثابتة في Q3.4 في الامتحانين!)</h2>
+      <a href="lec03.html#sec-klm" class="text-xs font-bold text-indigo-600 hover:underline">🔗 Lec 3</a>
+    </div>
+    <p class="text-sm mb-2">في 2025: حذف ملف بـ <code>CTRL+D</code> (5.06s). في 2026: إعادة تسمية ملف بـ <code>F2</code> + <code>"Report"</code> + <code>Enter</code> (6.74s). دايماً بيكتب: <span class="en font-semibold">"Hand starts and ends on mouse"</span>.</p>
+    <div class="text-xs bg-slate-100 dark:bg-slate-800 p-2.5 rounded-lg en">Formula checklist: M (1.2s), P (1.1s), BB click (0.2s), H (0.4s), K (0.28s per keystroke including F2/Ctrl/D/Enter).</div>
+  </div>
+
+  <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900">
+    <div class="flex justify-between items-center mb-2">
+      <h2 class="text-lg font-extrabold text-rose-700 dark:text-rose-300">2. سيناريو تحديد الخطأ البشري (Description Slip) — Q2.3 في الامتحانين!</h2>
+      <a href="lec04.html#sec-human-error" class="text-xs font-bold text-indigo-600 hover:underline">🔗 Lec 4</a>
+    </div>
+    <p class="text-sm">في 2025: قصد تغيير الفتيس ففتح نور العربية. في 2026: قصد يرفع السطوع فضغط زرار الصوت اللي جنبه بنفس أيقونة الشمس. الإجابة في الحالتين: <span class="en font-bold">Description Slip</span> + التبرير بتشابه الشكل والمكان مع صحة نية المستخدم.</p>
+  </div>
+
+  <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+    <div class="flex justify-between items-center mb-2">
+      <h2 class="text-lg font-extrabold text-amber-800 dark:text-amber-300">3. تعريف مفهوم في جملتين كحد أقصى — Q3.1 (4 درجات)</h2>
+      <a href="lec02.html" class="text-xs font-bold text-indigo-600 hover:underline">🔗 Lec 2 &amp; Lec 6</a>
+    </div>
+    <p class="text-sm">جاءت: <span class="en font-semibold">Metaphors, Simplicity, Consistency, Natural Mapping</span>. احفظ التعريفات الإنجليزية الدقيقة من قسم <span class="en">Keep in Mind</span>!</p>
+  </div>
+
+  <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+    <div class="flex justify-between items-center mb-2">
+      <h2 class="text-lg font-extrabold text-amber-800 dark:text-amber-300">4. ميزة وعيب تقنية (Q3.2 — درجتان)</h2>
+      <a href="lec07.html#sec-paper" class="text-xs font-bold text-indigo-600 hover:underline">🔗 Lec 7 &amp; Lec 8</a>
+    </div>
+    <p class="text-sm">في 2025: <span class="en">Think-Aloud</span>. في 2026: <span class="en">Paper Prototypes</span>. المتوقع أيضاً: <span class="en">Wizard of Oz</span> أو <span class="en">Heuristic Evaluation</span>.</p>
+  </div>
+
+  <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900">
+    <div class="flex justify-between items-center mb-2">
+      <h2 class="text-lg font-extrabold text-amber-800 dark:text-amber-300">5. سؤال تفاعلي ذكي بصيغة "Example of ...... and ......" — Q2.1</h2>
+      <a href="lec02.html" class="text-xs font-bold text-indigo-600 hover:underline">🔗 Lec 2 &amp; Lec 9</a>
+    </div>
+    <p class="text-sm">في 2025: سماعة بلوتوث توقف الأغنية تلقائياً (<span class="en">Context-Awareness &amp; Implicit Input</span>). في 2026: تدوير الخريطة بصابعين (<span class="en">Natural Mapping &amp; Feedback</span>).</p>
+  </div>
+
+  <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-900">
+    <div class="flex justify-between items-center mb-2">
+      <h2 class="text-lg font-extrabold text-indigo-700 dark:text-indigo-300">6. تقييم لقطات الشاشة (Q4 — 10 درجات)</h2>
+      <a href="exam-2025.html" class="text-xs font-bold text-indigo-600 hover:underline">🔗 نماذج محلولة</a>
+    </div>
+    <p class="text-sm">ركز على الفرق بين مبادئ <strong>Efficiency</strong> (Shortcuts, Defaults, Anticipation, AutoComplete) ومبادئ <strong>Usability</strong> العامة (Consistency, Affordance, Simplicity, Alignment, White Space, Error Prevention, Confirmation Dialog flaws).</p>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
+    <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
+      <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
+    </div>
+  </div>
+
+  <script src="assets/search-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

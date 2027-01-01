@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 7: Prototyping — مراجعة HCI</title>
+  <script>
+    if (localStorage.getItem('hci_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
+        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="relative w-48 sm:w-64">
+          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
+            <div id="search-results-list"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+  <div>
+    <div class="flex items-center gap-2 mb-1">
+      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">أهمية #4 في الامتحان</span>
+      <span class="text-xs text-slate-500 dark:text-slate-400">40 سلايد</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="en">Lecture 7: Prototyping</span></h1>
+    <p class="text-slate-600 dark:text-slate-300 mt-1">النماذج الأولية: <span class="en">Low vs. High Fidelity, Wireframes, Breadth vs. Depth, Paper Prototypes, Computer Prototypes, Wizard of Oz</span></p>
+  </div>
+  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">
+    <input type="checkbox" data-lec-done="lec07" class="w-4 h-4 accent-emerald-600" />
+    <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">خلصت المحاضرة دي</span>
+  </label>
+</div>
+
+<!-- 1. Big Picture -->
+<section class="mb-6 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
+  <p class="leading-relaxed text-slate-800 dark:text-slate-200">
+    قبل ما تضيع شهور في كتابة كود وبعدين تكتشف إن الفكرة غلط، بنعمل <strong>نموذج أولي (<span class="en">Prototype</span>)</strong> رخيص وسريع التعديل عشان نختبر التصميم مع المستخدمين. المحاضرة دي بتغطي أبعاد الدقة (<span class="en">Fidelity: Breadth &amp; Depth</span>)، ومقارنة الأنواع الثلاثة الكبار اللي بيجوا دايماً في الامتحان: <strong>الورقي (<span class="en">Paper Prototype</span>)</strong>، <strong>الكمبيوتر (<span class="en">Computer Prototype</span>)</strong> لقياس الكفاءة، و<strong>ساحر أوز (<span class="en">Wizard of Oz</span>)</strong> لمحاكاة الأنظمة الذكية والصوتية!
+  </p>
+</section>
+
+<!-- 2. Sections -->
+<section class="mb-8 space-y-6">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
+
+  <!-- Sec 1: Why Prototype & Fidelity -->
+  <div id="sec-fidelity" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">أولاً: ليه بنعمل Prototype؟ ومفهوم الـ <span class="en">Fidelity</span> و<span class="en">Wireframes</span></h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q2.2; Final 2024-25 Q1.10</span></span>
+    </div>
+    <p class="leading-relaxed mb-3">
+      الـ <span class="en font-bold">Prototype</span> هو نموذج أولي مبكر بيساعدنا نتعلم عن التصميم: نكتشف المشاكل بدري بتكلفة رخيصة، نناقش الفريق والعميل، ونستقر على الفكرة الصح. ينقسم حسب الدقة (<span class="en">Fidelity</span>) إلى:
+    </p>
+    <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base mb-3">
+      <li><span class="en font-bold">Low Fidelity (lo-fi):</span> تفاصيل أقل، غير تفاعلي غالباً (مثل <span class="en">Wireframes</span> والورق)، يُستخدم في البداية لاختبار الأفكار وهيكل الصفحات (<span class="en">Information Architecture</span>) وسهل تغييره بتكلفة شبه معدومة.</li>
+      <li><span class="en font-bold">High Fidelity (hi-fi):</span> قريب جداً من شكل وإحساس المنتج النهائي (<span class="en">look and feel</span>)، غالباً تفاعلي، يُستخدم في المراحل المتقدمة. <strong>عيوب الـ Hi-Fi (احفظها عشان تريكة MCQ امتحان 2025!):</strong> (1) بياخد وقت طويل في بنائه، (2) المقيّمين بيركزوا على تفاصيل تافهة (ألوان/خطوط) بدل المحتوى، (3) توقعات المستخدم بتبقى عالية أوي!</li>
+    </ul>
+    <p class="leading-relaxed text-sm mb-3">
+      <strong>أبعاد الـ Fidelity (<span class="en">Fidelity is Multidimensional</span>):</strong>
+    </p>
+    <ul class="list-disc pr-6 text-sm space-y-1 mb-3">
+      <li><span class="en font-bold">Breadth (Horizontal prototype):</span> نسبة المميزات المغطاة (<span class="en">fraction of features covered</span>) — شاشات كتير بس من غير عمق برمجي.</li>
+      <li><span class="en font-bold">Depth (Vertical prototype):</span> درجة التنفيذ الفعلي للوظيفة (<span class="en">degree of functionality</span>) — ميزة واحدة أو عدد قليل بس شغالة <span class="en">end-to-end</span>.</li>
+      <li><span class="en font-bold">Local prototype:</span> ضيق في الاتنين (ميزة محددة وبعمق قليل). <span class="en font-bold">Full system:</span> واسع وعميق.</li>
+    </ul>
+    <div class="grid sm:grid-cols-2 gap-4">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec07-slide14-breadth-depth.png" alt="مخطط Breadth vs Depth (Slide 14): يوضح Horizontal vs Vertical vs Local vs Full system. مهم لسؤال تحديد نوع الـ Fidelity في 2026 Q2.2." data-caption="مخطط Breadth vs Depth (Slide 14): يوضح Horizontal vs Vertical vs Local vs Full system. مهم لسؤال تحديد نوع الـ Fidelity في 2026 Q2.2." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مخطط Breadth vs Depth (Slide 14): يوضح Horizontal vs Vertical vs Local vs Full system. مهم لسؤال تحديد نوع الـ Fidelity في 2026 Q2.2.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec07-slide15-comparison.png" alt="جدول مقارنة Low-fidelity vs High-fidelity (Slide 15): القوة، التوقيت، وتكلفة تعديل الشكل والترتيب." data-caption="جدول مقارنة Low-fidelity vs High-fidelity (Slide 15): القوة، التوقيت، وتكلفة تعديل الشكل والترتيب." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">جدول مقارنة Low-fidelity vs High-fidelity (Slide 15): القوة، التوقيت، وتكلفة تعديل الشكل والترتيب.</figcaption>
+    </figure>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-4 mt-3">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec07-slide09-wireframe.png" alt="Wireframe Flow (Slide 9): تخطيط أولي بالخطوط والمربعات لهيكل التطبيق قبل إضافة الألوان." data-caption="Wireframe Flow (Slide 9): تخطيط أولي بالخطوط والمربعات لهيكل التطبيق قبل إضافة الألوان." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Wireframe Flow (Slide 9): تخطيط أولي بالخطوط والمربعات لهيكل التطبيق قبل إضافة الألوان.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec07-slide37-matrix.png" alt="مصفوفة اختيار النموذج المناسب (Slide 37): Scope of coverage (Vertical/Horizontal) مع Fidelity (Low/High)." data-caption="مصفوفة اختيار النموذج المناسب (Slide 37): Scope of coverage (Vertical/Horizontal) مع Fidelity (Low/High)." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مصفوفة اختيار النموذج المناسب (Slide 37): Scope of coverage (Vertical/Horizontal) مع Fidelity (Low/High).</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <!-- Sec 2: Paper Prototypes -->
+  <div id="sec-paper" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثانياً: النماذج الورقية (<span class="en">Paper Prototypes</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q3.2; Final 2024-25 Q2.2</span></span>
+    </div>
+    <p class="leading-relaxed mb-3">
+      رسم تفاعلي باليد على الورق (<span class="en">sketching screens on paper</span>) واستخدام كروت أو شفافيات وPost-it لتغيير الشاشات لما المستخدم "يضغط" بصباعه أو بقلم، حيث يقوم إنسان بلعب دور الكمبيوتر (<span class="en">human simulates the computer</span>). (ممكن أيضاً عمل Low-fi من الخشب زي أول نموذج لـ Palm Pilot!).
+    </p>
+    <div class="grid sm:grid-cols-2 gap-3 text-sm mb-3">
+      <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+        <strong>المميزات (<span class="en">Why Paper Prototyping?</span>):</strong>
+        <ul class="list-disc pr-5 mt-1">
+          <li>أسرع في التعديل والرسم من الكود (<span class="en">Faster to build &amp; modify</span>).</li>
+          <li>بيخلي المستخدم يركز على المفاهيم والهيكل مش الألوان، وبيديله حرية النقد (<span class="en">more license to suggest changes</span>).</li>
+          <li>أدوات بسيطة ومشاركة كاملة للفريق، وممكن تجربة بدائل متعددة (<span class="en">multiple alternatives</span>).</li>
+        </ul>
+      </div>
+      <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+        <strong>العيوب (<span class="en">Disadvantages</span> — سلايد 29):</strong>
+        <ul class="list-disc pr-5 mt-1">
+          <li>لا يصلح لاختبار <strong>الكفاءة والسرعة (<span class="en">Doesn't test efficiency/performance</span>)</strong> لأن استجابة الإنسان أبطأ من الكمبيوتر.</li>
+          <li>صعب يختبر التفاعلات الدقيقة زي التحويم بالماوس (<span class="en">hovering</span>) أو الأنماط الحركية.</li>
+          <li>ممكن يبان غير جاد لبعض العملاء (<span class="en">unpolished look</span>).</li>
+        </ul>
+      </div>
+    </div>
+    
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec07-slide22-bigdark.png" alt="نموذج ورقي عملي (Slide 22): الكتابة بخط كبير وداكن + كروت وألوان واضحة. تذكّر سؤال Final 2024-25 Q2.2 عن زميلك اللي رسم الشاشات على ورق وبيبدلها عند الضغط بالقلم!" data-caption="نموذج ورقي عملي (Slide 22): الكتابة بخط كبير وداكن + كروت وألوان واضحة. تذكّر سؤال Final 2024-25 Q2.2 عن زميلك اللي رسم الشاشات على ورق وبيبدلها عند الضغط بالقلم!" loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">نموذج ورقي عملي (Slide 22): الكتابة بخط كبير وداكن + كروت وألوان واضحة. تذكّر سؤال Final 2024-25 Q2.2 عن زميلك اللي رسم الشاشات على ورق وبيبدلها عند الضغط بالقلم!</figcaption>
+    </figure>
+  </div>
+
+  <!-- Sec 3: Computer Prototypes -->
+  <div id="sec-computer" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثالثاً: نماذج الكمبيوتر (<span class="en">Computer Prototypes</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2024-25 Q1.1</span></span>
+    </div>
+    <p class="leading-relaxed mb-3">
+      محاكاة تفاعلية على السوفتوير (<span class="en">Interactive software simulation</span>): بتكون <strong><span class="en">High-fidelity in look &amp; feel</span></strong> لكن <strong><span class="en">Low-fidelity in depth</span></strong> (ممكن تكون Horizontal بتغطي الشاشات من غير Backend).
+    </p>
+    <p class="text-sm font-bold mb-1">إيه اللي بنتعلمه منها زيادة عن الورقي؟ (سلايد 32 — جه MCQ!):</p>
+    <ul class="list-disc pr-6 text-sm space-y-1 mb-3">
+      <li><span class="en font-semibold">Screen layout, Colors, fonts, icons.</span></li>
+      <li><span class="en font-semibold">Interactive feedback</span> (هل المستخدم لاحظ شريط الحالة أو تغيّر المؤشر؟).</li>
+      <li><span class="en font-semibold">Efficiency issues</span> (هل الأزرار كبيرة كفاية؟ قريبة أوي؟ القائمة طويلة؟). عشان كده في امتحان 2025 الإجابة كانت <span class="en font-bold">Computer prototype</span>!</li>
+    </ul>
+    
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec07-slide31-computer.png" alt="Computer Prototype (Slide 31): أداة تصميم رقمية تعطي شكل وتفاعل حقيقي لقياس Efficiency والـ Feedback." data-caption="Computer Prototype (Slide 31): أداة تصميم رقمية تعطي شكل وتفاعل حقيقي لقياس Efficiency والـ Feedback." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Computer Prototype (Slide 31): أداة تصميم رقمية تعطي شكل وتفاعل حقيقي لقياس Efficiency والـ Feedback.</figcaption>
+    </figure>
+  </div>
+
+  <!-- Sec 4: Wizard of Oz -->
+  <div id="sec-woz" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">رابعاً: نموذج ساحر أوز (<span class="en">Wizard of Oz Prototype</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q2.2 (2 marks)</span></span>
+    </div>
+    <p class="leading-relaxed mb-3">
+      فكرته: <span class="en font-bold">"man behind the curtain"</span> — المستخدم بيتعامل مع واجهة كمبيوتر شكلها حقيقي وذكي، لكن في الحقيقة في <strong>إنسان تاني قاعد في غرفة تانية بيتحكم في ردود النظام من ورا الستار</strong> (<span class="en">two connected computers, human pretending to be the computer</span>).
+    </p>
+    <ul class="list-disc pr-6 text-sm space-y-1 mb-3">
+      <li><strong>ممتاز جداً في محاكاة التكنولوجيا المستقبلية أو المعقدة:</strong> مثل <span class="en font-bold">Speech recognition / Voice assistants / AI learning</span> (زي سؤال المساعد الصوتي للمستشفى في Final 2025-26 Q2.2!).</li>
+      <li>بيوفر إحساس تفاعل عالي جداً (<span class="en">high degree of interactivity &amp; flexible behavior</span>) من غير برمجة Backend معقد.</li>
+      <li><strong>مشكلة أساسية (<span class="en">Issues</span>):</strong> عندك <strong>واجهتين</strong> تهتم بيهم: واجهة المستخدم (<span class="en">user's UI</span>) وواجهة الساحر (<span class="en">wizard's UI</span>)!</li>
+    </ul>
+    
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec07-slide35-woz.png" alt="مخطط Wizard of Oz (Slide 35): جهازين متصلين؛ المستخدم بيتفاعل مع واجهة، وإنسان تاني بيتحكم في الردود كأنه الكمبيوتر." data-caption="مخطط Wizard of Oz (Slide 35): جهازين متصلين؛ المستخدم بيتفاعل مع واجهة، وإنسان تاني بيتحكم في الردود كأنه الكمبيوتر." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مخطط Wizard of Oz (Slide 35): جهازين متصلين؛ المستخدم بيتفاعل مع واجهة، وإنسان تاني بيتحكم في الردود كأنه الكمبيوتر.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. How it comes in the exam -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">4. كيف تأتي في الامتحان؟</h2>
+  <div class="space-y-3 text-sm">
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>1. سيناريو المساعد الصوتي لمهام محددة end-to-end (Final 2025-26 Q2.2):</strong>
+      <p class="mt-1"><strong>النوع:</strong> <span class="en font-bold">Wizard of Oz Prototype</span> (لمحاكاة التفاعل الصوتي الذكي). <strong>الـ Fidelity:</strong> <span class="en font-bold">Vertical Prototype (Low breadth, High depth)</span> لأن المهام قليلة لكن منفذة end-to-end، وغالباً <span class="en">High-fidelity in look &amp; feel/interactivity</span> قدام المستخدم.</p>
+    </div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>2. ميزة وعيب Paper Prototypes (Final 2025-26 Q3.2):</strong>
+      <p class="mt-1 en">Advantage: Fast and cheap to build and modify early in design (encourages honest feedback). Disadvantage: Cannot accurately measure efficiency/performance or test fine interactive feedback (like hover).</p>
+    </div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>3. تريكة MCQ (Final 2024-25 Q1.10):</strong> يسألك عن مشكلة في الـ <strong>low-level</strong> prototype ويديك 3 اختيارات كلها مشاكل الـ <strong>high-fidelity</strong>! الإجابة: <span class="en font-bold">None of the above</span>!
+    </div>
+  </div>
+</section>
+
+<!-- 5. Keep in mind -->
+<section class="mb-8 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-amber-900 dark:text-amber-200 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
+  <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base">
+    <li><span class="en font-bold">Evaluating Efficiency:</span> Use <strong>Computer Prototype</strong> (NOT Paper Prototype).</li>
+    <li><span class="en font-bold">High-Fidelity Problems:</span> Take too long to build; testers comment on trivial visuals instead of content; user expectations too high.</li>
+    <li><span class="en font-bold">Horizontal = High Breadth, Low Depth</span> (many features, no backend). <span class="en font-bold">Vertical = Low Breadth, High Depth</span> (few features, end-to-end).</li>
+    <li><span class="en font-bold">Wizard of Oz:</span> Simulates speech recognition / AI with a human behind the curtain; must design TWO UIs (user's + wizard's).</li>
+  </ul>
+</section>
+
+<!-- 6. Mnemonics -->
+<section class="mb-8 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
+  <p class="text-sm">افتكر <strong>H-V</strong>: <strong>H</strong>orizontal = <strong>H</strong>orizon (أفق واسع = شاشات كتير سطحية Breadth)، و<strong>V</strong>ertical = <strong>V</strong>ery deep (بئر عميق = ميزة واحدة أو اتنين شغالين للاخر Depth)!</p>
+</section>
+
+<!-- 7. Self Test -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">7. اختبر نفسك (<span class="en">Quick Self-Test</span>)</h2>
+  <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+    <p class="font-semibold en mb-2">Q1: A prototype covers 10 screens of an e-commerce app, but clicking "Checkout" shows a dummy message with no database logic. How do you classify its breadth and depth?</p>
+    <button type="button" data-toggle-answer="l7-q1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">إظهار الإجابة</button>
+    <div id="l7-q1" class="hidden-answer mt-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-sm">
+      <strong>Horizontal Prototype:</strong> <span class="en">High breadth (covers many features) and Low depth (no backend/real functionality)</span>.
+    </div>
+  </div>
+</section>
+
+<div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
+  <a href="lec08.html" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">← السابق: Lecture 8</a>
+  <a href="lec06.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">التالي: Lecture 6 →</a>
+</div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
+    <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
+      <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
+    </div>
+  </div>
+
+  <script src="assets/search-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

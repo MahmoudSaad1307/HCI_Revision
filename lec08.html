@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 8: Evaluation — مراجعة HCI</title>
+  <script>
+    if (localStorage.getItem('hci_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
+        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="relative w-48 sm:w-64">
+          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
+            <div id="search-results-list"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+  <div>
+    <div class="flex items-center gap-2 mb-1">
+      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200">أهمية #3 في الامتحان</span>
+      <span class="text-xs text-slate-500 dark:text-slate-400">36 سلايد</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="en">Lecture 8: Evaluation</span></h1>
+    <p class="text-slate-600 dark:text-slate-300 mt-1">التقييم البنائي والنهائي (<span class="en">Formative vs. Summative</span>)، التفكير بصوت عالٍ (<span class="en">Think Aloud</span>)، أخلاقيات اختبار المستخدم، والتقييم الإرشادي (<span class="en">Heuristic Evaluation</span>)</p>
+  </div>
+  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">
+    <input type="checkbox" data-lec-done="lec08" class="w-4 h-4 accent-emerald-600" />
+    <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">خلصت المحاضرة دي</span>
+  </label>
+</div>
+
+<!-- 1. Big Picture -->
+<section class="mb-6 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
+  <p class="leading-relaxed text-slate-800 dark:text-slate-200">
+    بعد ما صممت وعملت <span class="en">Prototype</span>، إزاي تتأكد إن الواجهة شغالة صح ومفيهاش مشاكل <span class="en">Usability</span>؟ المحاضرة دي بتقسم التقييم لطريقين أساسيين: <strong>اختبار المستخدم (<span class="en">User Testing / Formative Evaluation</span>)</strong> اللي بنجيب فيه ممثلين للمستخدمين الحقيقيين وبنستخدم معاهم تقنية <span class="en">Think Aloud</span> مع الالتزام بأخلاقيات الاختبار، و<strong>التقييم الإرشادي (<span class="en">Heuristic Evaluation</span>)</strong> اللي بيعمله خبراء باستخدام قوائم قواعد زي قواعد نيلسن الـ 10 وقواعد شنايدرمان الـ 8.
+  </p>
+</section>
+
+<!-- 2. Sections -->
+<section class="mb-8 space-y-6">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
+
+  <!-- Sec 1: Types of Evaluation -->
+  <div id="sec-eval-types" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">أولاً: أنواع التقييم (<span class="en">Formative vs. Summative</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q2.4; Final 2024-25 Q1.7</span></span>
+    </div>
+    <ul class="list-disc pr-6 space-y-2 text-sm sm:text-base">
+      <li><span class="en font-bold">Formative Evaluation (التقييم البنائي):</span> بيتم <strong>أثناء التصميم</strong> عشان يلاقي مشاكل الاستخدام (<span class="en">usability problems</span>) ونصلحها في المراحل الجاية. يعتمد غالباً على <span class="en">User Testing</span> بمشاركين ممثلين لـ <span class="en">intended user communities</span>.</li>
+      <li><span class="en font-bold">Summative Evaluation (التقييم النهائي):</span> بيتم <strong>بعد اكتمال التصميم</strong> لعمل تقييم نهائي أو مقارنة بين نظامين (مؤشرات أداء وأرقام).</li>
+      <li><span class="en font-bold">Formal vs. Informal:</span> التجارب الميدانية (<span class="en">Field studies</span>) في بيئة المستخدم الحقيقية مقابل المختبر (<span class="en">Controlled settings</span>).</li>
+    </ul>
+  </div>
+
+  <!-- Sec 2: Think Aloud & Critical Incidents -->
+  <div id="sec-think-aloud" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثانياً: تقنية التفكير بصوت عالٍ (<span class="en">Think Aloud</span>) والأحداث الحرجة (<span class="en">Critical Incidents</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.2; Final 2024-25 Q3.2</span></span>
+    </div>
+    <p class="leading-relaxed mb-3">
+      الـ <span class="en font-bold">Think Aloud Technique</span> هي تقنية جمع بيانات نوعية (<span class="en">qualitative data collection</span>) بيطلب فيها المقيّم من المستخدم يتكلم بصوت عالي ويقول كل اللي بيفكر فيه أثناء تنفيذ المهمة (<span class="en">verbally externalize their thoughts, motives, rationale, and perceptions of UX problems</span>). ده بيدينا فهم لعملياته الذهنية (<span class="en">mental processes</span>) وبيكشف مشاكل الاستخدام.
+    </p>
+    <div class="grid sm:grid-cols-2 gap-3 text-sm mb-3">
+      <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+        <strong>المميزات (<span class="en">Advantages</span>):</strong>
+        <ul class="list-disc pr-5 mt-1">
+          <li>تكشف مشاكل الاستخدام وأفكار المستخدم ودوافعه (<span class="en">identifies UX problems and user's mental model</span>).</li>
+          <li>سهلة ورخيصة ولا تحتاج معدات معقدة.</li>
+        </ul>
+      </div>
+      <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+        <strong>العيوب (<span class="en">Disadvantages</span>):</strong>
+        <ul class="list-disc pr-5 mt-1">
+          <li>غير طبيعية وبتشتت المستخدم (<span class="en">unnatural / distracting</span>) فبتبطأ أو تغير طريقة أدائه الحقيقية (غير مناسبة لقياس سرعة التنفيذ بدقة).</li>
+          <li>بعض المستخدمين بيتكسفوا أو بيتعبوا من الكلام المستمر.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-sm leading-relaxed">
+      <span class="en font-bold">Critical Incident:</span> أي حدث أثناء الاختبار بيدل على مشكلة محتملة في تجربة المستخدم (مثلاً: المستخدم وقف محتار، عمل غلطة، اشتكى، أو عمل خطوة غلط)، ودي أهم مصدر للبيانات النوعية.
+    </p>
+  </div>
+
+  <!-- Sec 3: Testing Roles & Ethics -->
+  <div id="sec-ethics" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثالثاً: خطوات اختبار المستخدم وأخلاقياته (<span class="en">User Testing Roles &amp; Ethics</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q2.4 (3 marks)</span></span>
+    </div>
+    <p class="leading-relaxed mb-3">
+      في اختبار المستخدم عندنا أدوار واضحة: <span class="en font-bold">User</span> (لازم يكون من الفئة المستهدفة الحقيقية!), <span class="en font-bold">Facilitator</span> (بيدير الجلسة وبيريّح المستخدم)، <span class="en font-bold">Observers</span>، وأحياناً <span class="en font-bold">Computer</span> (في النماذج الورقية).
+    </p>
+    <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-sm space-y-2">
+      <div class="font-bold text-rose-900 dark:text-rose-200">⚠️ قواعد وأخلاقيات الاختبار (مهم جداً — جه بالحرف في Q2.4 فاينال 2026!):</div>
+      <ul class="list-disc pr-5 space-y-1">
+        <li><strong>اختيار المشاركين:</strong> لازم يمثلوا <span class="en">target users</span> (ما تختبرش نظام مستشفى للأطباء بطلبة حاسبات!).</li>
+        <li><strong>الراحة النفسية:</strong> يجب توضيح أننا <span class="en font-bold">"We are testing the system, NOT the user"</span>؛ الضغط على المشارك أو إحساسه بالفشل غلط في طريقة الـ Facilitator.</li>
+        <li><strong>حق الانسحاب (<span class="en">Informed Consent / Right to Leave</span>):</strong> المشارك <strong>متطوع وله مطلق الحق في التوقف والمغادرة في أي وقت</strong> بدون ضغط، وقرار الـ Facilitator بالسماح له بالمغادرة هو <strong>تصرف صحيح أخلاقياً</strong>!</li>
+        <li><strong>السرية (<span class="en">Confidentiality</span>):</strong> حفظ البيانات والتسجيلات بسرية وعدم نشرها باسم المشارك.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Sec 4: Heuristics -->
+  <div id="sec-heuristics" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">رابعاً: القواعد الإرشادية (<span class="en">Heuristics: Nielsen &amp; Shneiderman</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2024-25 Q1.2, Q2.5; Final 2025-26 Q2.5</span></span>
+    </div>
+    <p class="leading-relaxed mb-3">
+      الـ <span class="en font-bold">Heuristics</span> هي قواعد تصميم نقدر نستخدمها مرتين: <strong>أثناء التصميم</strong> للاختيار بين البدائل، و<strong>أثناء التقييم (<span class="en">Heuristic Evaluation</span>)</strong> لاكتشاف وتبرير المشاكل.
+    </p>
+    <div class="grid sm:grid-cols-2 gap-4 text-sm">
+      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+        <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-2 en">Nielsen's 10 Usability Heuristics</h4>
+        <ol class="list-decimal pr-5 space-y-1 en text-xs sm:text-sm">
+          <li>Match the real world</li>
+          <li>Consistency &amp; standards</li>
+          <li>Help &amp; documentation</li>
+          <li>User control &amp; freedom</li>
+          <li>Visibility of system status</li>
+          <li>Flexibility &amp; efficiency</li>
+          <li>Error prevention</li>
+          <li>Recognition, not recall</li>
+          <li>Error reporting, diagnosis, and recovery</li>
+          <li>Aesthetic &amp; minimalist design</li>
+        </ol>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+        <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-2 en">Shneiderman's 8 Golden Rules</h4>
+        <ol class="list-decimal pr-5 space-y-1 en text-xs sm:text-sm">
+          <li>Strive for consistency</li>
+          <li>Enable frequent users to use shortcuts</li>
+          <li>Offer informative feedback</li>
+          <li>Design dialogs to yield closure</li>
+          <li>Offer error prevention and simple error handling</li>
+          <li>Permit easy reversal of actions</li>
+          <li>Support internal locus of control</li>
+          <li>Reduce short-term memory load</li>
+        </ol>
+      </div>
+    </div>
+    <p class="text-sm mt-3 text-slate-600 dark:text-slate-300">كما تذكر المحاضرة قواعد Norman وTognazzini (تأكيداً على التوافق، الوضوح، التحكم، والحد من عبء الذاكرة).</p>
+  </div>
+
+  <!-- Sec 5: Heuristic Evaluation Process & Report -->
+  <div id="sec-he-process" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">خامساً: التقييم الإرشادي مقابل اختبار المستخدم وكتابة التقرير</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.9</span></span>
+    </div>
+    <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base mb-3">
+      <li><span class="en font-bold">Heuristic Evaluation Is NOT User Testing:</span> المقيّم مش هو المستخدم، والـ <span class="en">User Testing</span> يظل هو المعيار الذهبي (<span class="en">gold standard</span>). لكن التقييمين <strong>متكاملان (<span class="en">complementary</span>)</strong>! الـ Heuristic Evaluation أرخص وبيكشف مشاكل زي عدم اتساق الخطوط ومشاكل <span class="en">Fitts' Law</span> اللي ممكن تفوت من المستخدم، وممتاز جداً في الـ <span class="en">tight inner loops</span> مع النماذج الورقية/الأولية.</li>
+      <li>نيلسن بينصح باستخدام <strong><span class="en">3–5 evaluators</span></strong> لأن كل مقيّم بيكتشف مشاكل مختلفة.</li>
+      <li><strong>خطوات التقييم الرسمي (<span class="en">Formal Evaluation Process</span>):</strong> (1) <span class="en">Training</span>، (2) <span class="en">Evaluation</span> (كل واحد لوحده لمدة 1–2 ساعة)، (3) <span class="en">Severity Rating</span> (حساب متوسط التقييمات لكل المشاكل)، (4) <span class="en">Debriefing</span> (مناقشة الحلول).</li>
+      <li><strong>كتابة التقرير الجيد:</strong> اذكر الإيجابيات بجانب العيوب، خليك مهذباً (<span class="en">Be tactful</span>) ومحدداً (<span class="en">Be specific</span>). التقرير يحتوي على: <span class="en">Problem, Heuristic, Description, Severity, Recommendation, Screenshot</span>.</li>
+    </ul>
+    <div class="grid sm:grid-cols-2 gap-4">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec08-slide28-heuristic-ex.png" alt="مثال صفحة تسوق للتقييم الإرشادي (Slide 28): تدريب عملي لاستخراج مشاكل الاتساق ورسائل الخطأ وأزرار الخروج." data-caption="مثال صفحة تسوق للتقييم الإرشادي (Slide 28): تدريب عملي لاستخراج مشاكل الاتساق ورسائل الخطأ وأزرار الخروج." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مثال صفحة تسوق للتقييم الإرشادي (Slide 28): تدريب عملي لاستخراج مشاكل الاتساق ورسائل الخطأ وأزرار الخروج.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec08-slide33-report.png" alt="نموذج كتابة مشكلة في تقرير Heuristic Evaluation (Slide 33): يحدد الخطورة، القاعدة المكسورة، الوصف، التوصية، واللقطة." data-caption="نموذج كتابة مشكلة في تقرير Heuristic Evaluation (Slide 33): يحدد الخطورة، القاعدة المكسورة، الوصف، التوصية، واللقطة." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">نموذج كتابة مشكلة في تقرير Heuristic Evaluation (Slide 33): يحدد الخطورة، القاعدة المكسورة، الوصف، التوصية، واللقطة.</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. How it comes in the exam -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">4. كيف تأتي في الامتحان؟</h2>
+  <div class="space-y-3 text-sm">
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>1. سيناريو Formative Evaluation وأخلاقياته (Final 2025-26 Q2.4 — 3 marks):</strong>
+      <p class="mt-1">يعطيك فريق اختبر نظام مستشفى على طلبة CS، وطالب شعر إنه بيفشل وطلب يمشي فالمسهّل سمح له. <strong>الإجابة:</strong> الغلطة اختيار مشاركين غير ممثلين للمستخدمين الحقيقيين (طلبة CS بدل الأطباء/الممرضين) + عدم طمأنة المشارك إننا بنختبر النظام مش هو؛ والصح هو احترام حقه الأخلاقي في الانسحاب وقت ما يحب.</p>
+    </div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>2. ميزة وعيب Think-Aloud (Final 2024-25 Q3.2 — 2 marks) والغرض الأساسي منها (Final 2025-26 Q1.2):</strong>
+      <p class="mt-1 en">Purpose: Identify users' mental processes and usability problems. Advantage: Reveals what users think and why problems happen. Disadvantage: Unnatural/distracting, slows down or alters natural task performance.</p>
+    </div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>3. MCQ عن Heuristic Evaluation وShneiderman's Rules:</strong> تذكّر أن Heuristic Evaluation <strong>مكملة</strong> لـ User Testing وليست بديلة عنها (<span class="en">complementary to usability testing</span>).
+    </div>
+  </div>
+</section>
+
+<!-- 5. Keep in mind -->
+<section class="mb-8 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-amber-900 dark:text-amber-200 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
+  <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base">
+    <li><span class="en font-bold">Think Aloud:</span> Qualitative technique where users verbally externalize thoughts to identify mental processes &amp; usability problems.</li>
+    <li><span class="en font-bold">Heuristic Evaluation:</span> 3–5 evaluators; does NOT replace User Testing; <span class="en">complementary to usability testing</span>; doesn't require functional software.</li>
+    <li><span class="en font-bold">Golden Rule of Testing Ethics:</span> Test the system, not the user; use representative users; participant can leave anytime.</li>
+    <li><span class="en font-bold">Report components:</span> Problem, Heuristic, Description, Severity, Recommendation, Screenshot.</li>
+  </ul>
+</section>
+
+<!-- 6. Mnemonics -->
+<section class="mb-8 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
+  <div class="grid sm:grid-cols-2 gap-4 text-sm">
+    <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-800">
+      <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">خطوات التقييم الرسمي الـ 4: <span class="en">T-E-S-D</span></div>
+      <p><strong>T</strong>raining — <strong>E</strong>valuation (1–2h separately) — <strong>S</strong>everity Rating (average) — <strong>D</strong>ebriefing.<br>(تفتكرها بـ "<strong>تـ</strong>دريب، <strong>ا</strong>ختبار، <strong>تـ</strong>رتيب خطورة، <strong>د</strong>ردشة حلول").</p>
+    </div>
+    <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-800">
+      <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">محتويات التقرير: <span class="en">P-H-D-S-R-S</span></div>
+      <p><strong>P</strong>roblem — <strong>H</strong>euristic — <strong>D</strong>escription — <strong>S</strong>everity — <strong>R</strong>ecommendation — <strong>S</strong>creenshot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Self Test -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">7. اختبر نفسك (<span class="en">Quick Self-Test</span>)</h2>
+  <div class="space-y-4">
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+      <p class="font-semibold en mb-2">Q1 (MCQ): Nielsen recommends how many evaluators for a Heuristic Evaluation, and why?</p>
+      <p class="text-sm en text-slate-600 dark:text-slate-300 mb-2">A. 1 expert &nbsp;|&nbsp; B. 3–5 evaluators because different evaluators find different problems &nbsp;|&nbsp; C. 50 users &nbsp;|&nbsp; D. Only developers</p>
+      <button type="button" data-toggle-answer="l8-q1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q1" class="hidden-answer mt-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-sm">
+        <strong>الإجابة: B</strong> — من 3 إلى 5 مقيّمين لأن كل واحد بيكتشف مشاكل مختلفة عن غيره قبل ما توصل لنقطة تناقص العائد.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
+  <a href="lec02.html" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">← السابق: Lecture 2</a>
+  <a href="lec07.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">التالي: Lecture 7 →</a>
+</div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
+    <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
+      <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
+    </div>
+  </div>
+
+  <script src="assets/search-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 4: Safety &amp; Error Handling — مراجعة HCI</title>
+  <script>
+    if (localStorage.getItem('hci_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
+        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="relative w-48 sm:w-64">
+          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
+            <div id="search-results-list"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+  <div>
+    <div class="flex items-center gap-2 mb-1">
+      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">أهمية #6 في الامتحان</span>
+      <span class="text-xs text-slate-500 dark:text-slate-400">35 سلايد</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="en">Lecture 4: Safety &amp; Error Handling</span></h1>
+    <p class="text-slate-600 dark:text-slate-300 mt-1">أخطاء الإنسان (<span class="en">Slips vs. Mistakes</span>)، منع الأخطاء، تحكم وحرية المستخدم (<span class="en">Undo &amp; Control</span>)، رسائل التأكيد، وكتابة رسائل الخطأ</p>
+  </div>
+  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">
+    <input type="checkbox" data-lec-done="lec04" class="w-4 h-4 accent-emerald-600" />
+    <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">خلصت المحاضرة دي</span>
+  </label>
+</div>
+
+<!-- 1. Big Picture -->
+<section class="mb-6 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
+  <p class="leading-relaxed text-slate-800 dark:text-slate-200">
+    الإنسان بيغلط غصب عنه، والواجهة الشاطرة مش اللي تلومه، دي اللي <strong>تمنع الغلط قبل ما يحصل</strong> أو تخليه يقدر يتراجع عنه بسهولة (<span class="en">Safety</span>). المحاضرة دي بتفرّق بين أنواع أخطاء الإنسان (وخصوصاً <strong><span class="en">Description Slip</span> و<span class="en">Capture Slip</span></strong> اللي بيجوا في سؤال سيناريو ثابت كل فاينال!)، وبتشرح مبدأ <span class="en">User Control &amp; Freedom</span>، و<span class="en">Undo</span>، وشروط رسائل التأكيد (<span class="en">Confirmation Dialogs</span>)، وإزاي نكتب رسالة خطأ محترمة ومفيدة.
+  </p>
+</section>
+
+<!-- 2. Sections -->
+<section class="mb-8 space-y-6">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
+
+  <!-- Sec 1: Human Error -->
+  <div id="sec-human-error" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">أولاً: أخطاء الإنسان (<span class="en">Slips vs. Mistakes</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q2.3; Final 2024-25 Q2.3</span></span>
+    </div>
+    <p class="leading-relaxed mb-3">نورمان بيقسّم أخطاء الإنسان لنوعين كبار:</p>
+    <div class="grid sm:grid-cols-2 gap-4 text-sm mb-4">
+      <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+        <div class="font-bold text-rose-800 dark:text-rose-200 text-base mb-1">1. <span class="en">Slips (زلّات التنفيذ)</span></div>
+        <p class="mb-2">فشل في تنفيذ خطة صح (<span class="en">Failure to correctly execute a procedure</span>) — أنت عارف عايز تعمل إيه بس إيدك نفذت حاجة غلط!</p>
+        <ul class="list-disc pr-5 space-y-1.5">
+          <li><span class="en font-bold">Capture Slip (زلّة العادة):</span> سلسلة أفعال متعود عليها (<span class="en">habitual sequence</span>) تسرقك وتخليك تكمل فيها بدل اللي كنت ناوي تعمله (مثال: تيجي تكتب <code>vi</code> وتقفل بالـ <code>:wq</code> غصب عنك في برنامج تاني، أو تروح طريق الشغل بالعادة يوم الإجازة).</li>
+          <li><span class="en font-bold">Description Slip (زلّة التشابه):</span> خلط بين حاجتين متشابهتين في الشكل أو المكان أو الوظيفة (<span class="en">two actions/controls are very similar in appearance, location, or description</span>) — مثال المحاضرة: تصب عصير البرتقال في فنجان القهوة بدل الكوباية، أو زرارين جنب بعض بنفس الأيقونة (السطوع والصوت)، أو عصاية النور والفتيس/المساحات في العربية!</li>
+          <li><span class="en font-bold">Mode Error (خطأ الوضع):</span> تفتكر النظام في وضع (<span class="en">Mode</span>) وهو في وضع تاني (زي الكتابة مع نسيان <span class="en">Caps Lock</span> شغال، أو وضع الرسم في Vim/Paint). الحل: اجعل الأوضاع مرئية بوضوح أو قللها أو استخدم أوضاع مؤقتة (<span class="en">spring-loaded modes</span> زي الضغط المستمر على Shift).</li>
+        </ul>
+      </div>
+      <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+        <div class="font-bold text-amber-800 dark:text-amber-200 text-base mb-1">2. <span class="en">Mistakes (أخطاء التخطيط/الفهم)</span></div>
+        <p class="mb-2">استخدام خطة غلط أصلاً لأن النموذج الذهني (<span class="en">Mental Model</span>) أو الهدف غلط (<span class="en">Using wrong procedure for the goal</span>).</p>
+        <ul class="list-disc pr-5 space-y-1.5">
+          <li>تحدث لما المستخدم يفهم الواجهة غلط.</li>
+          <li><strong>الحل:</strong> اتبع مبادئ التعلم (Consistency, Feedback, Affordances, Metaphors) عشان المستخدم يبني نموذج ذهني سليم.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-sm bg-slate-100 dark:bg-slate-800 p-3 rounded-xl">
+      <strong>طرق منع الـ Slips (Error Prevention):</strong> أبعد الحاجات الخطيرة عن الشائعة (مثلاً <em>Delete</em> بعيد عن <em>Save</em>)، تجنّب الأيقونات المتشابهة، استخدم أوضاع واضحة أو بدون أوضاع، وتأكّد من استخدام Confirmation dialogs بحكمة.
+    </p>
+  </div>
+
+  <!-- Sec 2: Confirmation Dialogs -->
+  <div id="sec-confirmation" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثانياً: رسائل التأكيد (<span class="en">Confirmation Dialogs</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2024-25 Q4.3 (3 marks)</span></span>
+    </div>
+    <p class="leading-relaxed mb-3 text-sm sm:text-base">
+      نافذة التأكيد ("هل أنت متأكد من الحذف؟") مفيدة للحماية من الأفعال الخطيرة التي لا يمكن التراجع عنها، <strong>لكن لها عيب خطير</strong>: لو اتكررت كتير، المستخدم بيتعود يضغط OK/Yes أوتوماتيك من غير ما يقرأ (<span class="en">habituation</span>)!
+    </p>
+    <ul class="list-disc pr-6 text-sm space-y-1 mb-3">
+      <li><strong>أفضل بديل:</strong> اسمح بالـ <strong>Undo</strong> (زي سلة المحذوفات) بدل ما تزعجه برسائل تأكيد على الفاضي.</li>
+      <li><strong>لما تستخدم Confirmation Dialog لازم:</strong> (1) تكون للأفعال الخطيرة غير القابلة للاسترجاع فعلاً (<span class="en">permanently delete</span>)، (2) الأزرار تكون <strong>تصف الفعل</strong> (<span class="en">Delete / Cancel</span>) مش مجرد <em>Yes / No</em> أو <em>OK / Cancel</em>، (3) الزرار الآمن (<span class="en">Cancel / No</span>) هو الافتراضي مش الحذف!</li>
+    </ul>
+    
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec04-slide15-confirm.png" alt="أمثلة Confirmation Dialogs (Slide 15): لاحظ استخدام أسماء أفعال واضحة في Save/Don&#x27;t Save/Cancel وQuit/Cancel، وتجنب التأكيدات المكررة المزعجة." data-caption="أمثلة Confirmation Dialogs (Slide 15): لاحظ استخدام أسماء أفعال واضحة في Save/Don&#x27;t Save/Cancel وQuit/Cancel، وتجنب التأكيدات المكررة المزعجة." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">أمثلة Confirmation Dialogs (Slide 15): لاحظ استخدام أسماء أفعال واضحة في Save/Don't Save/Cancel وQuit/Cancel، وتجنب التأكيدات المكررة المزعجة.</figcaption>
+    </figure>
+  </div>
+
+  <!-- Sec 3: User Control and Freedom -->
+  <div id="sec-user-control" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثالثاً: تحكم وحرية المستخدم (<span class="en">User Control &amp; Freedom</span>) والـ <span class="en">Undo</span></h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.6</span></span>
+    </div>
+    <p class="leading-relaxed mb-3 text-sm sm:text-base">
+      المستخدم إنسان عاقل (<span class="en">sentient</span>) والكمبيوتر لأ؛ فالمستخدم لازم يكون هو صاحب القرار النهائي (<span class="en">ultimate control</span>):
+    </p>
+    <ul class="list-disc pr-6 text-sm space-y-1.5 mb-3">
+      <li><span class="en font-bold">Clearly Marked Exits:</span> العمليات الطويلة لازم تكون قابلة للإلغاء (<span class="en">cancelable</span>)، وكل نافذة حوار (<span class="en">dialog</span>) لازم يكون فيها زرار <span class="en">Cancel</span> واضح.</li>
+      <li><span class="en font-bold">Wizard vs. Center Stage:</span> الـ Wizard كويس للخطوات النادرة والمعقدة لكنه بيسحب التحكم من المستخدم، أما <span class="en">Center Stage</span> بيدي المستخدم التحكم الكامل في ترتيب الشغل.</li>
+      <li><span class="en font-bold">Manual Overrides for Automatic Systems:</span> اسمح للمستخدم يعدل اختيارات النظام الأوتوماتيكية (مثل سحب المسار في خرائط جوجل أو تعديل Find/Replace يدوياً).</li>
+      <li><span class="en font-bold">Never Ask Me Again:</span> خليه يتحكم في عدم تكرار الأسئلة المزعجة مع وجود طريقة يرجّعها من الإعدادات.</li>
+      <li><span class="en font-bold">User Control Over Data (CRUD):</span> أي بيانات دخلها المستخدم يقدر يعملها <span class="en">Create, Read, Update, Delete</span> بدون قيود تعسفية (<span class="en">No arbitrary limits</span> زي رفض اسم مركب فيه حروف كبيرة!).</li>
+      <li><span class="en font-bold">Support Undo:</span> أهم أداة أمان! سواء على الديسكتوب (<span class="en">Ctrl+Z</span>)، أو الويب (شريط Undo في Gmail بعد مسح الرسائل)، أو <span class="en">Revision History</span> (زي Wikipedia/Docs).</li>
+    </ul>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec04-slide18-exit.png" alt="Clearly Marked Exits (Slide 18): زرار Cancel في العمليات الطويلة وكل النوافذ." data-caption="Clearly Marked Exits (Slide 18): زرار Cancel في العمليات الطويلة وكل النوافذ." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Clearly Marked Exits (Slide 18): زرار Cancel في العمليات الطويلة وكل النوافذ.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec04-slide19-wizard.png" alt="Wizard vs Center Stage (Slide 19): مقارنة بين تحكم النظام وتحكم المستخدم." data-caption="Wizard vs Center Stage (Slide 19): مقارنة بين تحكم النظام وتحكم المستخدم." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Wizard vs Center Stage (Slide 19): مقارنة بين تحكم النظام وتحكم المستخدم.</figcaption>
+    </figure>
+      
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec04-slide25-undo.png" alt="Support Undo (Slide 25): أمثلة Undo على Desktop وGmail وRevision History." data-caption="Support Undo (Slide 25): أمثلة Undo على Desktop وGmail وRevision History." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Support Undo (Slide 25): أمثلة Undo على Desktop وGmail وRevision History.</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <!-- Sec 4: Writing Error Messages -->
+  <div id="sec-error-messages" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">رابعاً: كتابة رسائل الخطأ (<span class="en">Writing Error Message Dialogs</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600">📝 Not seen in past exams (لم يظهر في الامتحانات المتاحة) <span class="font-normal opacity-90">— قواعد مهمة لأسئلة UI Critique</span></span>
+    </div>
+    <p class="leading-relaxed mb-2 text-sm sm:text-base font-bold">أحسن رسالة خطأ هي عدم وجود رسالة خطأ أصلاً (<span class="en">Best error message is none at all</span>) — امنع الغلط أو خليك مرن (مثلاً اقبل المسافات في رقم الكريديت كارد وتجاهلها بدل ما تطلع خطأ!).</p>
+    <p class="text-sm mb-2">ولما تضطر تكتب رسالة خطأ، التزم بـ 3 قواعد ذهبية:</p>
+    <ul class="list-disc pr-6 text-sm space-y-1 mb-3">
+      <li><span class="en font-bold">Be Precise and Comprehensible:</span> كن دقيقاً، أعد صياغة مدخلات المستخدم (<span class="en">Cannot open file named paper.doc</span>)، وتكلم بلغة المستخدم مش لغة المبرمجين (بلاش <span class="en">FileNotFoundException</span>!).</li>
+      <li><span class="en font-bold">Suggest Reasons and Solutions:</span> قدّم مساعدة بنّاءة توضح ليه المشكلة حصلت وإزاي يحلها (مثل أزرار Retry / Save As).</li>
+      <li><span class="en font-bold">Be Polite:</span> خليك مهذب وما تلومش المستخدم، وتجنب الكلمات العنيفة (<span class="en">Fatal, illegal, aborted, terminated</span> أو إهانة المستخدم!).</li>
+    </ul>
+    
+    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+      <div class="text-center">
+        <div class="diagram-frame shadow-sm">
+          <img src="assets/lec04-slide31-err-help.png" alt="رسالة خطأ بناءة (Slide 31): بتشرح السبب المحتمل (الملف مفتوح في برنامج تاني) وبتقترح حلول عملية بأزرار Retry وSave As." data-caption="رسالة خطأ بناءة (Slide 31): بتشرح السبب المحتمل (الملف مفتوح في برنامج تاني) وبتقترح حلول عملية بأزرار Retry وSave As." loading="lazy" />
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">رسالة خطأ بناءة (Slide 31): بتشرح السبب المحتمل (الملف مفتوح في برنامج تاني) وبتقترح حلول عملية بأزرار Retry وSave As.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. How it comes in the exam -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">4. كيف تأتي في الامتحان؟</h2>
+  <div class="space-y-3 text-sm">
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>1. تحديد نوع الخطأ + التبرير (Final 2025-26 Q2.3 &amp; Final 2024-25 Q2.3):</strong>
+      <p class="mt-1">مثال الكيبورد (زرار السطوع وزرار الصوت جنب بعض وعليهم نفس شكل الشمس) أو العربية (عايز ينقل الفتيس ففتح النور بالنهار):<br>
+      <span class="en bg-emerald-50 dark:bg-emerald-950/40 p-2 rounded block mt-1"><strong>Description Slip:</strong> The user had the correct intention/goal, but accidentally performed the wrong action because two adjacent controls share similar physical appearance, icons, or spatial location/description.</span></p>
+    </div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <strong>2. تقييم Confirmation Dialog (Final 2024-25 Q4.3 — نافذة Delete Multiple Items بأزرار Yes/No):</strong>
+      <p class="mt-1"><strong>تطبّق:</strong> <span class="en">Error Prevention</span> (بتحذّر قبل الحذف النهائي وبتوضح عدد العناصر "2 items"). <strong>تخالف:</strong> استخدام أزرار عامة <span class="en">Yes / No</span> بدل أفعال واضحة (<span class="en">Delete / Cancel</span>)، وجعل زر <span class="en">Yes</span> هو الاختيار الافتراضي المحدد بالبرواز (<span class="en">dangerous default</span>)!</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Keep in mind -->
+<section class="mb-8 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-amber-900 dark:text-amber-200 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
+  <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base">
+    <li><span class="en font-bold">Slip</span> = right plan, wrong execution. <span class="en font-bold">Mistake</span> = wrong plan / mental model.</li>
+    <li><span class="en font-bold">Description Slip</span> = mixing up two similar/adjacent controls. <span class="en font-bold">Capture Slip</span> = habit takes over. <span class="en font-bold">Mode Error</span> = wrong mode assumed.</li>
+    <li><span class="en font-bold">No Undo after delete</span> = violates <strong>User Control and Freedom</strong>.</li>
+    <li><span class="en font-bold">Good Error Messages:</span> Precise, user's language, constructive help (reasons &amp; solutions), polite (no "fatal/illegal/aborted").</li>
+  </ul>
+</section>
+
+<!-- 6. Mnemonics -->
+<section class="mb-8 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
+  <p class="text-sm">الفرق بين الـ 3 Slips في جملة مصرية: <strong>Capture</strong> = اتخطف بالعادة (طريق الشغل)، <strong>Description</strong> = اتلخبط عشان شبه بعض (مفتاحين جنب بعض)، <strong>Mode</strong> = ناسي الوضع شغال (Caps Lock)!</p>
+</section>
+
+<!-- 7. Self Test -->
+<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">7. اختبر نفسك (<span class="en">Quick Self-Test</span>)</h2>
+  <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+    <p class="font-semibold en mb-2">Q1: A user accidentally types all uppercase letters because Caps Lock was left on. What type of human error is this, and how can UI prevent/mitigate it?</p>
+    <button type="button" data-toggle-answer="l4-q1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">إظهار الإجابة</button>
+    <div id="l4-q1" class="hidden-answer mt-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-sm">
+      <strong>Mode Error:</strong> حلّها إظهار تنبيه واضح داخل حقل الباسورد في نطاق انتباه المستخدم (<span class="en">Visible mode indicator in locus of attention</span>).
+    </div>
+  </div>
+</section>
+
+<div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
+  <a href="lec06.html" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">← السابق: Lecture 6</a>
+  <a href="lec05.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">التالي: Lecture 5 →</a>
+</div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
+    <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
+      <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
+    </div>
+  </div>
+
+  <script src="assets/search-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
