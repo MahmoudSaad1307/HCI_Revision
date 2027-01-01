@@ -3,103 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lecture 2: Interaction Styles &amp; Learning Principles — مراجعة HCI</title>
-  <script>
-    if (localStorage.getItem('hci_theme') === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
-  </script>
+  <title>Lecture 2: Interaction Styles &amp; Learning Principles — HCI</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-    };
-  </script>
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
-        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
-      </div>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="text-lg font-extrabold text-slate-900">مراجعة <span class="en">HCI</span></a>
 
-      <nav class="hidden lg:flex items-center gap-1">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">امتحان 2025</a>
       </nav>
 
-      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
-        <div class="relative w-48 sm:w-64">
-          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
-            <div id="search-results-list"></div>
-          </div>
-        </div>
-        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
-        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
-      </div>
+      <button id="mobile-menu-btn" type="button" class="md:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm">☰</button>
     </div>
-    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
-      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 space-y-1 border-t border-slate-200 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">امتحان 2025</a>
     </div>
   </header>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
     
-<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
   <div>
-    <div class="flex items-center gap-2 mb-1">
-      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200">أهمية #2 في الامتحان</span>
-      <span class="text-xs text-slate-500 dark:text-slate-400">58 سلايد</span>
-    </div>
-    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="en">Lecture 2: Interaction Styles, Models &amp; Learning Principles</span></h1>
-    <p class="text-slate-600 dark:text-slate-300 mt-1">أنماط التفاعل، النماذج الذهنية (<span class="en">System/Interface/User Model</span>)، الاستعارات (<span class="en">Metaphors</span>)، ومبادئ التعلم (<span class="en">Consistency, Mapping, Affordance, Feedback, Information Scent</span>)</p>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900"><span class="en">Lecture 2: Interaction Styles, Models &amp; Learning Principles</span></h1>
+    <p class="text-slate-600 mt-1">أنماط التفاعل، النماذج الذهنية (<span class="en">System/Interface/User Model</span>)، الاستعارات (<span class="en">Metaphors</span>)، ومبادئ التعلم (<span class="en">Consistency, Mapping, Affordance, Feedback, Information Scent</span>)</p>
   </div>
-  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">
-    <input type="checkbox" data-lec-done="lec02" class="w-4 h-4 accent-emerald-600" />
-    <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">خلصت المحاضرة دي</span>
-  </label>
 </div>
 
 <!-- 1. Big Picture -->
-<section class="mb-6 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
-  <p class="leading-relaxed text-slate-800 dark:text-slate-200">
+<section class="mb-6 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-indigo-900 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
+  <p class="leading-relaxed text-slate-800">
     المحاضرة دي تاني أهم محاضرة في الامتحان (8 أسئلة في آخر امتحانين!). بتشرح إزاي نخلي أي واجهة <strong>سهلة التعلم (<span class="en">Learnable</span>)</strong> للمستخدم من أول مرة: عن طريق اختيار أسلوب التفاعل المناسب (<span class="en">CLI vs. Menus/Forms vs. Direct Manipulation</span>)، وتطابق النموذج الذهني للمستخدم (<span class="en">User Model</span>) مع شكل الواجهة (<span class="en">Interface Model</span>)، واستخدام الاستعارات (<span class="en">Metaphors</span>)، وأهم 4 مبادئ تعلم بيسأل عليهم الدكتور في الامتحانات بلا توقف: <span class="en font-semibold">Consistency, Affordance, Feedback, Information Scent</span>.
   </p>
 </section>
 
 <!-- 2. Sections -->
 <section class="mb-8 space-y-6">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
+  <h2 class="text-xl font-extrabold text-slate-900">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
 
   <!-- Sec 1: Learnability & Recognition vs Recall -->
-  <div id="sec-learnability" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-learnability" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">أولاً: إزاي بنتعلم الواجهة؟ (<span class="en">Recognition vs. Recall</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2024-25 Q1.8, Q2.5</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">أولاً: إزاي بنتعلم الواجهة؟ (<span class="en">Recognition vs. Recall</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2024-25 Q1.8, Q2.5</span></span>
     </div>
     <p class="leading-relaxed mb-3">
       المستخدم بيتعلم الواجهة بـ 3 طرق: <span class="en">Learning by doing</span> (التجربة والاستكشاف)، <span class="en">Seeking help</span> (السؤال أو البحث لما يقف)، و<span class="en">Learning by watching</span> (يشوف غيره). والقاعدة الذهبية هنا إن:
     </p>
-    <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 font-semibold text-sm">
+    <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 font-semibold text-sm">
       <span class="en">Recognition is much easier than Recall!</span><br>
       يعني <strong>التعرّف على الأمر قدام عينيك</strong> (<span class="en">Knowledge in the world</span> — زي الأيقونات والقوائم) أسهل بكتير من <strong>استدعاء الأمر من دماغك</strong> (<span class="en">Knowledge in the head</span> — زي أوامر الـ CLI).
     </div>
   </div>
 
   <!-- Sec 2: Interaction Styles -->
-  <div id="sec-interaction-styles" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-interaction-styles" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثانياً: أنماط التفاعل الثلاثة (<span class="en">Interaction Styles</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q2.1; Final 2024-25 Q1.8, Q3.3</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">ثانياً: أنماط التفاعل الثلاثة (<span class="en">Interaction Styles</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2025-26 Q2.1; Final 2024-25 Q1.8, Q3.3</span></span>
     </div>
     <ol class="list-decimal pr-6 space-y-2 mb-4">
       <li><span class="en font-bold">Command Language (CLI):</span> المستخدم بيكتب أوامر في لغة صناعية (<span class="en">ls -l *.java</span>). بيعتمد على <span class="en">Recall</span> فبيحتاج تدريب، لكنه ممتاز جداً للـ <strong><span class="en">Expert Users</span></strong> عشان سرعته وقابليته للـ scripting.</li>
       <li><span class="en font-bold">Menus and Forms:</span> المستخدم بيختار من قوائم أو يملأ فورمز (<span class="en">Recognition</span>). أفضل للمبتدئين وغير المنتظمين (<span class="en">beginners and infrequent users</span>).</li>
       <li><span class="en font-bold">Direct Manipulation (DM):</span> التفاعل المباشر مع التمثيل المرئي للكائنات (<span class="en">visual representation of data objects</span>) زي سحب الملفات أو تحريك الـ Scrollbar أو تدوير الخريطة بصابعين! شروطه الثلاثة:
-        <ul class="list-disc pr-6 mt-1 text-sm text-slate-700 dark:text-slate-300">
+        <ul class="list-disc pr-6 mt-1 text-sm text-slate-700">
           <li>التمثيل البصري مستمر (<span class="en">Visual representation</span>).</li>
           <li>أفعال فيزيائية أو أزرار واضحة بدل الأوامر المعقدة (<span class="en">Physical actions instead of complex syntax</span>).</li>
           <li>تأثير الأفعال لازم يكون: <span class="en font-semibold">Rapid, Incremental, Reversible, Immediately visible</span> (سريع، تدريجي، قابل للتراجع، ومرئي فوراً).</li>
@@ -108,38 +78,38 @@
     </ol>
     <div class="grid sm:grid-cols-3 gap-3">
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide07-cli.png" alt="أمثلة Command Language (Slide 7): أوامر Unix وروابط واستعلامات." data-caption="أمثلة Command Language (Slide 7): أوامر Unix وروابط واستعلامات." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">أمثلة Command Language (Slide 7): أوامر Unix وروابط واستعلامات.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">أمثلة Command Language (Slide 7): أوامر Unix وروابط واستعلامات.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide08-menus.png" alt="أمثلة Menus &amp; Forms (Slide 8): قوائم ونماذج إدخال." data-caption="أمثلة Menus &amp; Forms (Slide 8): قوائم ونماذج إدخال." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">أمثلة Menus & Forms (Slide 8): قوائم ونماذج إدخال.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">أمثلة Menus & Forms (Slide 8): قوائم ونماذج إدخال.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide09-dm.png" alt="أمثلة Direct Manipulation (Slide 9): أيقونات سطح المكتب، شريط التمرير، ومقابض التحديد." data-caption="أمثلة Direct Manipulation (Slide 9): أيقونات سطح المكتب، شريط التمرير، ومقابض التحديد." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">أمثلة Direct Manipulation (Slide 9): أيقونات سطح المكتب، شريط التمرير، ومقابض التحديد.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">أمثلة Direct Manipulation (Slide 9): أيقونات سطح المكتب، شريط التمرير، ومقابض التحديد.</figcaption>
     </figure>
     </div>
 
     <h4 class="font-bold mt-4 mb-2">مقارنة سريعة من جداول المحاضرة (Slides 13–15):</h4>
     <div class="overflow-x-auto">
-      <table class="w-full text-xs sm:text-sm border-collapse border border-slate-300 dark:border-slate-700">
-        <thead class="bg-slate-100 dark:bg-slate-800">
+      <table class="w-full text-xs sm:text-sm border-collapse border border-slate-300">
+        <thead class="bg-slate-100">
           <tr>
             <th class="border px-2 py-2">المعيار</th>
             <th class="border px-2 py-2 en">Command Line</th>
@@ -161,48 +131,48 @@
   </div>
 
   <!-- Sec 3: Mental Models -->
-  <div id="sec-models" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-models" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثالثاً: النماذج في تصميم الواجهة (<span class="en">Models in UI Design</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900/40 dark:text-amber-200 dark:border-amber-700">📌 Asked before (جاء سابقاً) <span class="font-normal opacity-90">— مرتبط بسؤال Feedback وExternal Consistency</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">ثالثاً: النماذج في تصميم الواجهة (<span class="en">Models in UI Design</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-amber-50 text-amber-800 border-amber-200 en">Asked before <span class="font-normal text-slate-600">— مرتبط بسؤال Feedback وExternal Consistency</span></span>
     </div>
     <ul class="list-disc pr-6 space-y-1.5 mb-3">
       <li><span class="en font-bold">System Model (Implementation Model):</span> إزاي النظام مبني فعلاً من جوه (الكود وقواعد البيانات).</li>
       <li><span class="en font-bold">Interface Model (Designer's Model):</span> الصورة اللي المصمم بيعرضها على الشاشة للمستخدم.</li>
       <li><span class="en font-bold">User Model (Mental Model):</span> فهم المستخدم وتخيله لإزاي النظام بيشتغل جوه دماغه.</li>
     </ul>
-    <p class="text-sm bg-rose-50 dark:bg-rose-950/30 p-3 rounded-xl border border-rose-200 dark:border-rose-800">
+    <p class="text-sm bg-rose-50 p-3 rounded-xl border border-rose-200">
       ⚠️ <strong>المشكلة بتحصل إمتى؟</strong> لما الـ <span class="en">Interface Model</span> يعكس الـ <span class="en">System Model</span> بدل الـ <span class="en">User Model</span> (زي رسالة <span class="en">Type mismatch</span> أو أرقام الأخطاء المبهمة!).
     </p>
     
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide19-models.png" alt="مخطط النماذج الثلاثة (Slide 19): System Model (النظام الحقيقي) ← Interface Model (الواجهة) ↔ User Model (النموذج الذهني في عقل المستخدم)." data-caption="مخطط النماذج الثلاثة (Slide 19): System Model (النظام الحقيقي) ← Interface Model (الواجهة) ↔ User Model (النموذج الذهني في عقل المستخدم)." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مخطط النماذج الثلاثة (Slide 19): System Model (النظام الحقيقي) ← Interface Model (الواجهة) ↔ User Model (النموذج الذهني في عقل المستخدم).</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مخطط النماذج الثلاثة (Slide 19): System Model (النظام الحقيقي) ← Interface Model (الواجهة) ↔ User Model (النموذج الذهني في عقل المستخدم).</figcaption>
     </figure>
   </div>
 
   <!-- Sec 4: Metaphors -->
-  <div id="sec-metaphors" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-metaphors" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">رابعاً: الاستعارات (<span class="en">Metaphors</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q3.1(i); Final 2024-25 Q1.9</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">رابعاً: الاستعارات (<span class="en">Metaphors</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2025-26 Q3.1(i); Final 2024-25 Q1.9</span></span>
     </div>
     <p class="leading-relaxed mb-3">
       الـ <span class="en font-bold">Metaphor</span> هي: <span class="en font-semibold">borrowing an idea from the real world and using it in the interface to help the user understand what to do</span> (زي <span class="en">Desktop, Trashcan, Typewriter</span>).
     </p>
     <div class="grid sm:grid-cols-2 gap-3 text-sm mb-3">
-      <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+      <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
         <strong>المميزات (<span class="en">Advantages</span>):</strong>
         <ul class="list-disc pr-5 mt-1">
           <li><span class="en">Highly learnable when suitable.</span></li>
           <li><span class="en">Hooks into user's existing mental models very easily.</span></li>
         </ul>
       </div>
-      <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+      <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
         <strong>المخاطر (<span class="en">Dangers</span>):</strong>
         <ul class="list-disc pr-5 mt-1">
           <li>صعب تلاقي استعارة مناسبة (<span class="en">Hard to find</span>).</li>
@@ -212,38 +182,38 @@
     </div>
     <div class="grid sm:grid-cols-2 gap-4">
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide29-metaphors.png" alt="أمثلة الاستعارات (Slide 29): Desktop، Trashcan، Typewriter." data-caption="أمثلة الاستعارات (Slide 29): Desktop، Trashcan، Typewriter." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">أمثلة الاستعارات (Slide 29): Desktop، Trashcan، Typewriter.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">أمثلة الاستعارات (Slide 29): Desktop، Trashcan، Typewriter.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide27-realcd.png" alt="مثال سيء للاستعارة RealCD (Slide 27): غلاف CD شكله حلو لكن مفيش علبة CD بتشتغل كده ولا بتفتح من زرار على الجنب!" data-caption="مثال سيء للاستعارة RealCD (Slide 27): غلاف CD شكله حلو لكن مفيش علبة CD بتشتغل كده ولا بتفتح من زرار على الجنب!" loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مثال سيء للاستعارة RealCD (Slide 27): غلاف CD شكله حلو لكن مفيش علبة CD بتشتغل كده ولا بتفتح من زرار على الجنب!</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مثال سيء للاستعارة RealCD (Slide 27): غلاف CD شكله حلو لكن مفيش علبة CD بتشتغل كده ولا بتفتح من زرار على الجنب!</figcaption>
     </figure>
     </div>
   </div>
 
   <!-- Sec 5: Learning Principles -->
-  <div id="sec-learning-principles" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-6">
+  <div id="sec-learning-principles" class="bg-white p-5 rounded-2xl border border-slate-200 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">خامساً: مبادئ التعلم الأربعة (<span class="en">Learning Principles</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— تغطي تقريباً نصف أسئلة الامتحانات!</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">خامساً: مبادئ التعلم الأربعة (<span class="en">Learning Principles</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— تغطي تقريباً نصف أسئلة الامتحانات!</span></span>
     </div>
 
     <!-- 5.1 Consistency -->
-    <div class="border-t pt-4 dark:border-slate-800">
+    <div class="border-t pt-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <h4 class="font-bold text-base">1. الاتساق (<span class="en">Consistency</span>) والتطابق الطبيعي (<span class="en">Natural Mapping</span>)</h4>
-        <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2024-25 Q3.1(i, ii); Final 2025-26 Q2.1</span></span>
+        <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2024-25 Q3.1(i, ii); Final 2025-26 Q2.1</span></span>
       </div>
       <p class="leading-relaxed text-sm mb-2">
         <span class="en font-semibold">The Principle of "Least Surprise":</span> ما تفاجئش المستخدم! <span class="en">Similar things should look and act in similar ways; different things should be visibly different.</span>
@@ -258,38 +228,38 @@
       </p>
       <div class="grid sm:grid-cols-2 gap-4">
         
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide33-consistency.png" alt="أنواع الاتساق الثلاثة (Slide 33): Internal (Gmail) وExternal (القوائم المألوفة) وMetaphorical (RealCD)." data-caption="أنواع الاتساق الثلاثة (Slide 33): Internal (Gmail) وExternal (القوائم المألوفة) وMetaphorical (RealCD)." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">أنواع الاتساق الثلاثة (Slide 33): Internal (Gmail) وExternal (القوائم المألوفة) وMetaphorical (RealCD).</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">أنواع الاتساق الثلاثة (Slide 33): Internal (Gmail) وExternal (القوائم المألوفة) وMetaphorical (RealCD).</figcaption>
     </figure>
         
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide36-mapping.png" alt="أمثلة Mapping (Slide 36): Direct (البوتاجاز المربع والـ Segway) وNatural (إشارة العربية) وBad mapping." data-caption="أمثلة Mapping (Slide 36): Direct (البوتاجاز المربع والـ Segway) وNatural (إشارة العربية) وBad mapping." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">أمثلة Mapping (Slide 36): Direct (البوتاجاز المربع والـ Segway) وNatural (إشارة العربية) وBad mapping.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">أمثلة Mapping (Slide 36): Direct (البوتاجاز المربع والـ Segway) وNatural (إشارة العربية) وBad mapping.</figcaption>
     </figure>
       </div>
     </div>
 
     <!-- 5.2 Affordances -->
-    <div class="border-t pt-4 dark:border-slate-800">
+    <div class="border-t pt-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <h4 class="font-bold text-base">2. الإتاحة البصرية (<span class="en">Affordances</span>)</h4>
-        <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q3.3 (4 T/F statements)</span></span>
+        <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2025-26 Q3.3 (4 T/F statements)</span></span>
       </div>
       <p class="leading-relaxed text-sm mb-2">
         التعريف الدقيق: <span class="en font-semibold">Perceived and actual properties of a thing that determine how the thing could be used.</span> هي الطريقة غير اللفظية (<span class="en">nonverbal</span>) اللي الواجهة بتقولك بيها تتعامل معاها إزاي (الكرسي للجلوس، مقبض الباب للدوران، الزرار ثلاثي الأبعاد للضغط، الخط الأزرق تحته خط للينك، تغيّر شكل الماوس ليد أو سهم تكبير).
       </p>
-      <ul class="list-disc pr-6 text-sm space-y-1 text-rose-800 dark:text-rose-200 mb-3">
+      <ul class="list-disc pr-6 text-sm space-y-1 text-rose-800 mb-3">
         <li>⚠️ <strong>تريكات الصح والغلط في امتحان 2026 (Q3.3):</strong>
-          <ul class="list-circle pr-5 mt-1 text-slate-700 dark:text-slate-300">
+          <ul class="list-circle pr-5 mt-1 text-slate-700">
             <li><span class="en">Perceived</span> و<span class="en">Actual affordance</span> لازم يتفقوا (<span class="en">agree</span>) — مش دايماً <span class="en">Perceived</span> بيعكس <span class="en">Actual</span> (مثلاً باب مكتوب عليه PUSH وعليه مقبض سحب، أو نص شكله غير قابل للتعديل وهو بيتعدل!).</li>
             <li>الـ Affordances <strong>تُتعلّم من الخبرة (<span class="en">learned from experience</span>)</strong>، ولا تضمن لوحدها إن المستخدم هينفذ الفعل الصح.</li>
           </ul>
@@ -297,31 +267,31 @@
       </ul>
       <div class="grid sm:grid-cols-2 gap-4">
         
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide41-affordances.png" alt="أمثلة Affordance (Slide 41): Perceived vs. Actual في الكرسي، أوكرة الباب، باب Push بمقبض سحب، ومؤشر التمرير." data-caption="أمثلة Affordance (Slide 41): Perceived vs. Actual في الكرسي، أوكرة الباب، باب Push بمقبض سحب، ومؤشر التمرير." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">أمثلة Affordance (Slide 41): Perceived vs. Actual في الكرسي، أوكرة الباب، باب Push بمقبض سحب، ومؤشر التمرير.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">أمثلة Affordance (Slide 41): Perceived vs. Actual في الكرسي، أوكرة الباب، باب Push بمقبض سحب، ومؤشر التمرير.</figcaption>
     </figure>
         
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide43-ui-affordances.png" alt="أدوات UI Affordances (Slide 43): الأزرار، الأسهم المنسدلة، الملمس (Texture)، شكل المؤشر، والـ Highlight عند المرور بالماوس." data-caption="أدوات UI Affordances (Slide 43): الأزرار، الأسهم المنسدلة، الملمس (Texture)، شكل المؤشر، والـ Highlight عند المرور بالماوس." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">أدوات UI Affordances (Slide 43): الأزرار، الأسهم المنسدلة، الملمس (Texture)، شكل المؤشر، والـ Highlight عند المرور بالماوس.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">أدوات UI Affordances (Slide 43): الأزرار، الأسهم المنسدلة، الملمس (Texture)، شكل المؤشر، والـ Highlight عند المرور بالماوس.</figcaption>
     </figure>
       </div>
     </div>
 
     <!-- 5.3 Feedback -->
-    <div class="border-t pt-4 dark:border-slate-800">
+    <div class="border-t pt-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <h4 class="font-bold text-base">3. التغذية الراجعة (<span class="en">Feedback</span>) وحالة النظام (<span class="en">Model / Navigation / View State</span>)</h4>
-        <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q2.1, Q2.5</span></span>
+        <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2025-26 Q2.1, Q2.5</span></span>
       </div>
       <p class="leading-relaxed text-sm mb-2">
         <span class="en font-semibold">How the system changes visibly (or via audio) when you perform an action.</span> تنقسم إلى:
@@ -343,40 +313,40 @@
       </ul>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide47-response-time.png" alt="أوقات الاستجابة (Slide 47): متى تستخدم Busy Indicator ومتى Progress Bar." data-caption="أوقات الاستجابة (Slide 47): متى تستخدم Busy Indicator ومتى Progress Bar." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">أوقات الاستجابة (Slide 47): متى تستخدم Busy Indicator ومتى Progress Bar.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">أوقات الاستجابة (Slide 47): متى تستخدم Busy Indicator ومتى Progress Bar.</figcaption>
     </figure>
         
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide49-nav-state.png" alt="Visible Navigation State (Slide 49): Breadcrumbs وPagination وTabs." data-caption="Visible Navigation State (Slide 49): Breadcrumbs وPagination وTabs." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Visible Navigation State (Slide 49): Breadcrumbs وPagination وTabs.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">Visible Navigation State (Slide 49): Breadcrumbs وPagination وTabs.</figcaption>
     </figure>
         
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec02-slide50-model-state.png" alt="Visible Model State (Slide 50): شريط حالة يوضح رقم الصفحة وعدد الكلمات." data-caption="Visible Model State (Slide 50): شريط حالة يوضح رقم الصفحة وعدد الكلمات." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Visible Model State (Slide 50): شريط حالة يوضح رقم الصفحة وعدد الكلمات.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">Visible Model State (Slide 50): شريط حالة يوضح رقم الصفحة وعدد الكلمات.</figcaption>
     </figure>
       </div>
     </div>
 
     <!-- 5.4 Information Scent -->
-    <div class="border-t pt-4 dark:border-slate-800">
+    <div class="border-t pt-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <h4 class="font-bold text-base">4. رائحة المعلومة (<span class="en">Information Scent</span>)</h4>
-        <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600">📝 Not seen in past exams (لم يظهر في الامتحانات المتاحة) <span class="font-normal opacity-90">— مفهوم مكمل للروابط والتنقل (Slides 53–58)</span></span>
+        <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-slate-100 text-slate-700 border-slate-200 en">Not seen in past exams <span class="font-normal text-slate-600">— مفهوم مكمل للروابط والتنقل (Slides 53–58)</span></span>
       </div>
       <p class="leading-relaxed text-sm">
         المستخدم بيتصرف زي الصياد اللي بيتتبع الأثر (<span class="en">Information Foraging</span>). كل لينك أو زرار لازم يدي تلميح قوي (<span class="en">strong scent</span>) للي هيلاقيه جواه: استخدم كلمات واضحة ومباشرة في اللينكات (<strong>بلاش <span class="en">Click here</span></strong>)، وحط مع اللينك وصف أو صورة مصغرة أو حجم الملف عشان المستخدم يقرر قبل ما يضغط!
@@ -386,23 +356,23 @@
 </section>
 
 <!-- 4. How it comes in the exam -->
-<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">4. كيف تأتي في الامتحان؟ (<span class="en">Exam Question Patterns</span>)</h2>
+<section class="mb-8 bg-white p-5 rounded-2xl border border-slate-200">
+  <h2 class="text-xl font-extrabold text-slate-900 mb-4">4. كيف تأتي في الامتحان؟ (<span class="en">Exam Question Patterns</span>)</h2>
   <div class="space-y-3 text-sm">
-    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+    <div class="p-3 rounded-xl bg-slate-50">
       <strong>1. تعريفات في جملتين كحد أقصى (<span class="en">In no more than 2 sentences</span>):</strong>
-      <div class="mt-1 en bg-emerald-50 dark:bg-emerald-950/40 p-2.5 rounded-lg">
+      <div class="mt-1 en bg-emerald-50 p-2.5 rounded-lg">
         <strong>Metaphors:</strong> A metaphor borrows a familiar idea from the real world to help users understand how the interface works by hooking into their existing mental models. However, it can be hard to find, constraining, or broken somewhere.<br>
         <strong>Consistency:</strong> The principle of "Least Surprise" stating that similar things should look and act in similar ways while different things should be visibly different. It reduces learning effort and prevents user confusion.<br>
         <strong>Natural Mapping:</strong> Ensuring the physical arrangement and movement of controls match the arrangement and direction of the functions they control, making the interface intuitive to learn without relying on direct physical alignment.
       </div>
     </div>
-    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+    <div class="p-3 rounded-xl bg-slate-50">
       <strong>2. أسئلة المواقف (أكمل بـ مفهومين / اشرح الخطأ):</strong> مثل تدوير الخريطة بصابعين (<span class="en">Natural Mapping &amp; Feedback / Direct Manipulation</span>)، شريط التقدم اللي وصل 100% والرفع شغال (<span class="en">Misleading Feedback / Violation of Visible Model State &amp; Visibility of System Status</span>)، والمهندسين اللي زعلانين إن اليوزر نسي شاشة فاتت (<span class="en">Violated Recognition over Recall &amp; Short-Term Memory Limits</span>).
     </div>
-    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+    <div class="p-3 rounded-xl bg-slate-50">
       <strong>3. سؤال مواقف عدم استخدام الـ Menu (Final 2024-25 Q3.3):</strong>
-      <div class="mt-1 en bg-emerald-50 dark:bg-emerald-950/40 p-2.5 rounded-lg">
+      <div class="mt-1 en bg-emerald-50 p-2.5 rounded-lg">
         1. <strong>Direct spatial/visual manipulation tasks</strong> (e.g., drawing, resizing, rotating a map or dragging objects on a canvas) where Direct Manipulation is far more natural and faster.<br>
         2. <strong>Frequent/repetitive actions for expert users</strong> (e.g., copy, paste, delete, terminal scripting) where keyboard shortcuts or CLI are much faster and avoid Steering Law penalties of cascading menus.
       </div>
@@ -411,8 +381,8 @@
 </section>
 
 <!-- 5. Keep in mind -->
-<section class="mb-8 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-amber-900 dark:text-amber-200 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
+<section class="mb-8 bg-amber-50/70 border border-amber-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-amber-900 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
   <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base">
     <li><span class="en font-bold">Recognition &gt; Recall</span> (Menus/DM vs. CLI).</li>
     <li><span class="en font-bold">CLI benefits Expert Users most</span> (fast, history, scripting).</li>
@@ -424,315 +394,372 @@
 </section>
 
 <!-- 6. Mnemonics -->
-<section class="mb-8 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
+<section class="mb-8 bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-emerald-900 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
   <div class="grid sm:grid-cols-2 gap-4 text-sm">
-    <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-800">
-      <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">مبادئ التعلم الأربعة: <span class="en">C-A-F-I</span></div>
+    <div class="p-3 bg-white rounded-xl border border-emerald-200">
+      <div class="font-bold text-emerald-700 mb-1">مبادئ التعلم الأربعة: <span class="en">C-A-F-I</span></div>
       <p><strong>C</strong>onsistency — <strong>A</strong>ffordance — <strong>F</strong>eedback — <strong>I</strong>nformation Scent.<br>(بالعربي: "الواجهة لازم تكون <strong>كافيـ</strong>ـة للمبتدئ!")</p>
     </div>
-    <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-800">
-      <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">شروط Direct Manipulation: <span class="en">R-I-R-I</span></div>
+    <div class="p-3 bg-white rounded-xl border border-emerald-200">
+      <div class="font-bold text-emerald-700 mb-1">شروط Direct Manipulation: <span class="en">R-I-R-I</span></div>
       <p><strong>R</strong>apid — <strong>I</strong>ncremental — <strong>R</strong>eversible — <strong>I</strong>mmediately visible.</p>
     </div>
   </div>
 </section>
 
 <!-- 7. Self Test -->
-<section id="sec-self-test" class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+<section id="sec-self-test" class="mb-8 bg-white p-5 rounded-xl border border-slate-200">
   <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
     <div>
-      <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">7. اختبر نفسك — بنك 20 سؤالاً يغطي المحاضرة بالكامل (<span class="en">20-Question Practice Bank</span>)</h2>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">أسئلة متنوعة بنفس أسلوب الفاينال (<span class="en">MCQ, True/False, Complete, Short Answer</span>) شاملة كل أجزاء المحاضرة.</p>
+      <h2 class="text-xl font-extrabold text-slate-900">7. اختبر نفسك (<span class="en">20 Questions</span>)</h2>
     </div>
-    <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold hover:opacity-90">إظهار كل الإجابات (20)</button>
+    <div class="flex flex-wrap items-center gap-2">
+      <span id="quiz-score-badge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200">0 / 14</span>
+      <button id="reset-quiz-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-200">إعادة المحاولة</button>
+      <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">إظهار كل الإجابات (20)</button>
+    </div>
   </div>
   <div class="space-y-4">
     
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q1</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q1</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which principle explains why Menus and Graphical UIs are generally easier to learn than Command Line Interfaces?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Recall is easier than Recognition</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Recognition is much easier than Recall</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. CLI has better visual affordances</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. CLI is event-driven</div></div>
-      <button type="button" data-toggle-answer="l2-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which principle explains why Menus and Graphical UIs are generally easier to learn than Command Line Interfaces?</p>
+      <div data-mcq-group data-target="l2-q1" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Recall is easier than Recognition</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Recognition is much easier than Recall</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. CLI has better visual affordances</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. CLI is event-driven</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Recognition is much easier than Recall</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الـ Menus/GUI بتعرض الخيارات قدام عينك (Knowledge in the world -&gt; Recognition)، وده أسهل من الحفظ والاستدعاء (Recall).</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> الـ Menus/GUI بتعرض الخيارات قدام عينك (Knowledge in the world -&gt; Recognition)، وده أسهل من الحفظ والاستدعاء (Recall).</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q2</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q2</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which user group benefits MOST from Command Line Interfaces (CLI)?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. First-time beginners</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Infrequent casual users</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Expert users</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Children</div></div>
-      <button type="button" data-toggle-answer="l2-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which user group benefits MOST from Command Line Interfaces (CLI)?</p>
+      <div data-mcq-group data-target="l2-q2" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. First-time beginners</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Infrequent casual users</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Expert users</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Children</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. Expert users</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الخبراء بيستفيدوا من سرعة الكتابة، سجل الأوامر، والـ scripting من غير ما يستنوا قوائم.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> الخبراء بيستفيدوا من سرعة الكتابة، سجل الأوامر، والـ scripting من غير ما يستنوا قوائم.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q3</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q3</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which interaction style is necessarily event-driven and hardest to program?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Command Language</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Menus and Forms</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Direct Manipulation</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Batch Processing</div></div>
-      <button type="button" data-toggle-answer="l2-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which interaction style is necessarily event-driven and hardest to program?</p>
+      <div data-mcq-group data-target="l2-q3" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Command Language</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Menus and Forms</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Direct Manipulation</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Batch Processing</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. Direct Manipulation</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> في جدول المقارنة (Slide 15): Direct Manipulation هي Event-driven وأصعب في البرمجة لأنها بتحتاج رسم وتعامل مع أحداث الماوس والكيبورد.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> في جدول المقارنة (Slide 15): Direct Manipulation هي Event-driven وأصعب في البرمجة لأنها بتحتاج رسم وتعامل مع أحداث الماوس والكيبورد.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q4</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q4</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which set lists all four required characteristics of action effects in Direct Manipulation?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Slow, Static, Permanent, Hidden</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Rapid, Incremental, Reversible, Immediately visible</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Verbal, Synchronous, Modal, Abstract</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Complex, Sequenced, Delayed, Textual</div></div>
-      <button type="button" data-toggle-answer="l2-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which set lists all four required characteristics of action effects in Direct Manipulation?</p>
+      <div data-mcq-group data-target="l2-q4" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Slow, Static, Permanent, Hidden</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Rapid, Incremental, Reversible, Immediately visible</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Verbal, Synchronous, Modal, Abstract</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Complex, Sequenced, Delayed, Textual</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Rapid, Incremental, Reversible, Immediately visible</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> شروط تأثير الأفعال في Direct Manipulation من سلايد 11: R-I-R-I.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> شروط تأثير الأفعال في Direct Manipulation من سلايد 11: R-I-R-I.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q5</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q5</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">When technical database jargon like &#x27;Type mismatch&#x27; appears in a user error dialog, which model is creeping into the Interface Model?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. User Model</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. System (Implementation) Model</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Metaphorical Model</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Conceptual Model</div></div>
-      <button type="button" data-toggle-answer="l2-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">When technical database jargon like &#x27;Type mismatch&#x27; appears in a user error dialog, which model is creeping into the Interface Model?</p>
+      <div data-mcq-group data-target="l2-q5" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. User Model</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. System (Implementation) Model</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Metaphorical Model</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Conceptual Model</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. System (Implementation) Model</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 39: المصطلحات التقنية معناها إن System Model بيتسرب جوه الـ Interface Model.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 39: المصطلحات التقنية معناها إن System Model بيتسرب جوه الـ Interface Model.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q6</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q6</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">What key usability lesson does the &#x27;RealCD&#x27; interface example teach?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Metaphors guarantee zero learning time</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Beautiful graphic design does not equal usability, and metaphors can be broken</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Every interface must look like a coffee cup</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. External consistency is unimportant</div></div>
-      <button type="button" data-toggle-answer="l2-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">What key usability lesson does the &#x27;RealCD&#x27; interface example teach?</p>
+      <div data-mcq-group data-target="l2-q6" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Metaphors guarantee zero learning time</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Beautiful graphic design does not equal usability, and metaphors can be broken</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Every interface must look like a coffee cup</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. External consistency is unimportant</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Beautiful graphic design does not equal usability, and metaphors can be broken</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 28: الشكل الجمالي مش معناه سهولة استخدام، والاستعارة ممكن تتكسر أو تتساء استخدامها.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 28: الشكل الجمالي مش معناه سهولة استخدام، والاستعارة ممكن تتكسر أو تتساء استخدامها.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q7</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q7</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Using the word &#x27;Review&#x27; on one button and &#x27;Evaluation&#x27; on another for the same page violates:</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Internal consistency</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. External consistency</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Natural mapping</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Response time</div></div>
-      <button type="button" data-toggle-answer="l2-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Using the word &#x27;Review&#x27; on one button and &#x27;Evaluation&#x27; on another for the same page violates:</p>
+      <div data-mcq-group data-target="l2-q7" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Internal consistency</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. External consistency</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Natural mapping</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Response time</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. Internal consistency</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> اختلاف المصطلحات لنفس المفهوم جوه نفس التطبيق (زي مثال Course VI Slide 38) بيكسر الـ Internal consistency.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> اختلاف المصطلحات لنفس المفهوم جوه نفس التطبيق (زي مثال Course VI Slide 38) بيكسر الـ Internal consistency.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q8</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q8</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Car turn signal stalks moving up/down to signal right/left are an example of:</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Bad mapping</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Natural (though not direct) mapping</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Mode error</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Useless feedback</div></div>
-      <button type="button" data-toggle-answer="l2-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Car turn signal stalks moving up/down to signal right/left are an example of:</p>
+      <div data-mcq-group data-target="l2-q8" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Bad mapping</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Natural (though not direct) mapping</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Mode error</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Useless feedback</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Natural (though not direct) mapping</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 35: الحركة مش في نفس اتجاه اليمين/الشمال مباشرة، لكنها بتطابق دوران الدركسيون فبتعتبر Natural mapping.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 35: الحركة مش في نفس اتجاه اليمين/الشمال مباشرة، لكنها بتطابق دوران الدركسيون فبتعتبر Natural mapping.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q9</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q9</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">For an operation taking 2.5 seconds, Lecture 2 recommends displaying:</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Nothing (seems instantaneous)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. A busy indicator (hourglass/spinner)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. A percentage progress bar only</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. A modal &#x27;Conversion Complete&#x27; popup</div></div>
-      <button type="button" data-toggle-answer="l2-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">For an operation taking 2.5 seconds, Lecture 2 recommends displaying:</p>
+      <div data-mcq-group data-target="l2-q9" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Nothing (seems instantaneous)</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. A busy indicator (hourglass/spinner)</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. A percentage progress bar only</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. A modal &#x27;Conversion Complete&#x27; popup</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. A busy indicator (hourglass/spinner)</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 47: أقل من 0.1s فوري، 0.1–1s يلاحظ التأخير، 1–5s busy indicator، وأكثر من 1–5s progress bar.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 47: أقل من 0.1s فوري، 0.1–1s يلاحظ التأخير، 1–5s busy indicator، وأكثر من 1–5s progress bar.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q10</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q10</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Breadcrumbs (Travel &gt; Guides &gt; North America) and Tabs are examples of:</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Visible View State</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Visible Navigation State</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Information Scent failure</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Metaphorical Consistency</div></div>
-      <button type="button" data-toggle-answer="l2-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Breadcrumbs (Travel &gt; Guides &gt; North America) and Tabs are examples of:</p>
+      <div data-mcq-group data-target="l2-q10" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Visible View State</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Visible Navigation State</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Information Scent failure</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Metaphorical Consistency</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Visible Navigation State</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 49: الـ Breadcrumbs والـ Pagination والـ Tabs بيوضحوا مكانك الحالي في التنقل.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 49: الـ Breadcrumbs والـ Pagination والـ Tabs بيوضحوا مكانك الحالي في التنقل.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q11</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q11</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Direct Manipulation interfaces rarely need error messages compared to CLI and Forms.</p>
-      
-      <button type="button" data-toggle-answer="l2-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: Direct Manipulation interfaces rarely need error messages compared to CLI and Forms.</p>
+      <div data-mcq-group data-target="l2-q11" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 13: مثلاً شريط التمرير (Scrollbar) بيقف عند الآخر لوحده من غير رسالة خطأ.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 13: مثلاً شريط التمرير (Scrollbar) بيقف عند الآخر لوحده من غير رسالة خطأ.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q12</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q12</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Using a good metaphor guarantees that the interface has no constraints or broken behaviors.</p>
-      
-      <button type="button" data-toggle-answer="l2-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: Using a good metaphor guarantees that the interface has no constraints or broken behaviors.</p>
+      <div data-mcq-group data-target="l2-q12" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 29: الاستعارات ممكن تكون مقيدة (Constraining) ومضللة (Deceptive) وغالباً بتتكسر في جزء ما (Broken somewhere).</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 29: الاستعارات ممكن تكون مقيدة (Constraining) ومضللة (Deceptive) وغالباً بتتكسر في جزء ما (Broken somewhere).</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q13</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q13</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Consistency means similar things should look and act in similar ways, AND different things should be visibly different.</p>
-      
-      <button type="button" data-toggle-answer="l2-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: Consistency means similar things should look and act in similar ways, AND different things should be visibly different.</p>
+      <div data-mcq-group data-target="l2-q13" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 31: الجزء التاني ده مهم جداً — الحاجات المختلفة لازم تبان مختلفة.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 31: الجزء التاني ده مهم جداً — الحاجات المختلفة لازم تبان مختلفة.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q14</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q14</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: A perceived affordance always matches the actual affordance of an interface control.</p>
-      
-      <button type="button" data-toggle-answer="l2-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: A perceived affordance always matches the actual affordance of an interface control.</p>
+      <div data-mcq-group data-target="l2-q14" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> ممكن يختلفوا في التصميم السيء (زي باب PUSH عليه مقبض سحب)، المفروض المصمم يخليهم متفقين (agree).</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> ممكن يختلفوا في التصميم السيء (زي باب PUSH عليه مقبض سحب)، المفروض المصمم يخليهم متفقين (agree).</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q15</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q15</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 en">Complete</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">The three ways users learn an interface are learning by ______, seeking ______, and learning by ______.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">The three ways users learn an interface are learning by ______, seeking ______, and learning by ______.</p>
       
-      <button type="button" data-toggle-answer="l2-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">doing ; help ; watching</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من مقدمة التعلم في Lecture 2 Slide 4.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من مقدمة التعلم في Lecture 2 Slide 4.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q16</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q16</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 en">Complete</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">The three kinds of consistency are ______ (within the app), ______ (with other apps/real world), and ______ (with the chosen metaphor).</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">The three kinds of consistency are ______ (within the app), ______ (with other apps/real world), and ______ (with the chosen metaphor).</p>
       
-      <button type="button" data-toggle-answer="l2-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Internal consistency ; External consistency ; Metaphorical consistency</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الأنواع الثلاثة للاتساق من Lecture 2 Slide 32.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> الأنواع الثلاثة للاتساق من Lecture 2 Slide 32.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q17</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q17</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">In no more than 2 sentences, define &#x27;Affordances&#x27; and explain the role of mouse cursors in UI affordances.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">In no more than 2 sentences, define &#x27;Affordances&#x27; and explain the role of mouse cursors in UI affordances.</p>
       
-      <button type="button" data-toggle-answer="l2-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Affordances are the perceived and actual properties of a thing that determine how it could be used, communicating operation nonverbally. Changing mouse cursors (e.g., hand, I-beam, resize arrows) visually signals whether an element is clickable, editable, or resizable.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> تعريف Affordances من سلايد 41–43 مع مثال عملي.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> تعريف Affordances من سلايد 41–43 مع مثال عملي.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q18</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q18</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Distinguish between Low-level feedback and High-level feedback with an example of a Search button.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Distinguish between Low-level feedback and High-level feedback with an example of a Search button.</p>
       
-      <button type="button" data-toggle-answer="l2-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Low-level feedback shows the UI immediately noticed the input (e.g., button depresses/highlights on click). High-level feedback reflects model state changes (e.g., the search results page begins loading).</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من سلايد 46: الفرق بين إحساس الزرار بالضغطة وتغيّر حالة النظام.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من سلايد 46: الفرق بين إحساس الزرار بالضغطة وتغيّر حالة النظام.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q19</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q19</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">What is &#x27;Information Scent&#x27;, and why is labeling a hyperlink &#x27;Click here&#x27; bad practice?</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">What is &#x27;Information Scent&#x27;, and why is labeling a hyperlink &#x27;Click here&#x27; bad practice?</p>
       
-      <button type="button" data-toggle-answer="l2-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Information scent is the cue a link gives users about what they will find behind it (based on Information Foraging). &#x27;Click here&#x27; gives zero scent; descriptive link text + previews help users predict where the link leads.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من نهاية المحاضرة (Slides 53–58): وصف اللينك لازم يدل على محتواه.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من نهاية المحاضرة (Slides 53–58): وصف اللينك لازم يدل على محتواه.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q20</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q20</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Explain why Command Line and Menus/Forms interfaces are more accessible for visually impaired users than Direct Manipulation.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Explain why Command Line and Menus/Forms interfaces are more accessible for visually impaired users than Direct Manipulation.</p>
       
-      <button type="button" data-toggle-answer="l2-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l2-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l2-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l2-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">CL and MF interfaces are primarily textual, so screen readers can easily read prompts, labels, and commands aloud, whereas DM relies heavily on visual/spatial manipulation.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من جدول المقارنة (Slide 15 صف 7).</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من جدول المقارنة (Slide 15 صف 7).</div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
-  <a href="lec03.html" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">← السابق: Lecture 3</a>
+<div class="flex justify-between items-center pt-4 border-t border-slate-200">
+  <a href="lec03.html" class="px-4 py-2 rounded-xl bg-slate-200 text-sm font-bold">← السابق: Lecture 3</a>
   <a href="lec08.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">التالي: Lecture 8 →</a>
 </div>
 
   </main>
 
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
-    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
-  </footer>
-
-  <!-- Lightbox Modal -->
   <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
     <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
-      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">إغلاق</button>
       <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
       <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
     </div>
   </div>
 
-  <script src="assets/search-data.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

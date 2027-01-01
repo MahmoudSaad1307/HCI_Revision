@@ -1,14 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
-:root {
-  color-scheme: light;
-}
-html.dark {
-  color-scheme: dark;
-}
-
 body {
   font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
 }
 
 .en, [dir="ltr"] {
@@ -33,11 +28,6 @@ code, pre, .mono {
   max-width: 100%;
 }
 
-html.dark .diagram-frame {
-  background-color: #ffffff;
-  border-color: #475569;
-}
-
 .diagram-frame img {
   display: block;
   max-width: 100%;
@@ -53,7 +43,7 @@ html.dark .diagram-frame {
 }
 
 @media print {
-  header, #search-results-panel, .no-print {
+  header, .no-print {
     display: none !important;
   }
 }

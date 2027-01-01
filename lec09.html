@@ -3,82 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lecture 9: Mobile &amp; Ubiquitous Computing — مراجعة HCI</title>
-  <script>
-    if (localStorage.getItem('hci_theme') === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
-  </script>
+  <title>Lecture 9: Mobile &amp; Ubiquitous Computing — HCI</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-    };
-  </script>
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
-        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
-      </div>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="text-lg font-extrabold text-slate-900">مراجعة <span class="en">HCI</span></a>
 
-      <nav class="hidden lg:flex items-center gap-1">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">امتحان 2025</a>
       </nav>
 
-      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
-        <div class="relative w-48 sm:w-64">
-          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
-            <div id="search-results-list"></div>
-          </div>
-        </div>
-        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
-        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
-      </div>
+      <button id="mobile-menu-btn" type="button" class="md:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm">☰</button>
     </div>
-    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
-      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 space-y-1 border-t border-slate-200 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">امتحان 2025</a>
     </div>
   </header>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
     
-<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
   <div>
-    <div class="flex items-center gap-2 mb-1">
-      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200">أهمية #8 في الامتحان</span>
-      <span class="text-xs text-slate-500 dark:text-slate-400">41 سلايد</span>
-    </div>
-    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="en">Lecture 9: Mobile UI &amp; Ubiquitous Computing</span></h1>
-    <p class="text-slate-600 dark:text-slate-300 mt-1">تحديات ومبادئ تصميم واجهات الموبايل، والحوسبة الشاملة (<span class="en">Ubiquitous Computing / Context-Awareness / Implicit Input</span>)</p>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900"><span class="en">Lecture 9: Mobile UI &amp; Ubiquitous Computing</span></h1>
+    <p class="text-slate-600 mt-1">تحديات ومبادئ تصميم واجهات الموبايل، والحوسبة الشاملة (<span class="en">Ubiquitous Computing / Context-Awareness / Implicit Input</span>)</p>
   </div>
-  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">
-    <input type="checkbox" data-lec-done="lec09" class="w-4 h-4 accent-emerald-600" />
-    <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">خلصت المحاضرة دي</span>
-  </label>
 </div>
 
 <!-- 1. Big Picture -->
-<section class="mb-6 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
-  <p class="leading-relaxed text-slate-800 dark:text-slate-200">
+<section class="mb-6 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-indigo-900 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
+  <p class="leading-relaxed text-slate-800">
     آخر محاضرة بتاخدنا برا حدود الكمبيوتر المكتبي لعالمين: (1) <strong>تطبيقات الموبايل (<span class="en">Mobile UIs</span>)</strong> وإزاي نتغلب على الشاشة الصغيرة ومشكلة الصابع العريض (<span class="en">Fat-Finger</span>) وصعوبة الكتابة، (2) <strong>الحوسبة الشاملة (<span class="en">Ubiquitous Computing</span>)</strong> اللي فيها التكنولوجيا بتختفي جوه البيئة حوالينا وتتفاعل معانا تلقائياً عن طريق الحساسات (<span class="en">Implicit Input &amp; Context-Awareness</span>) زي السماعة اللي بتوقف الأغنية لوحدها لما تشيلها من ودنك!
   </p>
 </section>
 
 <!-- 2. Sections -->
 <section class="mb-8 space-y-6">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
+  <h2 class="text-xl font-extrabold text-slate-900">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
 
   <!-- Sec 1: Mobile Challenges -->
-  <div id="sec-mobile-challenges" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-mobile-challenges" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">أولاً: تحديات واجهات الموبايل (<span class="en">Mobile UI Challenges</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.3</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">أولاً: تحديات واجهات الموبايل (<span class="en">Mobile UI Challenges</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2025-26 Q1.3</span></span>
     </div>
     <ul class="list-disc pr-6 text-sm sm:text-base space-y-1.5 mb-3">
       <li><span class="en font-bold">Small Screen:</span> مساحة عرض محدودة جداً مقارنة بالكمبيوتر (قارن موقع NYTimes على الديسكتوب والموبايل).</li>
@@ -89,31 +59,31 @@
     </ul>
     <div class="grid sm:grid-cols-2 gap-4">
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec09-slide05-smallscreen.png" alt="مشكلة الشاشة الصغيرة (Slide 5): إعادة تصميم صفحة NYTimes لتناسب عرض الموبايل." data-caption="مشكلة الشاشة الصغيرة (Slide 5): إعادة تصميم صفحة NYTimes لتناسب عرض الموبايل." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مشكلة الشاشة الصغيرة (Slide 5): إعادة تصميم صفحة NYTimes لتناسب عرض الموبايل.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مشكلة الشاشة الصغيرة (Slide 5): إعادة تصميم صفحة NYTimes لتناسب عرض الموبايل.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec09-slide06-fatfinger.png" alt="مشكلة Fat Finger (Slide 6): طرف الإصبع بيغطي مساحة أكبر من مؤشر الماوس الدقيق." data-caption="مشكلة Fat Finger (Slide 6): طرف الإصبع بيغطي مساحة أكبر من مؤشر الماوس الدقيق." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مشكلة Fat Finger (Slide 6): طرف الإصبع بيغطي مساحة أكبر من مؤشر الماوس الدقيق.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مشكلة Fat Finger (Slide 6): طرف الإصبع بيغطي مساحة أكبر من مؤشر الماوس الدقيق.</figcaption>
     </figure>
     </div>
   </div>
 
   <!-- Sec 2: Designing for Mobile -->
-  <div id="sec-mobile-design" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-mobile-design" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثانياً: مبادئ تصميم الموبايل (<span class="en">Designing for Mobile</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900/40 dark:text-amber-200 dark:border-amber-700">📌 Asked before (جاء سابقاً) <span class="font-normal opacity-90">— مرتبط بسؤال Q2.1 Google Maps 2026 &amp;amp; Q4.1 InstaPay 2025</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">ثانياً: مبادئ تصميم الموبايل (<span class="en">Designing for Mobile</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-amber-50 text-amber-800 border-amber-200 en">Asked before <span class="font-normal text-slate-600">— مرتبط بسؤال Q2.1 Google Maps 2026 &amp;amp; Q4.1 InstaPay 2025</span></span>
     </div>
     <ul class="list-disc pr-6 text-sm sm:text-base space-y-1.5 mb-3">
       <li><span class="en font-bold">Distinct Screens:</span> اعرض محتوى كل مهمة في شاشة مستقلة نظيفة بدل تزاحم النوافذ.</li>
@@ -124,44 +94,44 @@
     </ul>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec09-slide10-distinct.png" alt="Distinct Screens (Slide 10): تقسيم الإيميل لقائمة، قراءة، وكتابة." data-caption="Distinct Screens (Slide 10): تقسيم الإيميل لقائمة، قراءة، وكتابة." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Distinct Screens (Slide 10): تقسيم الإيميل لقائمة، قراءة، وكتابة.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">Distinct Screens (Slide 10): تقسيم الإيميل لقائمة، قراءة، وكتابة.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec09-slide14-simplify.png" alt="Simplify! (Slide 14): مقارنة شاشة GPS معقدة بأخرى بسيطة وواضحة أثناء القيادة." data-caption="Simplify! (Slide 14): مقارنة شاشة GPS معقدة بأخرى بسيطة وواضحة أثناء القيادة." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Simplify! (Slide 14): مقارنة شاشة GPS معقدة بأخرى بسيطة وواضحة أثناء القيادة.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">Simplify! (Slide 14): مقارنة شاشة GPS معقدة بأخرى بسيطة وواضحة أثناء القيادة.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec09-slide16-menus.png" alt="Mobile Menus (Slide 16): Options icon menu وExpanded menu وContext menu." data-caption="Mobile Menus (Slide 16): Options icon menu وExpanded menu وContext menu." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Mobile Menus (Slide 16): Options icon menu وExpanded menu وContext menu.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">Mobile Menus (Slide 16): Options icon menu وExpanded menu وContext menu.</figcaption>
     </figure>
     </div>
   </div>
 
   <!-- Sec 3: Ubiquitous Computing -->
-  <div id="sec-ubicomp" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-ubicomp" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثالثاً: الحوسبة الشاملة (<span class="en">Ubiquitous Computing - Ubicomp</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.10; Final 2024-25 Q2.1</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">ثالثاً: الحوسبة الشاملة (<span class="en">Ubiquitous Computing - Ubicomp</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2025-26 Q1.10; Final 2024-25 Q2.1</span></span>
     </div>
     <p class="leading-relaxed mb-3 text-sm sm:text-base">
       التعريف الحرفي من المحاضرة (Slide 20 — جه بالنص في امتحان 2026!):<br>
-      <span class="en font-bold bg-indigo-50 dark:bg-indigo-950/40 px-2 py-1 rounded inline-block mt-1">"Ubiquitous computing is the method of enhancing computer use by making many computers available throughout the physical environment, but making them effectively invisible to the user."</span> (Mark Weiser, 1993).
+      <span class="en font-bold bg-indigo-50 px-2 py-1 rounded inline-block mt-1">"Ubiquitous computing is the method of enhancing computer use by making many computers available throughout the physical environment, but making them effectively invisible to the user."</span> (Mark Weiser, 1993).
     </p>
     <p class="text-sm mb-2">يعني الكمبيوتر بيخرج برا الديسكتوب ويتزرع في البيئة حوالينا (زي Nike+iPod في الحذاء، ثلاجة ذكية، موزّع صابون أوتوماتيك).</p>
     <p class="font-bold text-sm mb-1">مقاييس الأجهزة عند Mark Weiser (Slides 29–32):</p>
@@ -178,43 +148,43 @@
     </ul>
     <div class="grid sm:grid-cols-2 gap-4">
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec09-slide22-ubicomp.png" alt="Ubiquitous Computing (Slide 22): حذاء Nike + iPod لقياس الجري تلقائياً." data-caption="Ubiquitous Computing (Slide 22): حذاء Nike + iPod لقياس الجري تلقائياً." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Ubiquitous Computing (Slide 22): حذاء Nike + iPod لقياس الجري تلقائياً.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">Ubiquitous Computing (Slide 22): حذاء Nike + iPod لقياس الجري تلقائياً.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec09-slide35-sensors.png" alt="Different Inputs &amp;amp; Sensors (Slide 35): طاولة باللمس السعوي وحساسات القرب والميل واللمس في PDA." data-caption="Different Inputs &amp;amp; Sensors (Slide 35): طاولة باللمس السعوي وحساسات القرب والميل واللمس في PDA." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Different Inputs &amp; Sensors (Slide 35): طاولة باللمس السعوي وحساسات القرب والميل واللمس في PDA.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">Different Inputs &amp; Sensors (Slide 35): طاولة باللمس السعوي وحساسات القرب والميل واللمس في PDA.</figcaption>
     </figure>
     </div>
   </div>
 </section>
 
 <!-- 4. How it comes in the exam -->
-<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">4. كيف تأتي في الامتحان؟</h2>
+<section class="mb-8 bg-white p-5 rounded-2xl border border-slate-200">
+  <h2 class="text-xl font-extrabold text-slate-900 mb-4">4. كيف تأتي في الامتحان؟</h2>
   <div class="space-y-3 text-sm">
-    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+    <div class="p-3 rounded-xl bg-slate-50">
       <strong>1. MCQs مباشرة:</strong> تحديات اللمس في الموبايل (<span class="en">Fat-Finger, Small keyboards increase errors, Touch Gestures -> All of the above</span>)، وتعريف <span class="en">Ubiquitous Computing</span> حرفياً من سلايد 20.
     </div>
-    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+    <div class="p-3 rounded-xl bg-slate-50">
       <strong>2. سيناريو سماعة البلوتوث (Final 2024-25 Q2.1):</strong> لما تخلع فردة السماعة والموسيقى تقف تلقائياً — ده مثال على <span class="en font-bold">Context-Awareness (Ubiquitous Computing)</span> و<span class="en font-bold">Implicit Input</span> (كما يعكس <span class="en">Feedback / Natural Mapping</span>).
     </div>
   </div>
 </section>
 
 <!-- 5. Keep in mind -->
-<section class="mb-8 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-amber-900 dark:text-amber-200 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
+<section class="mb-8 bg-amber-50/70 border border-amber-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-amber-900 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
   <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base">
     <li><span class="en font-bold">Mobile touch challenges:</span> Fat-Finger, small keyboards (more errors), touch gestures, small screen, mobile context.</li>
     <li><span class="en font-bold">Ubicomp definition:</span> Making many computers available throughout the physical environment, effectively invisible to the user.</li>
@@ -224,306 +194,363 @@
 </section>
 
 <!-- 6. Mnemonics -->
-<section class="mb-8 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
+<section class="mb-8 bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-emerald-900 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
   <p class="text-sm">مقاييس أجهزة Ubicomp بتكبر من البوصة للياردة: <strong>I-F-Y</strong> — <strong>I</strong>nch (في الجيب) → <strong>F</strong>oot (في الشنطة/الإيد) → <strong>Y</strong>ard (على الحائط).</p>
 </section>
 
 <!-- 7. Self Test -->
-<section id="sec-self-test" class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+<section id="sec-self-test" class="mb-8 bg-white p-5 rounded-xl border border-slate-200">
   <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
     <div>
-      <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">7. اختبر نفسك — بنك 20 سؤالاً يغطي المحاضرة بالكامل (<span class="en">20-Question Practice Bank</span>)</h2>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">أسئلة متنوعة بنفس أسلوب الفاينال (<span class="en">MCQ, True/False, Complete, Short Answer</span>) شاملة كل أجزاء المحاضرة.</p>
+      <h2 class="text-xl font-extrabold text-slate-900">7. اختبر نفسك (<span class="en">20 Questions</span>)</h2>
     </div>
-    <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold hover:opacity-90">إظهار كل الإجابات (20)</button>
+    <div class="flex flex-wrap items-center gap-2">
+      <span id="quiz-score-badge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200">0 / 14</span>
+      <button id="reset-quiz-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-200">إعادة المحاولة</button>
+      <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">إظهار كل الإجابات (20)</button>
+    </div>
   </div>
   <div class="space-y-4">
     
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q1</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q1</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">What is the &#x27;Fat Finger&#x27; problem in mobile UI design?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Mobile screens are too bright</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. A fingertip has a much larger contact area and obscures the target compared to a mouse pointer</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Mobile batteries drain slowly</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Bluetooth stops working</div></div>
-      <button type="button" data-toggle-answer="l9-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">What is the &#x27;Fat Finger&#x27; problem in mobile UI design?</p>
+      <div data-mcq-group data-target="l9-q1" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Mobile screens are too bright</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. A fingertip has a much larger contact area and obscures the target compared to a mouse pointer</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Mobile batteries drain slowly</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Bluetooth stops working</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. A fingertip has a much larger contact area and obscures the target compared to a mouse pointer</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 6: مساحة ملامسة الإصبع كبيرة وتغطي الهدف مقارنة بدقة سهم الماوس.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 6: مساحة ملامسة الإصبع كبيرة وتغطي الهدف مقارنة بدقة سهم الماوس.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q2</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q2</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Compared to typing on a full-sized keyboard, how fast do fast typists typically type on a phone keyboard?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Twice as fast</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Probably half their speed on a full-size keyboard</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Exactly 120 wpm</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Ten times faster</div></div>
-      <button type="button" data-toggle-answer="l9-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Compared to typing on a full-sized keyboard, how fast do fast typists typically type on a phone keyboard?</p>
+      <div data-mcq-group data-target="l9-q2" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Twice as fast</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Probably half their speed on a full-size keyboard</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Exactly 120 wpm</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Ten times faster</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Probably half their speed on a full-size keyboard</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 7: الكيبورد الصغيرة أبطأ وأكثر عرضة للأخطاء (تقريباً نصف السرعة).</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 7: الكيبورد الصغيرة أبطأ وأكثر عرضة للأخطاء (تقريباً نصف السرعة).</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q3</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q3</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which of the following are hardware/infrastructure issues in Mobile UIs (Slide 9)?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Power &amp; battery life</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Network latency, bandwidth, inconsistency</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. CPU speed</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. All of the above</div></div>
-      <button type="button" data-toggle-answer="l9-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which of the following are hardware/infrastructure issues in Mobile UIs (Slide 9)?</p>
+      <div data-mcq-group data-target="l9-q3" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Power &amp; battery life</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Network latency, bandwidth, inconsistency</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. CPU speed</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. All of the above</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">D. All of the above</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 9 يذكر البطارية والشبكة وسرعة المعالج.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 9 يذكر البطارية والشبكة وسرعة المعالج.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q4</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q4</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which design guideline directly solves the &#x27;Fat Finger&#x27; challenge on mobile?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Finger-sized targets (larger buttons with adequate spacing)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Tiny 6px hyperlinks</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Cascading desktop menus</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Requiring long paragraphs of text</div></div>
-      <button type="button" data-toggle-answer="l9-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which design guideline directly solves the &#x27;Fat Finger&#x27; challenge on mobile?</p>
+      <div data-mcq-group data-target="l9-q4" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Finger-sized targets (larger buttons with adequate spacing)</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Tiny 6px hyperlinks</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Cascading desktop menus</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Requiring long paragraphs of text</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. Finger-sized targets (larger buttons with adequate spacing)</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 12: تكبير الأهداف لتناسب الإصبع وتطبيق Fitts&#x27; Law.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 12: تكبير الأهداف لتناسب الإصبع وتطبيق Fitts&#x27; Law.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q5</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q5</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Why does Lecture 9 emphasize &#x27;Minimize Text Input&#x27; on mobile?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Mobile users love typing long forms</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Typing on mobile is slow and error-prone; use autocomplete, recents, and location instead</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Keyboards cannot display letters</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Voice cannot work on mobile</div></div>
-      <button type="button" data-toggle-answer="l9-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Why does Lecture 9 emphasize &#x27;Minimize Text Input&#x27; on mobile?</p>
+      <div data-mcq-group data-target="l9-q5" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Mobile users love typing long forms</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Typing on mobile is slow and error-prone; use autocomplete, recents, and location instead</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Keyboards cannot display letters</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Voice cannot work on mobile</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Typing on mobile is slow and error-prone; use autocomplete, recents, and location instead</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 13: استبدل الكتابة بالاختيارات، الأماكن الأخيرة، والإكمال التلقائي.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 13: استبدل الكتابة بالاختيارات، الأماكن الأخيرة، والإكمال التلقائي.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q6</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q6</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Comparing the two GPS apps on Slide 14 (&#x27;Simplify, Simplify, Simplify!&#x27;), the better mobile UI:</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Shows raw latitude, longitude, altitude, and bearing tables</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Shows only the clean map, next turn instruction, and ETA</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Uses 15 tiny buttons</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Hides the road</div></div>
-      <button type="button" data-toggle-answer="l9-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Comparing the two GPS apps on Slide 14 (&#x27;Simplify, Simplify, Simplify!&#x27;), the better mobile UI:</p>
+      <div data-mcq-group data-target="l9-q6" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Shows raw latitude, longitude, altitude, and bearing tables</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Shows only the clean map, next turn instruction, and ETA</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Uses 15 tiny buttons</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Hides the road</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Shows only the clean map, next turn instruction, and ETA</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 14: تقليل العناصر والمعلومات المعروضة وقت القيادة مهم جداً.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 14: تقليل العناصر والمعلومات المعروضة وقت القيادة مهم جداً.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q7</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q7</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Ubiquitous computing is the method of:</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Carrying a heavy desktop everywhere</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Enhancing computer use by making many computers available throughout the physical environment, effectively invisible to the user</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Only browsing websites on smartphones</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Eliminating all sensors</div></div>
-      <button type="button" data-toggle-answer="l9-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Ubiquitous computing is the method of:</p>
+      <div data-mcq-group data-target="l9-q7" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Carrying a heavy desktop everywhere</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Enhancing computer use by making many computers available throughout the physical environment, effectively invisible to the user</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Only browsing websites on smartphones</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Eliminating all sensors</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Enhancing computer use by making many computers available throughout the physical environment, effectively invisible to the user</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> التعريف الحرفي من Slide 20 + Final 2025-26 Q1.10.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> التعريف الحرفي من Slide 20 + Final 2025-26 Q1.10.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q8</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q8</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">In Mark Weiser&#x27;s 3 device scales, tablets, notebooks, and digital paper belong to which scale?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Inch-scale (Tabs)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Foot-scale (Pads)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Yard-scale (Boards)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Mile-scale</div></div>
-      <button type="button" data-toggle-answer="l9-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">In Mark Weiser&#x27;s 3 device scales, tablets, notebooks, and digital paper belong to which scale?</p>
+      <div data-mcq-group data-target="l9-q8" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Inch-scale (Tabs)</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Foot-scale (Pads)</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Yard-scale (Boards)</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Mile-scale</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Foot-scale (Pads)</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 31: Inch = Tabs، Foot = Pads (تابلت/نوتبوك)، Yard = Boards (سبورات ذكية).</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 31: Inch = Tabs، Foot = Pads (تابلت/نوتبوك)، Yard = Boards (سبورات ذكية).</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q9</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q9</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which device scale is owned by buildings/institutions and shared by many people?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Inch-scale</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Foot-scale</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Yard-scale (electronic whiteboards, plasma displays)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Personal watch</div></div>
-      <button type="button" data-toggle-answer="l9-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which device scale is owned by buildings/institutions and shared by many people?</p>
+      <div data-mcq-group data-target="l9-q9" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Inch-scale</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Foot-scale</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Yard-scale (electronic whiteboards, plasma displays)</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Personal watch</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. Yard-scale (electronic whiteboards, plasma displays)</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 32: الشاشات الكبيرة والسبورات التفاعلية على مستوى Yard.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 32: الشاشات الكبيرة والسبورات التفاعلية على مستوى Yard.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q10</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q10</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">What is &#x27;Implicit Input&#x27; in Ubiquitous Computing?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Typing commands in a terminal</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Sensor-based input (RFID, tilt, proximity) that extends explicit input toward awareness without explicit commands</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Filling out a registration form</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Clicking File -&gt; Save</div></div>
-      <button type="button" data-toggle-answer="l9-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">What is &#x27;Implicit Input&#x27; in Ubiquitous Computing?</p>
+      <div data-mcq-group data-target="l9-q10" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Typing commands in a terminal</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Sensor-based input (RFID, tilt, proximity) that extends explicit input toward awareness without explicit commands</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Filling out a registration form</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Clicking File -&gt; Save</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Sensor-based input (RFID, tilt, proximity) that extends explicit input toward awareness without explicit commands</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 34: الحساسات بتفهم وجودك أو نشاطك تلقائياً دون أمر صريح.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 34: الحساسات بتفهم وجودك أو نشاطك تلقائياً دون أمر صريح.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q11</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q11</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Mobile users often interact while walking, driving, or in distracting environments rather than sitting quietly at a desk.</p>
-      
-      <button type="button" data-toggle-answer="l9-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: Mobile users often interact while walking, driving, or in distracting environments rather than sitting quietly at a desk.</p>
+      <div data-mcq-group data-target="l9-q11" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 8: سياق الاستخدام على الموبايل متغير ومليان تشتت.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 8: سياق الاستخدام على الموبايل متغير ومليان تشتت.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q12</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q12</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: &#x27;Distinct Screens&#x27; on mobile means cramming inbox list, message preview, and reply keyboard onto a single screen.</p>
-      
-      <button type="button" data-toggle-answer="l9-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: &#x27;Distinct Screens&#x27; on mobile means cramming inbox list, message preview, and reply keyboard onto a single screen.</p>
+      <div data-mcq-group data-target="l9-q12" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 10: Distinct Screens يعني فصل كل مهمة في شاشة واضحة مستقلة.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 10: Distinct Screens يعني فصل كل مهمة في شاشة واضحة مستقلة.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q13</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q13</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: In Ubiquitous Computing, &#x27;invisibility&#x27; starts when systems can determine identity, location, affect, or activity from natural interactions.</p>
-      
-      <button type="button" data-toggle-answer="l9-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: In Ubiquitous Computing, &#x27;invisibility&#x27; starts when systems can determine identity, location, affect, or activity from natural interactions.</p>
+      <div data-mcq-group data-target="l9-q13" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> نص سلايد 34 بالحرف.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> نص سلايد 34 بالحرف.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q14</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q14</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Touch-based mobile applications have zero challenges regarding text input or gestures.</p>
-      
-      <button type="button" data-toggle-answer="l9-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: Touch-based mobile applications have zero challenges regarding text input or gestures.</p>
+      <div data-mcq-group data-target="l9-q14" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> كلاهما من أبرز التحديات المذكورة في Slides 6, 7, 17.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> كلاهما من أبرز التحديات المذكورة في Slides 6, 7, 17.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q15</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q15</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 en">Complete</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Weiser&#x27;s three Ubiquitous Computing device scales are ______ (personal small devices), ______ (notebooks/tablets), and ______ (shared wall displays).</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Weiser&#x27;s three Ubiquitous Computing device scales are ______ (personal small devices), ______ (notebooks/tablets), and ______ (shared wall displays).</p>
       
-      <button type="button" data-toggle-answer="l9-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Inch ; Foot ; Yard</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 9 Slides 29–32.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من Lecture 9 Slides 29–32.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q16</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q16</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 en">Complete</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Bluetooth headphones pausing music automatically when one earbud is removed demonstrates ______ and ______.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Bluetooth headphones pausing music automatically when one earbud is removed demonstrates ______ and ______.</p>
       
-      <button type="button" data-toggle-answer="l9-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Context-Awareness (Ubiquitous Computing) ; Implicit Input</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سؤال Final 2024-25 Q2.1.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سؤال Final 2024-25 Q2.1.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q17</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q17</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">List four challenges of designing Mobile UIs compared to Desktop UIs.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">List four challenges of designing Mobile UIs compared to Desktop UIs.</p>
       
-      <button type="button" data-toggle-answer="l9-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">1. Small screen size. 2. &#x27;Fat Finger&#x27; inaccuracy &amp; occlusion. 3. Slow, error-prone text input. 4. Mobile context/distraction (plus battery, network latency, CPU limits, and touch gestures).</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 9 Slides 4–9.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من Lecture 9 Slides 4–9.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q18</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q18</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Give two real-world examples of Ubiquitous Computing from Lecture 9.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Give two real-world examples of Ubiquitous Computing from Lecture 9.</p>
       
-      <button type="button" data-toggle-answer="l9-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">1. Nike + iPod interface embedded in running shoes. 2. Internet Kitchen (smart refrigerator/microwave) or automatic hand soap dispenser.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Slides 22–23.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من Slides 22–23.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q19</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q19</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Explain how &#x27;Distinct Screens&#x27; and &#x27;Scrolling Lists&#x27; help mobile usability.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Explain how &#x27;Distinct Screens&#x27; and &#x27;Scrolling Lists&#x27; help mobile usability.</p>
       
-      <button type="button" data-toggle-answer="l9-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Distinct screens avoid window clutter by giving each sub-task its own focused screen; structured scrolling lists use generous cell heights (~44px) and clear spacing for comfortable thumb tapping.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Slides 10–11.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من Slides 10–11.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q20</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q20</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Mention two human/social concerns or HCI challenges in Ubiquitous Computing.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Mention two human/social concerns or HCI challenges in Ubiquitous Computing.</p>
       
-      <button type="button" data-toggle-answer="l9-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l9-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l9-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l9-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Privacy/tracking concerns from hidden sensors, loss of user control/predictability, and defining natural physical interaction experiences and evaluation theories.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Slides 33, 38–40.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من Slides 33, 38–40.</div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
-  <a href="lec05.html" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">← السابق: Lecture 5</a>
+<div class="flex justify-between items-center pt-4 border-t border-slate-200">
+  <a href="lec05.html" class="px-4 py-2 rounded-xl bg-slate-200 text-sm font-bold">← السابق: Lecture 5</a>
   <a href="lec01.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">التالي: Lecture 1 →</a>
 </div>
 
   </main>
 
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
-    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
-  </footer>
-
-  <!-- Lightbox Modal -->
   <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
     <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
-      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">إغلاق</button>
       <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
       <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
     </div>
   </div>
 
-  <script src="assets/search-data.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

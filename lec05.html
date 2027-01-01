@@ -3,69 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lecture 5: UX &amp; UCD Analysis — مراجعة HCI</title>
-  <script>
-    if (localStorage.getItem('hci_theme') === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
-  </script>
+  <title>Lecture 5: UX &amp; UCD Analysis — HCI</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-    };
-  </script>
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
-        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
-      </div>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="text-lg font-extrabold text-slate-900">مراجعة <span class="en">HCI</span></a>
 
-      <nav class="hidden lg:flex items-center gap-1">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">امتحان 2025</a>
       </nav>
 
-      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
-        <div class="relative w-48 sm:w-64">
-          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
-            <div id="search-results-list"></div>
-          </div>
-        </div>
-        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
-        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
-      </div>
+      <button id="mobile-menu-btn" type="button" class="md:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm">☰</button>
     </div>
-    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
-      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 space-y-1 border-t border-slate-200 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">امتحان 2025</a>
     </div>
   </header>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
     
-<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
   <div>
-    <div class="flex items-center gap-2 mb-1">
-      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200">أهمية #7 في الامتحان</span>
-      <span class="text-xs text-slate-500 dark:text-slate-400">44 سلايد</span>
-    </div>
-    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="en">Lecture 5: User Experience &amp; UCD Analysis</span></h1>
-    <p class="text-slate-600 dark:text-slate-300 mt-1">أساسيات الـ <span class="en">UX</span>، التصميم المتمحور حول المستخدم (<span class="en">UCD</span>)، تحليل المستخدم (<span class="en">Personas</span>)، تحليل المهام (<span class="en">Participant Observation</span>)، تحليل النطاق والمتطلبات</p>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900"><span class="en">Lecture 5: User Experience &amp; UCD Analysis</span></h1>
+    <p class="text-slate-600 mt-1">أساسيات الـ <span class="en">UX</span>، التصميم المتمحور حول المستخدم (<span class="en">UCD</span>)، تحليل المستخدم (<span class="en">Personas</span>)، تحليل المهام (<span class="en">Participant Observation</span>)، تحليل النطاق والمتطلبات</p>
   </div>
-  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">
-    <input type="checkbox" data-lec-done="lec05" class="w-4 h-4 accent-emerald-600" />
-    <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">خلصت المحاضرة دي</span>
-  </label>
 </div>
 
 <!-- 1. Big Picture -->
-<section class="mb-6 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
-  <p class="leading-relaxed text-slate-800 dark:text-slate-200">
+<section class="mb-6 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-indigo-900 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
+  <p class="leading-relaxed text-slate-800">
     أول خطوة قبل ما ترسم أي شاشة هي إنك تفهم <strong>بتصمّم لمين؟ وعايز يعمل إيه؟ وبيشتغل في أي بيئة؟</strong>
     المحاضرة دي بتعرفك خصائص تجربة المستخدم الكويسة (<span class="en">Usable, Equitable, Enjoyable, Useful</span>)، وبعدين بتشرح عملية الـ <span class="en">User-Centered Design (UCD)</span> التكرارية، وتدخل في تفاصيل مرحلة التحليل (<span class="en">Analysis Phase</span>): تحليل المستخدمين والـ <span class="en">Personas</span>، تحليل المهام وطرق البحث زي الـ <span class="en">Participant Observation</span>، تحليل النطاق (<span class="en">Domain Analysis</span>)، وأخيراً صياغة المتطلبات (<span class="en">Requirements</span>).
   </p>
@@ -73,13 +43,13 @@
 
 <!-- 2. Sections -->
 <section class="mb-8 space-y-6">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
+  <h2 class="text-xl font-extrabold text-slate-900">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
 
   <!-- Sec 1: UX Foundations -->
-  <div id="sec-ux" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-ux" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">أولاً: أساسيات تجربة المستخدم (<span class="en">UX Foundations</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600">📝 Not seen in past exams (لم يظهر في الامتحانات المتاحة) <span class="font-normal opacity-90">— مفهوم أساسي (Slides 4–10)</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">أولاً: أساسيات تجربة المستخدم (<span class="en">UX Foundations</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-slate-100 text-slate-700 border-slate-200 en">Not seen in past exams <span class="font-normal text-slate-600">— مفهوم أساسي (Slides 4–10)</span></span>
     </div>
     <p class="leading-relaxed mb-2 text-sm sm:text-base">
       الـ <span class="en font-bold">User Experience (UX)</span> هي كيف يشعر المستخدم تجاه كل تفاعل مع المنتج. عشان التجربة تكون ممتازة، المنتج لازم يكون:
@@ -93,10 +63,10 @@
   </div>
 
   <!-- Sec 2: UCD -->
-  <div id="sec-ucd" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-ucd" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثانياً: التصميم المتمحور حول المستخدم (<span class="en">User-Centered Design - UCD</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2024-25 Q1.6</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">ثانياً: التصميم المتمحور حول المستخدم (<span class="en">User-Centered Design - UCD</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2024-25 Q1.6</span></span>
     </div>
     <p class="leading-relaxed mb-3 text-sm sm:text-base">
       فلسفة تصميم بتحط المستخدم واحتياجاته في قلب كل مرحلة. <strong>قيمها الأساسية (<span class="en">Core Values</span> — جه MCQ في 2025!):</strong>
@@ -108,31 +78,31 @@
     </ul>
     <div class="grid sm:grid-cols-2 gap-4">
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec05-slide15-ucd-cycle.png" alt="مراحل UCD الأربعة (Slide 15): Understand -&gt; Specify needs -&gt; Design solutions -&gt; Evaluate against needs." data-caption="مراحل UCD الأربعة (Slide 15): Understand -&gt; Specify needs -&gt; Design solutions -&gt; Evaluate against needs." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مراحل UCD الأربعة (Slide 15): Understand -> Specify needs -> Design solutions -> Evaluate against needs.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مراحل UCD الأربعة (Slide 15): Understand -> Specify needs -> Design solutions -> Evaluate against needs.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec05-slide16-ucd-loop.png" alt="حلقة UCD التكرارية (Slide 16): Analyze -&gt; Design -&gt; Implement -&gt; Evaluate." data-caption="حلقة UCD التكرارية (Slide 16): Analyze -&gt; Design -&gt; Implement -&gt; Evaluate." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">حلقة UCD التكرارية (Slide 16): Analyze -> Design -> Implement -> Evaluate.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">حلقة UCD التكرارية (Slide 16): Analyze -> Design -> Implement -> Evaluate.</figcaption>
     </figure>
     </div>
   </div>
 
   <!-- Sec 3: User Analysis & Personas -->
-  <div id="sec-personas" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-personas" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثالثاً: تحليل المستخدم (<span class="en">User Analysis</span>) والـ <span class="en">Personas</span></h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.1</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">ثالثاً: تحليل المستخدم (<span class="en">User Analysis</span>) والـ <span class="en">Personas</span></h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2025-26 Q1.1</span></span>
     </div>
     <p class="leading-relaxed mb-2 text-sm sm:text-base">
       <span class="en font-bold">User Analysis:</span> نعرف مين هو المستخدم (العمر، التعليم، اللغة، القيود الجسدية، الخبرة بالتقنية وبالمجال، بيئة العمل، وعلاقات التواصل) ونحدد <span class="en">Multiple Classes of Users</span> (مثلاً نظام الأوليمبياد: Athletes, Family &amp; Friends, Operators, Sysadmins).
@@ -143,21 +113,21 @@
       <strong>عيوبها:</strong> ممكن تكون مضللة أو توقعنا في فخ التنميط (<span class="en">Stereotype trap</span>) — وما ينفعش أبداً تستبدل المستخدمين الحقيقيين في التقييم!
     </p>
     
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec05-slide22-persona.png" alt="مثال Persona Card (Slide 22): Nerdy Nina — بيانات ديموغرافية، أهداف، إحباطات، وعادات." data-caption="مثال Persona Card (Slide 22): Nerdy Nina — بيانات ديموغرافية، أهداف، إحباطات، وعادات." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مثال Persona Card (Slide 22): Nerdy Nina — بيانات ديموغرافية، أهداف، إحباطات، وعادات.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مثال Persona Card (Slide 22): Nerdy Nina — بيانات ديموغرافية، أهداف، إحباطات، وعادات.</figcaption>
     </figure>
   </div>
 
   <!-- Sec 4: Task, Domain, and Requirements Analysis -->
-  <div id="sec-task-domain" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-task-domain" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">رابعاً: تحليل المهام والنطاق والمتطلبات (<span class="en">Task, Domain &amp; Requirements Analysis</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2024-25 Q2.4</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">رابعاً: تحليل المهام والنطاق والمتطلبات (<span class="en">Task, Domain &amp; Requirements Analysis</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2024-25 Q2.4</span></span>
     </div>
     <ul class="list-disc pr-6 text-sm space-y-2 mb-3">
       <li><span class="en font-bold">Task Analysis (ما يحتاج المستخدم فعله):</span> نسأل عن الأهداف (<span class="en">Goals</span>)، المهام الفرعية (<span class="en">Subtasks</span>)، التسلسل والشروط المسبقة، التكرار، القيود الزمنية، وماذا لو حصل خطأ.</li>
@@ -173,44 +143,44 @@
     </ul>
     <div class="grid sm:grid-cols-2 gap-3">
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec05-slide38-domain-mult.png" alt="Domain Analysis مع Multiplicities (Slide 38): الكيانات والعلاقات والأعداد." data-caption="Domain Analysis مع Multiplicities (Slide 38): الكيانات والعلاقات والأعداد." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Domain Analysis مع Multiplicities (Slide 38): الكيانات والعلاقات والأعداد.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">Domain Analysis مع Multiplicities (Slide 38): الكيانات والعلاقات والأعداد.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec05-slide39-req.png" alt="Requirements Analysis (Slide 39): مدخلاتها الثلاثة Users + Tasks + Domain." data-caption="Requirements Analysis (Slide 39): مدخلاتها الثلاثة Users + Tasks + Domain." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Requirements Analysis (Slide 39): مدخلاتها الثلاثة Users + Tasks + Domain.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">Requirements Analysis (Slide 39): مدخلاتها الثلاثة Users + Tasks + Domain.</figcaption>
     </figure>
     </div>
   </div>
 </section>
 
 <!-- 4. How it comes in the exam -->
-<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">4. كيف تأتي في الامتحان؟</h2>
+<section class="mb-8 bg-white p-5 rounded-2xl border border-slate-200">
+  <h2 class="text-xl font-extrabold text-slate-900 mb-4">4. كيف تأتي في الامتحان؟</h2>
   <div class="space-y-3 text-sm">
-    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+    <div class="p-3 rounded-xl bg-slate-50">
       <strong>1. سؤال موظف البنك (Final 2024-25 Q2.4 — 3 marks):</strong> هل فكرة كويسة تلعب دور موظف الشباك بنفسك أثناء مرحلة التحليل؟ وما اسم النشاط؟
-      <p class="mt-1 en bg-emerald-50 dark:bg-emerald-950/40 p-2 rounded"><strong>Yes, it is a great idea</strong> because it helps you experience the real workflow, pain points, and constraints firsthand. This belongs to <strong>Task Analysis (specifically Participant Observation)</strong>.</p>
+      <p class="mt-1 en bg-emerald-50 p-2 rounded"><strong>Yes, it is a great idea</strong> because it helps you experience the real workflow, pain points, and constraints firsthand. This belongs to <strong>Task Analysis (specifically Participant Observation)</strong>.</p>
     </div>
-    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+    <div class="p-3 rounded-xl bg-slate-50">
       <strong>2. MCQs:</strong> الغرض من الـ <span class="en">Personas</span> (<span class="en">To keep the design focused on target users</span> — مش <span class="en">replace real users</span>!)، والقيم الأساسية لـ <span class="en">UCD</span> (<span class="en">All of the above</span>).
     </div>
   </div>
 </section>
 
 <!-- 5. Keep in mind -->
-<section class="mb-8 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-amber-900 dark:text-amber-200 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
+<section class="mb-8 bg-amber-50/70 border border-amber-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-amber-900 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
   <ul class="list-disc pr-6 space-y-1.5 text-sm sm:text-base">
     <li><span class="en font-bold">UX 4 Pillars:</span> Usable, Equitable, Enjoyable, Useful.</li>
     <li><span class="en font-bold">Personas:</span> Fictitious characters representing user classes; keep design focused &amp; build empathy; do NOT replace real users.</li>
@@ -220,306 +190,363 @@
 </section>
 
 <!-- 6. Mnemonics -->
-<section class="mb-8 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
+<section class="mb-8 bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-emerald-900 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
   <p class="text-sm">خطوات التحليل الأربعة: <span class="en font-bold">U-T-D-R</span> (<strong>U</strong>ser — <strong>T</strong>ask — <strong>D</strong>omain — <strong>R</strong>equirements) = بالترتيب: "مين <strong>U</strong> ← هيعمل إيه <strong>T</strong> ← فين ومع إيه <strong>D</strong> ← يطلّع متطلبات <strong>R</strong>".</p>
 </section>
 
 <!-- 7. Self Test -->
-<section id="sec-self-test" class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+<section id="sec-self-test" class="mb-8 bg-white p-5 rounded-xl border border-slate-200">
   <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
     <div>
-      <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">7. اختبر نفسك — بنك 20 سؤالاً يغطي المحاضرة بالكامل (<span class="en">20-Question Practice Bank</span>)</h2>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">أسئلة متنوعة بنفس أسلوب الفاينال (<span class="en">MCQ, True/False, Complete, Short Answer</span>) شاملة كل أجزاء المحاضرة.</p>
+      <h2 class="text-xl font-extrabold text-slate-900">7. اختبر نفسك (<span class="en">20 Questions</span>)</h2>
     </div>
-    <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold hover:opacity-90">إظهار كل الإجابات (20)</button>
+    <div class="flex flex-wrap items-center gap-2">
+      <span id="quiz-score-badge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200">0 / 14</span>
+      <button id="reset-quiz-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-200">إعادة المحاولة</button>
+      <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">إظهار كل الإجابات (20)</button>
+    </div>
   </div>
   <div class="space-y-4">
     
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q1</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q1</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which of the following is NOT one of the 4 pillars of User Experience Foundations?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Usable</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Equitable</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Expensive</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Useful &amp; Enjoyable</div></div>
-      <button type="button" data-toggle-answer="l5-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which of the following is NOT one of the 4 pillars of User Experience Foundations?</p>
+      <div data-mcq-group data-target="l5-q1" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Usable</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Equitable</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Expensive</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Useful &amp; Enjoyable</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. Expensive</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الركائز الأربعة في Lecture 5 Slides 5–8 هي: Usable, Equitable, Enjoyable, Useful.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> الركائز الأربعة في Lecture 5 Slides 5–8 هي: Usable, Equitable, Enjoyable, Useful.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q2</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q2</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Making a product &#x27;Equitable&#x27; in UX means:</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Designing only for young English-speaking experts</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Designing so the product is useful and marketable to people with diverse abilities and backgrounds</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Charging the same price for everyone</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Adding more animations</div></div>
-      <button type="button" data-toggle-answer="l5-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Making a product &#x27;Equitable&#x27; in UX means:</p>
+      <div data-mcq-group data-target="l5-q2" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Designing only for young English-speaking experts</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Designing so the product is useful and marketable to people with diverse abilities and backgrounds</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Charging the same price for everyone</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Adding more animations</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Designing so the product is useful and marketable to people with diverse abilities and backgrounds</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 6: مراعاة ذوي الإعاقة وغير الناطقين بالإنجليزية واختلاف الخبرات.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 6: مراعاة ذوي الإعاقة وغير الناطقين بالإنجليزية واختلاف الخبرات.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q3</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q3</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which of the following best represents the core values of User-Centered Design (UCD)?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Focusing on users and their tasks</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Measuring progress towards usability goals</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Iterative design (developing and testing in several cycles)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. All of the above</div></div>
-      <button type="button" data-toggle-answer="l5-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which of the following best represents the core values of User-Centered Design (UCD)?</p>
+      <div data-mcq-group data-target="l5-q3" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Focusing on users and their tasks</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Measuring progress towards usability goals</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Iterative design (developing and testing in several cycles)</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. All of the above</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">D. All of the above</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 13–17 + Final 2024-25 Q1.6: الثلاثة يمثلون جوهر الـ UCD.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 13–17 + Final 2024-25 Q1.6: الثلاثة يمثلون جوهر الـ UCD.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q4</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q4</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">What is the correct order of the 4 high-level activities in the UCD cycle (Slide 16)?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Code -&gt; Ship -&gt; Test -&gt; Design</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Analyze -&gt; Design -&gt; Implement (Prototyping) -&gt; Evaluate</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Evaluate -&gt; Code -&gt; Ignore -&gt; Analyze</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Marketing -&gt; Sales -&gt; Support -&gt; Design</div></div>
-      <button type="button" data-toggle-answer="l5-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">What is the correct order of the 4 high-level activities in the UCD cycle (Slide 16)?</p>
+      <div data-mcq-group data-target="l5-q4" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Code -&gt; Ship -&gt; Test -&gt; Design</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Analyze -&gt; Design -&gt; Implement (Prototyping) -&gt; Evaluate</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Evaluate -&gt; Code -&gt; Ignore -&gt; Analyze</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Marketing -&gt; Sales -&gt; Support -&gt; Design</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Analyze -&gt; Design -&gt; Implement (Prototyping) -&gt; Evaluate</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الحلقة التكرارية في سلايد 16 تبدأ بالتحليل ثم التصميم ثم التنفيذ (Prototype) ثم التقييم.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> الحلقة التكرارية في سلايد 16 تبدأ بالتحليل ثم التصميم ثم التنفيذ (Prototype) ثم التقييم.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q5</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q5</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Why are Personas used during User-Centered Design?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. To replace real users in usability testing</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. To keep the design focused on target users and build empathy</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. To write SQL queries faster</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. To represent server hardware specs</div></div>
-      <button type="button" data-toggle-answer="l5-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Why are Personas used during User-Centered Design?</p>
+      <div data-mcq-group data-target="l5-q5" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. To replace real users in usability testing</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. To keep the design focused on target users and build empathy</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. To write SQL queries faster</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. To represent server hardware specs</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. To keep the design focused on target users and build empathy</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 21 + Final 2025-26 Q1.1: تبقي التركيز على المستخدم المستهدف وتشجع التعاطف، ولا تستبدل المستخدم الحقيقي.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 21 + Final 2025-26 Q1.1: تبقي التركيز على المستخدم المستهدف وتشجع التعاطف، ولا تستبدل المستخدم الحقيقي.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q6</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q6</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which of the following is a disadvantage of Personas?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. They encourage empathy</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. They may be misleading or fall into a stereotype trap</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. They focus on typical users</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. They give teams a convenient handle</div></div>
-      <button type="button" data-toggle-answer="l5-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which of the following is a disadvantage of Personas?</p>
+      <div data-mcq-group data-target="l5-q6" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. They encourage empathy</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. They may be misleading or fall into a stereotype trap</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. They focus on typical users</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. They give teams a convenient handle</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. They may be misleading or fall into a stereotype trap</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 21: عيوب الـ Personas إنها قد تكون مضللة أو تسبب تنميطاً (Stereotype trap).</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 21: عيوب الـ Personas إنها قد تكون مضللة أو تسبب تنميطاً (Stereotype trap).</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q7</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q7</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Playing the role of a bank desk clerk yourself during the Analysis phase is called:</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Heuristic Evaluation</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Participant Observation</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Wizard of Oz</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Summative Testing</div></div>
-      <button type="button" data-toggle-answer="l5-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Playing the role of a bank desk clerk yourself during the Analysis phase is called:</p>
+      <div data-mcq-group data-target="l5-q7" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Heuristic Evaluation</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Participant Observation</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Wizard of Oz</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Summative Testing</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Participant Observation</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 28–30 + Final 2024-25 Q2.4: جزء من Task Analysis.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 28–30 + Final 2024-25 Q2.4: جزء من Task Analysis.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q8</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q8</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Why are user interviews alone often NOT enough during Task Analysis?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Users may forget steps or confuse what actually happens with what is supposed to happen</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Users are never willing to speak</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Interviews are illegal in HCI</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Interviews replace Domain Analysis</div></div>
-      <button type="button" data-toggle-answer="l5-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Why are user interviews alone often NOT enough during Task Analysis?</p>
+      <div data-mcq-group data-target="l5-q8" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Users may forget steps or confuse what actually happens with what is supposed to happen</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Users are never willing to speak</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Interviews are illegal in HCI</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Interviews replace Domain Analysis</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. Users may forget steps or confuse what actually happens with what is supposed to happen</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 31–32: أحياناً الكلام النظري في المقابلة بيختلف عن الشغل الحقيقي، فبنكملها بالملاحظة.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 31–32: أحياناً الكلام النظري في المقابلة بيختلف عن الشغل الحقيقي، فبنكملها بالملاحظة.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q9</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q9</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">In Domain Analysis, what does the multiplicity symbol &#x27;+&#x27; represent?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Zero or one</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Exactly one</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. One or more</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Zero or more</div></div>
-      <button type="button" data-toggle-answer="l5-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">In Domain Analysis, what does the multiplicity symbol &#x27;+&#x27; represent?</p>
+      <div data-mcq-group data-target="l5-q9" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Zero or one</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Exactly one</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. One or more</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Zero or more</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. One or more</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 38: ! = exactly 1, ? = 0 or 1, + = 1 or more, * = 0 or more.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 38: ! = exactly 1, ? = 0 or 1, + = 1 or more, * = 0 or more.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q10</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q10</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which three analyses feed directly into Requirements Analysis (Slide 39)?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Code, Hardware, Budget</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Users, Tasks, Domain</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Colors, Fonts, Icons</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. KLM, Fitts, Steering</div></div>
-      <button type="button" data-toggle-answer="l5-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which three analyses feed directly into Requirements Analysis (Slide 39)?</p>
+      <div data-mcq-group data-target="l5-q10" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Code, Hardware, Budget</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Users, Tasks, Domain</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Colors, Fonts, Icons</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. KLM, Fitts, Steering</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Users, Tasks, Domain</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> مخطط سلايد 39: Users + Tasks + Domain -&gt; Requirements.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> مخطط سلايد 39: Users + Tasks + Domain -&gt; Requirements.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q11</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q11</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: In UCD, users are involved in every iteration and every prototype is evaluated somehow.</p>
-      
-      <button type="button" data-toggle-answer="l5-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: In UCD, users are involved in every iteration and every prototype is evaluated somehow.</p>
+      <div data-mcq-group data-target="l5-q11" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 17: Constant evaluation وإشراك المستخدم في كل دورة.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 17: Constant evaluation وإشراك المستخدم في كل دورة.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q12</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q12</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: A Persona represents an extreme edge-case user rather than a typical user.</p>
-      
-      <button type="button" data-toggle-answer="l5-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: A Persona represents an extreme edge-case user rather than a typical user.</p>
+      <div data-mcq-group data-target="l5-q12" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 21: &#x27;Focuses on a typical user, rather than an extreme&#x27;.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 21: &#x27;Focuses on a typical user, rather than an extreme&#x27;.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q13</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q13</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Domain Analysis discovers people, physical objects, information objects, and their relations and multiplicities.</p>
-      
-      <button type="button" data-toggle-answer="l5-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: Domain Analysis discovers people, physical objects, information objects, and their relations and multiplicities.</p>
+      <div data-mcq-group data-target="l5-q13" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Slides 36–38.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من Slides 36–38.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q14</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q14</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Nonfunctional properties (e.g., &#x27;Check Messages task must take less than 30 seconds&#x27;) are part of Requirements Analysis.</p>
-      
-      <button type="button" data-toggle-answer="l5-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: Nonfunctional properties (e.g., &#x27;Check Messages task must take less than 30 seconds&#x27;) are part of Requirements Analysis.</p>
+      <div data-mcq-group data-target="l5-q14" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> مثال سلايد 39 عن نظام رسائل الأوليمبياد.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> مثال سلايد 39 عن نظام رسائل الأوليمبياد.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q15</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q15</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 en">Complete</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">The four sub-activities of UCD Analysis are ______ analysis, ______ analysis, ______ analysis, and ______ analysis.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">The four sub-activities of UCD Analysis are ______ analysis, ______ analysis, ______ analysis, and ______ analysis.</p>
       
-      <button type="button" data-toggle-answer="l5-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">User ; Task ; Domain ; Requirements</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 5 Slide 18.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من Lecture 5 Slide 18.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q16</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q16</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 en">Complete</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">In Domain Analysis multiplicities, &#x27;!&#x27; means ______, &#x27;?&#x27; means ______, and &#x27;*&#x27; means ______.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">In Domain Analysis multiplicities, &#x27;!&#x27; means ______, &#x27;?&#x27; means ______, and &#x27;*&#x27; means ______.</p>
       
-      <button type="button" data-toggle-answer="l5-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">exactly 1 ; 0 or 1 ; 0 or more</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 5 Slide 38.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من Lecture 5 Slide 38.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q17</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q17</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Define &#x27;Persona&#x27; and list two advantages of using Personas.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Define &#x27;Persona&#x27; and list two advantages of using Personas.</p>
       
-      <button type="button" data-toggle-answer="l5-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A persona is a fictitious character with a name, life, and personality used as a specific representative of a user class. Advantages: (1) Convenient handle for discussing user classes, (2) Focuses on a typical user rather than extremes, (3) Encourages empathy.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 5 Slide 21.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من Lecture 5 Slide 21.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q18</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q18</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Why should we identify &#x27;Multiple Classes of Users&#x27; (e.g., Athletes, Families, Operators, Sysadmins in the Olympic Message System)?</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Why should we identify &#x27;Multiple Classes of Users&#x27; (e.g., Athletes, Families, Operators, Sysadmins in the Olympic Message System)?</p>
       
-      <button type="button" data-toggle-answer="l5-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Because different user classes have different roles, goals, technical experience, languages, and physical contexts, requiring tailored interfaces or permissions.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 5 Slide 20.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من Lecture 5 Slide 20.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q19</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q19</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Is Participant Observation (playing the user&#x27;s job) useful during Analysis? Explain when and why.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Is Participant Observation (playing the user&#x27;s job) useful during Analysis? Explain when and why.</p>
       
-      <button type="button" data-toggle-answer="l5-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Yes, during Task Analysis it lets designers experience real workflows, constraints, and tacit steps firsthand that users might overlook in interviews.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سؤال Final 2024-25 Q2.4.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سؤال Final 2024-25 Q2.4.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q20</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q20</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Give two examples of user characteristics to check during &#x27;Know Your User&#x27; (User Analysis).</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Give two examples of user characteristics to check during &#x27;Know Your User&#x27; (User Analysis).</p>
       
-      <button type="button" data-toggle-answer="l5-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l5-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l5-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l5-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Any two of: Age/language/culture, education/literacy, physical limitations, computer/typing experience, domain/application experience, work environment/social context, communication patterns.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 5 Slide 19.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> من Lecture 5 Slide 19.</div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
-  <a href="lec04.html" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">← السابق: Lecture 4</a>
+<div class="flex justify-between items-center pt-4 border-t border-slate-200">
+  <a href="lec04.html" class="px-4 py-2 rounded-xl bg-slate-200 text-sm font-bold">← السابق: Lecture 4</a>
   <a href="lec09.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">التالي: Lecture 9 →</a>
 </div>
 
   </main>
 
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
-    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
-  </footer>
-
-  <!-- Lightbox Modal -->
   <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
     <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
-      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">إغلاق</button>
       <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
       <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
     </div>
   </div>
 
-  <script src="assets/search-data.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

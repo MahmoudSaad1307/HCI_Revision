@@ -1,87 +1,4 @@
 (function () {
-  const THEME_KEY = 'hci_theme';
-  const DONE_KEY = 'hci_done_lectures';
-
-  function applyTheme(theme) {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    const btn = document.getElementById('theme-toggle');
-    if (btn) {
-      btn.textContent = theme === 'dark' ? '☀️ فاتح' : '🌙 داكن';
-    }
-  }
-
-  function initTheme() {
-    const saved = localStorage.getItem(THEME_KEY) || 'light';
-    applyTheme(saved);
-    const btn = document.getElementById('theme-toggle');
-    if (btn) {
-      btn.addEventListener('click', () => {
-        const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-        localStorage.setItem(THEME_KEY, next);
-        applyTheme(next);
-      });
-    }
-  }
-
-  function getDoneMap() {
-    try {
-      return JSON.parse(localStorage.getItem(DONE_KEY) || '{}');
-    } catch {
-      return {};
-    }
-  }
-
-  function setLectureDone(lecId, isDone) {
-    const map = getDoneMap();
-    if (isDone) {
-      map[lecId] = true;
-    } else {
-      delete map[lecId];
-    }
-    localStorage.setItem(DONE_KEY, JSON.stringify(map));
-    updateProgressUI();
-  }
-
-  function updateProgressUI() {
-    const map = getDoneMap();
-    document.querySelectorAll('[data-lec-done]').forEach((cb) => {
-      const id = cb.getAttribute('data-lec-done');
-      cb.checked = !!map[id];
-      const card = cb.closest('[data-lec-card]');
-      if (card) {
-        card.classList.toggle('ring-2', !!map[id]);
-        card.classList.toggle('ring-emerald-500', !!map[id]);
-      }
-    });
-    const count = Object.keys(map).filter((k) => map[k]).length;
-    const counter = document.getElementById('done-counter');
-    if (counter) {
-      counter.textContent = `${count} / 9 محاضرات مكتملة`;
-    }
-    const heroCounter = document.getElementById('done-counter-hero');
-    if (heroCounter) {
-      heroCounter.textContent = `${count} / 9 Done`;
-    }
-    const bar = document.getElementById('done-progress-bar');
-    if (bar) {
-      bar.style.width = `${Math.round((count / 9) * 100)}%`;
-    }
-  }
-
-  function initCheckboxes() {
-    document.querySelectorAll('[data-lec-done]').forEach((cb) => {
-      cb.addEventListener('change', (e) => {
-        setLectureDone(cb.getAttribute('data-lec-done'), e.target.checked);
-      });
-    });
-    updateProgressUI();
-  }
-
   function initAnswerToggles() {
     document.querySelectorAll('[data-toggle-answer]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -105,6 +22,102 @@
         toggleAllBtn.textContent = anyClosed ? 'إخفاء كل الإجابات (20)' : 'إظهار كل الإجابات (20)';
       });
     }
+  }
+
+  function initMcqQuiz() {
+    const groups = document.querySelectorAll('[data-mcq-group]');
+    if (!groups.length) return;
+
+    const scoreEl = document.getElementById('quiz-score-badge');
+    const resetBtn = document.getElementById('reset-quiz-btn');
+
+    function updateScore() {
+      if (!scoreEl) return;
+      const total = groups.length;
+      let answered = 0;
+      let correct = 0;
+      groups.forEach((g) => {
+        const state = g.getAttribute('data-state');
+        if (state) {
+          answered += 1;
+          if (state === 'correct') correct += 1;
+        }
+      });
+      scoreEl.textContent = `${correct} / ${total} (تمت الإجابة على ${answered})`;
+    }
+
+    groups.forEach((group) => {
+      const buttons = group.querySelectorAll('[data-mcq-opt]');
+      const feedback = group.parentElement.querySelector('[data-mcq-feedback]');
+      const targetId = group.getAttribute('data-target');
+      const ansBox = targetId ? document.getElementById(targetId) : null;
+      const toggleBtn = targetId ? document.querySelector(`[data-toggle-answer="${targetId}"]`) : null;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (group.getAttribute('data-state')) return;
+          const isCorrect = btn.getAttribute('data-correct') === 'true';
+          group.setAttribute('data-state', isCorrect ? 'correct' : 'wrong');
+
+          buttons.forEach((b) => {
+            b.disabled = true;
+            b.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50');
+            if (b.getAttribute('data-correct') === 'true') {
+              b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+            }
+          });
+
+          if (!isCorrect) {
+            btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+          }
+
+          if (feedback) {
+            feedback.classList.remove('hidden');
+            feedback.textContent = isCorrect
+              ? 'إجابة صحيحة'
+              : 'إجابة خاطئة — الإجابة الصحيحة باللون الأخضر';
+            feedback.className = isCorrect
+              ? 'mt-2 text-xs font-bold text-emerald-700'
+              : 'mt-2 text-xs font-bold text-rose-700';
+          }
+
+          if (ansBox) ansBox.classList.add('open');
+          if (toggleBtn) toggleBtn.textContent = 'إخفاء الإجابة';
+          updateScore();
+        });
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        groups.forEach((group) => {
+          group.removeAttribute('data-state');
+          const buttons = group.querySelectorAll('[data-mcq-opt]');
+          const feedback = group.parentElement.querySelector('[data-mcq-feedback]');
+          const targetId = group.getAttribute('data-target');
+          const ansBox = targetId ? document.getElementById(targetId) : null;
+          const toggleBtn = targetId ? document.querySelector(`[data-toggle-answer="${targetId}"]`) : null;
+
+          buttons.forEach((b) => {
+            b.disabled = false;
+            b.classList.remove(
+              'bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold',
+              'bg-rose-100', 'border-rose-500', 'text-rose-900'
+            );
+            b.classList.add('hover:border-indigo-400', 'hover:bg-indigo-50');
+          });
+          if (feedback) {
+            feedback.classList.add('hidden');
+            feedback.textContent = '';
+          }
+          if (ansBox) ansBox.classList.remove('open');
+          if (toggleBtn) toggleBtn.textContent = 'إظهار الإجابة';
+        });
+        updateScore();
+      });
+    }
+
+    updateScore();
   }
 
   function initLightbox() {
@@ -139,53 +152,6 @@
     });
   }
 
-  function initSearch() {
-    const input = document.getElementById('site-search');
-    const panel = document.getElementById('search-results-panel');
-    const list = document.getElementById('search-results-list');
-    if (!input || !panel || !list) return;
-
-    const index = window.HCI_SEARCH_INDEX || [];
-
-    input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      if (q.length < 2) {
-        panel.classList.add('hidden');
-        list.innerHTML = '';
-        return;
-      }
-      const matches = index
-        .filter((item) =>
-          (item.title + ' ' + item.keywords + ' ' + item.snippet).toLowerCase().includes(q)
-        )
-        .slice(0, 12);
-
-      if (matches.length === 0) {
-        list.innerHTML = '<div class="p-3 text-sm text-slate-500 dark:text-slate-400">لا توجد نتائج مطابقة.</div>';
-      } else {
-        list.innerHTML = matches
-          .map(
-            (m) => `
-          <a href="${m.url}" class="block p-3 hover:bg-slate-100 dark:hover:bg-slate-700 border-b border-slate-100 dark:border-slate-700 last:border-0">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">${m.title}</span>
-              <span class="text-xs px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-slate-200">${m.source}</span>
-            </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${m.snippet}</p>
-          </a>`
-          )
-          .join('');
-      }
-      panel.classList.remove('hidden');
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!panel.contains(e.target) && e.target !== input) {
-        panel.classList.add('hidden');
-      }
-    });
-  }
-
   function initMobileMenu() {
     const btn = document.getElementById('mobile-menu-btn');
     const menu = document.getElementById('mobile-menu');
@@ -197,11 +163,9 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
-    initCheckboxes();
     initAnswerToggles();
+    initMcqQuiz();
     initLightbox();
-    initSearch();
     initMobileMenu();
   });
 })();

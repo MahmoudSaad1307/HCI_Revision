@@ -3,69 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lecture 3: Efficiency &amp; KLM — مراجعة HCI</title>
-  <script>
-    if (localStorage.getItem('hci_theme') === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
-  </script>
+  <title>Lecture 3: Efficiency &amp; KLM — HCI</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-    };
-  </script>
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">مراجعة <span class="en">HCI (INF416)</span></a>
-        <span id="done-counter" class="hidden sm:inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">0 / 9 محاضرات مكتملة</span>
-      </div>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="text-lg font-extrabold text-slate-900">مراجعة <span class="en">HCI</span></a>
 
-      <nav class="hidden lg:flex items-center gap-1">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">امتحان 2025</a>
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white">الرئيسية</a><a href="most-repeated.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">الأكثر تكراراً</a><a href="night-before.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">ليلة الامتحان</a><a href="exam-2026.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">امتحان 2026</a><a href="exam-2025.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors text-slate-700 hover:bg-slate-100">امتحان 2025</a>
       </nav>
 
-      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
-        <div class="relative w-48 sm:w-64">
-          <input id="site-search" type="search" placeholder="ابحث عن مفهوم أو سؤال..." class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <div id="search-results-panel" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50">
-            <div id="search-results-list"></div>
-          </div>
-        </div>
-        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">🌙 داكن</button>
-        <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm">☰</button>
-      </div>
+      <button id="mobile-menu-btn" type="button" class="md:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm">☰</button>
     </div>
-    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-3 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-2">
-      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">امتحان 2025</a>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 space-y-1 border-t border-slate-200 pt-2">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-white">الرئيسية</a><a href="most-repeated.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">الأكثر تكراراً</a><a href="night-before.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">ليلة الامتحان</a><a href="exam-2026.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">امتحان 2026</a><a href="exam-2025.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700">امتحان 2025</a>
     </div>
   </header>
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
     
-<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
   <div>
-    <div class="flex items-center gap-2 mb-1">
-      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200">أهمية #1 في الامتحان</span>
-      <span class="text-xs text-slate-500 dark:text-slate-400">47 سلايد</span>
-    </div>
-    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="en">Lecture 3: Efficiency &amp; KLM</span></h1>
-    <p class="text-slate-600 dark:text-slate-300 mt-1">الكفاءة، ذاكرة الإنسان، قوانين <span class="en">Fitts' Law</span> و<span class="en">Steering Law</span>، مبادئ تسريع الواجهة، ونموذج <span class="en">Keystroke-Level Model (KLM)</span></p>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900"><span class="en">Lecture 3: Efficiency &amp; KLM</span></h1>
+    <p class="text-slate-600 mt-1">الكفاءة، ذاكرة الإنسان، قوانين <span class="en">Fitts' Law</span> و<span class="en">Steering Law</span>، مبادئ تسريع الواجهة، ونموذج <span class="en">Keystroke-Level Model (KLM)</span></p>
   </div>
-  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 cursor-pointer select-none">
-    <input type="checkbox" data-lec-done="lec03" class="w-4 h-4 accent-emerald-600" />
-    <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">خلصت المحاضرة دي</span>
-  </label>
 </div>
 
 <!-- 1. Big Picture -->
-<section class="mb-6 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
-  <p class="leading-relaxed text-slate-800 dark:text-slate-200">
+<section class="mb-6 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-indigo-900 mb-2">1. الصورة الكبيرة (<span class="en">Big Picture</span>)</h2>
+  <p class="leading-relaxed text-slate-800">
     المحاضرة دي هي <strong>الأهم على الإطلاق في الامتحانات</strong>! بتجاوب على سؤال أساسي: <em>إزاي نخلي المستخدم الخبير (أو العادي) يخلص شغله في أسرع وقت وبأقل مجهود ممكن؟</em>
     بنتعلم هنا <span class="en">Efficiency</span> يعني إيه (لما الواجهة تشتغل بسرعة وبأقل خطوات)، وليه ذاكرة الإنسان القصيرة (<span class="en">Working Memory</span>) محدودة، وبعدين بناخد قوانين حركة الماوس (<span class="en">Fitts' Law</span> و<span class="en">Steering Law</span>)، ثم 6 مبادئ عملية لتسريع أي شاشة (<span class="en">Shortcuts, Defaults, History, Autocomplete, Aggregation, Anticipation</span>)، وأخيراً مسألة الحساب المضمونة في كل فاينال: <span class="en">Keystroke-Level Model (KLM)</span> بـ 5 درجات!
   </p>
@@ -73,13 +43,13 @@
 
 <!-- 2. Sections -->
 <section class="mb-8 space-y-6">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
+  <h2 class="text-xl font-extrabold text-slate-900">2. شرح تفصيلي لكل أجزاء المحاضرة</h2>
 
   <!-- Sec 1 -->
-  <div id="sec-efficiency-intro" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-efficiency-intro" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">أولاً: مفهوم الكفاءة (<span class="en">Efficiency</span>) وذاكرة الإنسان (<span class="en">Human Memory</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2024-25 Q2.5 + Q4.2</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">أولاً: مفهوم الكفاءة (<span class="en">Efficiency</span>) وذاكرة الإنسان (<span class="en">Human Memory</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2024-25 Q2.5 + Q4.2</span></span>
     </div>
     <p class="leading-relaxed mb-3">
       تبدأ المحاضرة بمراجعة أبعاد الـ <span class="en">Usability</span>: <span class="en">Learnability</span> (للمبتدئ) و<span class="en">Efficiency</span> (المستخدم الخبير اللي اتعلم السيستم خلاص ومحتاج يشتغل بسرعة) و<span class="en">Safety</span>.
@@ -88,29 +58,29 @@
     <p class="leading-relaxed mb-3">
       وعلشان نفهم ليه التحميل على الذاكرة بيبطّأ المستخدم وبيعمل أخطاء، لازم نفرّق بين نوعين من الذاكرة:
     </p>
-    <ul class="list-disc pr-6 space-y-1.5 text-slate-700 dark:text-slate-300">
+    <ul class="list-disc pr-6 space-y-1.5 text-slate-700">
       <li><span class="en font-bold">Working Memory (Short-term memory):</span> صغيرة جداً بتشيل حوالي <span class="en font-bold">7 &plusmn; 2 chunks</span> فقط، وبتتمسح بسرعة في حوالي <span class="en font-bold">~10 seconds</span>! عشان نحفظ المعلومة فيها بنحتاج <span class="en">Maintenance rehearsal</span> وده بيسرق تركيز المستخدم (<span class="en">costs attention</span>).</li>
       <li><span class="en font-bold">Long-term Memory:</span> مساحتها ووقتها تقريباً لا نهائيين (<span class="en">practically infinite</span>)، وبننقل لها المعلومات عن طريق <span class="en">Elaborative rehearsal</span> (الفهم والربط).</li>
     </ul>
-    <p class="mt-3 text-sm bg-slate-100 dark:bg-slate-800 p-3 rounded-xl">
+    <p class="mt-3 text-sm bg-slate-100 p-3 rounded-xl">
       💡 <strong>تطبيق عملي (Chunking):</strong> بدل ما تطلب من اليوزر يفتكر رقم 11 خانة ككتلة واحدة، قسّمه <span class="en">chunks</span> زي رقم الموبايل <span class="en">010-1234-5678</span>، وما تخليش اليوزر يحفظ معلومة من شاشة قديمة لشاشة تانية! (ده جه في سؤال مهندسين الشركة في فاينال 2025!).
     </p>
     
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide11-memory.png" alt="مخطط الذاكرة (Slide 11): بيوضح إن المعلومة بتعدي في Working Memory المحدودة (7±2 chunks لمدة ~10 ثواني) قبل ما تتخزن في Long-term Memory. افتكر القاعدة الذهبية: ما تحملش على Working Memory!" data-caption="مخطط الذاكرة (Slide 11): بيوضح إن المعلومة بتعدي في Working Memory المحدودة (7±2 chunks لمدة ~10 ثواني) قبل ما تتخزن في Long-term Memory. افتكر القاعدة الذهبية: ما تحملش على Working Memory!" loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مخطط الذاكرة (Slide 11): بيوضح إن المعلومة بتعدي في Working Memory المحدودة (7±2 chunks لمدة ~10 ثواني) قبل ما تتخزن في Long-term Memory. افتكر القاعدة الذهبية: ما تحملش على Working Memory!</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مخطط الذاكرة (Slide 11): بيوضح إن المعلومة بتعدي في Working Memory المحدودة (7±2 chunks لمدة ~10 ثواني) قبل ما تتخزن في Long-term Memory. افتكر القاعدة الذهبية: ما تحملش على Working Memory!</figcaption>
     </figure>
   </div>
 
   <!-- Sec 2: Fitts' Law -->
-  <div id="sec-fitts-law" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-fitts-law" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثانياً: قانون فيتس (<span class="en">Fitts' Law</span>) وتطبيقاته</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q1.8; Final 2024-25 Q1.5, Q2.6</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">ثانياً: قانون فيتس (<span class="en">Fitts' Law</span>) وتطبيقاته</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2025-26 Q1.8; Final 2024-25 Q1.5, Q2.6</span></span>
     </div>
     <p class="leading-relaxed mb-3">
       قانون <span class="en">Fitts' Law</span> بيقيس سرعة تحريك إيدك (أو الماوس) لهدف (<span class="en">target</span>) حجمه <span class="en">S</span> وعلى مسافة <span class="en">D</span>:
@@ -118,7 +88,7 @@
     <div dir="ltr" class="bg-slate-900 text-emerald-300 p-4 rounded-xl font-mono text-center text-base my-3">
       T = RT + MT = a + b log₂(D / S + 1)
     </div>
-    <ul class="list-disc pr-6 space-y-1.5 text-slate-700 dark:text-slate-300 mb-3">
+    <ul class="list-disc pr-6 space-y-1.5 text-slate-700 mb-3">
       <li><span class="en font-semibold">RT (Reaction Time):</span> وقت رد الفعل قبل ما إيدك تبدأ تتحرك.</li>
       <li><span class="en font-semibold">MT (Movement Time):</span> وقت الحركة الفعلي لحد الهدف.</li>
       <li><span class="en font-semibold">Index of Difficulty (ID):</span> هو الجزء <span class="en">log₂(D/S + 1)</span>.</li>
@@ -126,58 +96,58 @@
       <li><strong>ترجمة القانون للمصمم:</strong> كل ما <span class="en">S</span> يكبر الوقت <span class="en">T</span> يقل (<span class="en">S↑ T↓</span>)، وكل ما <span class="en">D</span> يكبر الوقت يزيد (<span class="en">D↑ T↑</span>). يعني: <span class="en font-bold">Make targets large and close to where the user starts!</span></li>
     </ul>
     
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide16-fitts.png" alt="قانون Fitts&#x27; Law (Slide 16): بيوضح المسافة D من مكان المؤشر لمركز الهدف، وعرض الهدف S. ظهر معناه وتطبيقاته في امتحانات 2025 و2026." data-caption="قانون Fitts&#x27; Law (Slide 16): بيوضح المسافة D من مكان المؤشر لمركز الهدف، وعرض الهدف S. ظهر معناه وتطبيقاته في امتحانات 2025 و2026." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">قانون Fitts' Law (Slide 16): بيوضح المسافة D من مكان المؤشر لمركز الهدف، وعرض الهدف S. ظهر معناه وتطبيقاته في امتحانات 2025 و2026.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">قانون Fitts' Law (Slide 16): بيوضح المسافة D من مكان المؤشر لمركز الهدف، وعرض الهدف S. ظهر معناه وتطبيقاته في امتحانات 2025 و2026.</figcaption>
     </figure>
 
-    <h4 class="font-bold text-slate-900 dark:text-white mt-4 mb-2">أهم 4 تطبيقات لقانون <span class="en">Fitts' Law</span> (مهمة جداً في الامتحان!):</h4>
-    <ol class="list-decimal pr-6 space-y-2 text-slate-700 dark:text-slate-300">
+    <h4 class="font-bold text-slate-900 mt-4 mb-2">أهم 4 تطبيقات لقانون <span class="en">Fitts' Law</span> (مهمة جداً في الامتحان!):</h4>
+    <ol class="list-decimal pr-6 space-y-2 text-slate-700">
       <li><strong>حواف وزوايا الشاشة (<span class="en">Screen Edges &amp; Corners</span>):</strong> الحافة (<span class="en">edge</span>) بتمنع الماوس يطلع برا، فبتعتبر كأن حجمها لا نهائي في بُعد واحد (<span class="en">infinite height/width</span>). أما <strong>الزوايا (<span class="en">Corners</span>)</strong> فبتوقف الماوس في بُعدين (عرض وارتفاع لا نهائي) زي زر Start أو زر الإغلاق X، فبتكون أسرع مكان تصيبه!
-        <br><span class="text-sm text-indigo-700 dark:text-indigo-300">مثال الـ MacOS Menu Bar:</span> ميزة الشريط المثبت فوق إنه على حافة الشاشة (سهل وسريع جداً تصيبه من غير ما تقع برا)، لكن عيبه لو الشاشة كبيرة والماوس بعيد بتكون المسافة <span class="en">D</span> كبيرة، وكمان بيحصل <span class="en">context confusion</span> مع كذا نافذة.</li>
+        <br><span class="text-sm text-indigo-700">مثال الـ MacOS Menu Bar:</span> ميزة الشريط المثبت فوق إنه على حافة الشاشة (سهل وسريع جداً تصيبه من غير ما تقع برا)، لكن عيبه لو الشاشة كبيرة والماوس بعيد بتكون المسافة <span class="en">D</span> كبيرة، وكمان بيحصل <span class="en">context confusion</span> مع كذا نافذة.</li>
       <li><strong>الأيقونات الكبيرة والقريبة (<span class="en">Toolbars &amp; Ribbons</span>):</strong> زي شريط Word أو زر Paste الكبير.</li>
       <li><strong>القوائم الدائرية مقابل الخطية (<span class="en">Pie Menus vs. Linear Menus</span>):</strong> في الـ <span class="en">Pie Menu</span> كل الاختيارات على نفس المسافة القريبة من نقطة البداية وبقطاعات كبيرة، بعكس الـ <span class="en">Linear Menu</span> اللي آخر عنصر فيه بعيد <span class="en">D</span> كبيرة. عشان كده الـ <span class="en">Pie Menu</span> بيقلل متوسط وقت الحركة لأي عنصر عشوائي!</li>
     </ol>
     <div class="grid sm:grid-cols-2 gap-4 mt-3">
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide18-edge.png" alt="شريط MacOS عند حافة الشاشة (Slide 18): ميزة الحافة أن السهم يقف عندها تلقائياً (S لا نهائي رأسياً). جه سؤال مقالي في Final 2024-25 Q2.6." data-caption="شريط MacOS عند حافة الشاشة (Slide 18): ميزة الحافة أن السهم يقف عندها تلقائياً (S لا نهائي رأسياً). جه سؤال مقالي في Final 2024-25 Q2.6." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">شريط MacOS عند حافة الشاشة (Slide 18): ميزة الحافة أن السهم يقف عندها تلقائياً (S لا نهائي رأسياً). جه سؤال مقالي في Final 2024-25 Q2.6.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">شريط MacOS عند حافة الشاشة (Slide 18): ميزة الحافة أن السهم يقف عندها تلقائياً (S لا نهائي رأسياً). جه سؤال مقالي في Final 2024-25 Q2.6.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide20-pie-vs-linear.png" alt="مقارنة Pie Menu بالـ Linear Menu (Slide 20): في الـ Pie Menu كل الخيارات متساوية المسافة وقريبة من المؤشر. جه MCQ في Final 2024-25 Q1.5." data-caption="مقارنة Pie Menu بالـ Linear Menu (Slide 20): في الـ Pie Menu كل الخيارات متساوية المسافة وقريبة من المؤشر. جه MCQ في Final 2024-25 Q1.5." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مقارنة Pie Menu بالـ Linear Menu (Slide 20): في الـ Pie Menu كل الخيارات متساوية المسافة وقريبة من المؤشر. جه MCQ في Final 2024-25 Q1.5.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مقارنة Pie Menu بالـ Linear Menu (Slide 20): في الـ Pie Menu كل الخيارات متساوية المسافة وقريبة من المؤشر. جه MCQ في Final 2024-25 Q1.5.</figcaption>
     </figure>
     </div>
     
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide19-ribbon.png" alt="شريط الأدوات والـ Ribbon (Slide 19): تكبير حجم الأزرار الأكثر استخداماً وتجميعها لتقليل المسافة D وزيادة الحجم S." data-caption="شريط الأدوات والـ Ribbon (Slide 19): تكبير حجم الأزرار الأكثر استخداماً وتجميعها لتقليل المسافة D وزيادة الحجم S." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">شريط الأدوات والـ Ribbon (Slide 19): تكبير حجم الأزرار الأكثر استخداماً وتجميعها لتقليل المسافة D وزيادة الحجم S.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">شريط الأدوات والـ Ribbon (Slide 19): تكبير حجم الأزرار الأكثر استخداماً وتجميعها لتقليل المسافة D وزيادة الحجم S.</figcaption>
     </figure>
   </div>
 
   <!-- Sec 3: Steering Law -->
-  <div id="sec-steering-law" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-steering-law" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">ثالثاً: قانون التوجيه (<span class="en">Steering Law</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2024-25 Q1.4 + Q3.3</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">ثالثاً: قانون التوجيه (<span class="en">Steering Law</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2024-25 Q1.4 + Q3.3</span></span>
     </div>
     <p class="leading-relaxed mb-3">
       لو مش بس بتضغط على هدف، لأ ده إنت بتمشي بالماوس جوه "نفق" (<span class="en">tunnel</span>) طوله <span class="en">D</span> وعرضه <span class="en">S</span> من غير ما تخرج برا الحدود — زي لما تفتح قائمة متفرعة (<span class="en">Cascading Submenu</span>) أو تسحب شريط تمرير رفيع. هنا الصعوبة بتكون <strong>خطية (<span class="en">linear</span>) مش لوغاريتمية</strong>:
@@ -185,139 +155,139 @@
     <div dir="ltr" class="bg-slate-900 text-amber-300 p-4 rounded-xl font-mono text-center text-base my-3">
       T = a + b (D / S)
     </div>
-    <p class="leading-relaxed text-slate-700 dark:text-slate-300">
+    <p class="leading-relaxed text-slate-700">
       عشان الصعوبة خطية، الـ <span class="en font-bold">Steering is much harder than pointing!</span> والنصيحة للمصمم: خلّي النفق واسع وقصير (<span class="en">wide and short</span>)، وتجنب الـ <span class="en font-bold">cascading submenus</span> على قد ما تقدر لأن أي حركة غلط بالماوس بتقفل القائمة!
     </p>
     <div class="grid sm:grid-cols-2 gap-4 mt-3">
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide21-steering.png" alt="قانون Steering Law (Slide 21): حركة المؤشر داخل نفق طوله D وعرضه S تتبع علاقة خطية T = a + b D/S. جه MCQ في Final 2024-25 Q1.4." data-caption="قانون Steering Law (Slide 21): حركة المؤشر داخل نفق طوله D وعرضه S تتبع علاقة خطية T = a + b D/S. جه MCQ في Final 2024-25 Q1.4." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">قانون Steering Law (Slide 21): حركة المؤشر داخل نفق طوله D وعرضه S تتبع علاقة خطية T = a + b D/S. جه MCQ في Final 2024-25 Q1.4.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">قانون Steering Law (Slide 21): حركة المؤشر داخل نفق طوله D وعرضه S تتبع علاقة خطية T = a + b D/S. جه MCQ في Final 2024-25 Q1.4.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide23-steering-web.png" alt="مثال Steering Task على الويب (Slide 23): القوائم المنسدلة المتداخلة بتفرض عليك تمشي في نفق ضيق بالماوس." data-caption="مثال Steering Task على الويب (Slide 23): القوائم المنسدلة المتداخلة بتفرض عليك تمشي في نفق ضيق بالماوس." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مثال Steering Task على الويب (Slide 23): القوائم المنسدلة المتداخلة بتفرض عليك تمشي في نفق ضيق بالماوس.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مثال Steering Task على الويب (Slide 23): القوائم المنسدلة المتداخلة بتفرض عليك تمشي في نفق ضيق بالماوس.</figcaption>
     </figure>
     </div>
   </div>
 
   <!-- Sec 4: Efficiency Design Principles -->
-  <div id="sec-efficiency-principles" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-efficiency-principles" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">رابعاً: مبادئ التصميم لزيادة الكفاءة (<span class="en">Efficiency Design Principles</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q2.6, Q4.1; Final 2024-25 Q4.2</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">رابعاً: مبادئ التصميم لزيادة الكفاءة (<span class="en">Efficiency Design Principles</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2025-26 Q2.6, Q4.1; Final 2024-25 Q4.2</span></span>
     </div>
     <p class="leading-relaxed mb-3">عشان تخلي السيستم سريع للمستخدم الخبير والمبتدئ، المحاضرة بتشرح 6 أدوات أساسية:</p>
     <div class="space-y-4">
-      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <div class="p-3 rounded-xl bg-slate-50">
         <h4 class="font-bold">1. اختصارات الكيبورد (<span class="en">Keyboard Shortcuts &amp; Menu Accelerators</span>)</h4>
         <p class="text-sm mt-1">توفير <span class="en">Keyboard Commands</span> زي <span class="en">Ctrl+S, Ctrl+C</span> أو حروف مسطّرة في القوائم (<span class="en">Menu accelerators</span>) بيغني الخبير عن تحريك الماوس (<span class="en">H</span> و<span class="en">P</span>) وبيخليه أسرع بكتير.</p>
       </div>
-      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <div class="p-3 rounded-xl bg-slate-50">
         <h4 class="font-bold">2. القيم الافتراضية والحذف المعلّق (<span class="en">Defaults &amp; Pending Delete</span>)</h4>
         <p class="text-sm mt-1"><span class="en">Defaults</span> هي الإجابات الشائعة المكتوبة جاهزة في الفورم (زي كود الدولة <span class="en">+1</span> أو اللغة). فائدتها المزدوجة: اختصار وقت للمبتدئ والخبير، وكمان بتعلّم المستخدم شكل الإدخال الصح (<span class="en">legal entries</span>). ولازم الـ Default يكون <strong><span class="en">fragile</span></strong> يعني متحدد جاهز بحيث أول ما تكتب يتمسح ويتبدل فوراً (<span class="en font-bold">Pending Delete</span>).</p>
       </div>
-      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <div class="p-3 rounded-xl bg-slate-50">
         <h4 class="font-bold">3. السجل (<span class="en">History</span>)</h4>
         <p class="text-sm mt-1">إظهار آخر أو أكثر الاختيارات استخداماً (<span class="en">recently-used or frequently-used choices</span>) زي قائمة <span class="en">Open Recent</span> أو الخطوط الأخيرة.</p>
       </div>
-      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <div class="p-3 rounded-xl bg-slate-50">
         <h4 class="font-bold">4. الإكمال التلقائي (<span class="en">AutoComplete</span>)</h4>
         <p class="text-sm mt-1">تكتب أول حرفين فيكمّل لك الباقي (<span class="en">Minimize typing by autocomplete</span>)، بيقلل الضرب على الكيبورد والأخطاء.</p>
       </div>
-      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <div class="p-3 rounded-xl bg-slate-50">
         <h4 class="font-bold">5. التجميع (<span class="en">Aggregation</span>)</h4>
         <p class="text-sm mt-1">السماح للمستخدم بتحديد مجموعة عناصر وتنفيذ أمر واحد عليهم مرة واحدة (<span class="en">multiple selection for action / multiple drag &amp; drop</span>) بدل ما يكرر نفس الخطوة لكل عنصر.</p>
       </div>
-      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+      <div class="p-3 rounded-xl bg-slate-50">
         <h4 class="font-bold">6. التوقع المسبق (<span class="en">Anticipation</span>)</h4>
         <p class="text-sm mt-1"><span class="en">A good design should put all needed information and tools within the user's easy reach</span> — يعني توقّع اللي اليوزر هيحتاجه وحطه قدامه قبل ما يطلبه (زي معاينة الملف في نافذة Open، أو رسالة مساعدة بتظهر لما يشتغل على الشاشة).</p>
       </div>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide26-shortcuts.png" alt="اختصارات الكيبورد وMenu Accelerators (Slide 26)." data-caption="اختصارات الكيبورد وMenu Accelerators (Slide 26)." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">اختصارات الكيبورد وMenu Accelerators (Slide 26).</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">اختصارات الكيبورد وMenu Accelerators (Slide 26).</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide27-defaults.png" alt="القيم الافتراضية وتقنية Pending Delete (Slide 27): النص محدد أزرق ليُستبدل بمجرد الكتابة." data-caption="القيم الافتراضية وتقنية Pending Delete (Slide 27): النص محدد أزرق ليُستبدل بمجرد الكتابة." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">القيم الافتراضية وتقنية Pending Delete (Slide 27): النص محدد أزرق ليُستبدل بمجرد الكتابة.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">القيم الافتراضية وتقنية Pending Delete (Slide 27): النص محدد أزرق ليُستبدل بمجرد الكتابة.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide28-history.png" alt="مبدأ History (Slide 28): قائمة Open Recent وأكثر الخطوط استخداماً." data-caption="مبدأ History (Slide 28): قائمة Open Recent وأكثر الخطوط استخداماً." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مبدأ History (Slide 28): قائمة Open Recent وأكثر الخطوط استخداماً.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مبدأ History (Slide 28): قائمة Open Recent وأكثر الخطوط استخداماً.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide29-autocomplete.png" alt="مبدأ AutoComplete (Slide 29): تقليل الكتابة باقتراح الإكمال التلقائي." data-caption="مبدأ AutoComplete (Slide 29): تقليل الكتابة باقتراح الإكمال التلقائي." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مبدأ AutoComplete (Slide 29): تقليل الكتابة باقتراح الإكمال التلقائي.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مبدأ AutoComplete (Slide 29): تقليل الكتابة باقتراح الإكمال التلقائي.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide30-aggregation.png" alt="مبدأ Aggregation (Slide 30): تحديد عدة عناصر أو سحبها مرة واحدة." data-caption="مبدأ Aggregation (Slide 30): تحديد عدة عناصر أو سحبها مرة واحدة." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مبدأ Aggregation (Slide 30): تحديد عدة عناصر أو سحبها مرة واحدة.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مبدأ Aggregation (Slide 30): تحديد عدة عناصر أو سحبها مرة واحدة.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide31-anticipation.png" alt="مبدأ Anticipation (Slide 31): عرض معاينة الملف وأزرار الوصول السريع داخل Open." data-caption="مبدأ Anticipation (Slide 31): عرض معاينة الملف وأزرار الوصول السريع داخل Open." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">مبدأ Anticipation (Slide 31): عرض معاينة الملف وأزرار الوصول السريع داخل Open.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">مبدأ Anticipation (Slide 31): عرض معاينة الملف وأزرار الوصول السريع داخل Open.</figcaption>
     </figure>
     </div>
   </div>
 
   <!-- Sec 5: KLM -->
-  <div id="sec-klm" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div id="sec-klm" class="bg-white p-5 rounded-2xl border border-slate-200">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h3 class="text-lg font-bold text-indigo-700 dark:text-indigo-300">خامساً: نموذج مستوى ضغطات المفاتيح (<span class="en">Keystroke-Level Model - KLM</span>)</h3>
-      <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/40 dark:text-rose-200 dark:border-rose-700">🔥 Asked often (تكرر كثيراً) <span class="font-normal opacity-90">— Final 2025-26 Q3.4 (5 marks) &amp; Final 2024-25 Q3.4 (5 marks)</span></span>
+      <h3 class="text-lg font-bold text-indigo-700">خامساً: نموذج مستوى ضغطات المفاتيح (<span class="en">Keystroke-Level Model - KLM</span>)</h3>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-800 border-rose-200 en">Asked often <span class="font-normal text-slate-600">— Final 2025-26 Q3.4 (5 marks) &amp; Final 2024-25 Q3.4 (5 marks)</span></span>
     </div>
     <p class="leading-relaxed mb-3">
       ده <strong>أشهر سؤال مضمون في الامتحان (5 درجات كاملة)</strong>! نموذج <span class="en">KLM</span> بيتوقع الوقت اللي هياخده <strong>مستخدم خبير</strong> (<span class="en">expert user</span>) في عمل مهمة روتينية (<span class="en">routine task</span>) من غير أخطاء، عن طريق تكسير الطريقة لـ 6 عمليات (<span class="en">KBPHDM</span>):
     </p>
     <div class="overflow-x-auto my-3">
-      <table class="w-full text-sm border-collapse border border-slate-300 dark:border-slate-700">
-        <thead class="bg-slate-100 dark:bg-slate-800">
+      <table class="w-full text-sm border-collapse border border-slate-300">
+        <thead class="bg-slate-100">
           <tr>
-            <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">الرمز</th>
-            <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">المعنى (<span class="en">Operator</span>)</th>
-            <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">الوقت الافتراضي في الامتحان</th>
-            <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">ملاحظات مهمة جداً</th>
+            <th class="border border-slate-300 px-3 py-2">الرمز</th>
+            <th class="border border-slate-300 px-3 py-2">المعنى (<span class="en">Operator</span>)</th>
+            <th class="border border-slate-300 px-3 py-2">الوقت الافتراضي في الامتحان</th>
+            <th class="border border-slate-300 px-3 py-2">ملاحظات مهمة جداً</th>
           </tr>
         </thead>
         <tbody>
@@ -331,7 +301,7 @@
       </table>
     </div>
     <p class="leading-relaxed mb-2 font-bold">قواعد وضع الـ <span class="en">M</span> (من سلايد 41):</p>
-    <ul class="list-disc pr-6 space-y-1 text-sm text-slate-700 dark:text-slate-300">
+    <ul class="list-disc pr-6 space-y-1 text-sm text-slate-700">
       <li>قبل كل مهمة أو مهمة فرعية (<span class="en">Before each task or subtask</span>).</li>
       <li>قبل استرجاع معلومة من الذاكرة (<span class="en">command name, file name, parameter</span>).</li>
       <li>قبل <span class="en">P</span> (تحديد عنصر على الشاشة)، إلا لو مكانه محفوظ بالتكرار (<span class="en">well-known from practice</span>).</li>
@@ -340,57 +310,57 @@
     </ul>
     <div class="grid sm:grid-cols-2 gap-4 mt-3">
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide42-klm-example.png" alt="المثال المحلول من المحاضرة (Slide 42): لاحظ أن click = BB (اتنين B)، وShift-click استخدمت 4M + 2P + 4B + 2K + 2H = 8.76 sec." data-caption="المثال المحلول من المحاضرة (Slide 42): لاحظ أن click = BB (اتنين B)، وShift-click استخدمت 4M + 2P + 4B + 2K + 2H = 8.76 sec." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">المثال المحلول من المحاضرة (Slide 42): لاحظ أن click = BB (اتنين B)، وShift-click استخدمت 4M + 2P + 4B + 2K + 2H = 8.76 sec.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">المثال المحلول من المحاضرة (Slide 42): لاحظ أن click = BB (اتنين B)، وShift-click استخدمت 4M + 2P + 4B + 2K + 2H = 8.76 sec.</figcaption>
     </figure>
       
-    <figure class="my-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+    <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
       <div class="text-center">
-        <div class="diagram-frame shadow-sm">
+        <div class="diagram-frame">
           <img src="assets/lec03-slide43-klm-graph.png" alt="تطبيقات KLM (Slide 43): التحليل البارامتري يوضح نقطة التقاطع بين طريقة Del n times وطريقة Shift-click." data-caption="تطبيقات KLM (Slide 43): التحليل البارامتري يوضح نقطة التقاطع بين طريقة Del n times وطريقة Shift-click." loading="lazy" />
         </div>
       </div>
-      <figcaption class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">تطبيقات KLM (Slide 43): التحليل البارامتري يوضح نقطة التقاطع بين طريقة Del n times وطريقة Shift-click.</figcaption>
+      <figcaption class="mt-2.5 text-sm text-slate-700 leading-relaxed">تطبيقات KLM (Slide 43): التحليل البارامتري يوضح نقطة التقاطع بين طريقة Del n times وطريقة Shift-click.</figcaption>
     </figure>
     </div>
   </div>
 </section>
 
 <!-- 4. How it comes in the exam -->
-<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">4. كيف تأتي في الامتحان؟ (<span class="en">Exam Question Patterns</span>)</h2>
+<section class="mb-8 bg-white p-5 rounded-2xl border border-slate-200">
+  <h2 class="text-xl font-extrabold text-slate-900 mb-4">4. كيف تأتي في الامتحان؟ (<span class="en">Exam Question Patterns</span>)</h2>
   <div class="space-y-4">
-    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-      <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">النمط 1: مسألة KLM كاملة (5 درجات مضمونة!)</div>
+    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+      <div class="font-bold text-indigo-700 mb-1">النمط 1: مسألة KLM كاملة (5 درجات مضمونة!)</div>
       <p class="text-sm mb-2">يعطيك خطوات مهمة على الديسكتوب (مثل: <span class="en">Rename file with F2 + "Report" + Enter</span> أو <span class="en">Delete file with Ctrl+D</span>) ويحدد لك جملة: <span class="en">"Hand starts and ends on mouse"</span>.</p>
-      <div class="text-sm bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-lg border border-emerald-200 dark:border-emerald-800">
+      <div class="text-sm bg-emerald-50 p-3 rounded-lg border border-emerald-200">
         <strong>نموذج الإجابة المطلوب:</strong> اكتب جدول أو قائمة مرتبة بالخطوات + الرموز (<span class="en">M, P, BB, H, K...</span>) + المعادلة الكلية + التعويض بالأرقام + الناتج النهائي بالثواني (<span class="en">sec</span>).
       </div>
     </div>
-    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-      <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">النمط 2: تحسين واجهة بطيئة (<span class="en">Dashboard / Enterprise UI</span>) — 4 درجات</div>
+    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+      <div class="font-bold text-indigo-700 mb-1">النمط 2: تحسين واجهة بطيئة (<span class="en">Dashboard / Enterprise UI</span>) — 4 درجات</div>
       <p class="text-sm mb-2">شاشة بتحتاج ضغطات وقوائم كتير؛ اذكر طريقتين لتسريعها واشرح السبب.</p>
-      <div class="text-sm bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-lg border border-emerald-200 dark:border-emerald-800 en">
+      <div class="text-sm bg-emerald-50 p-3 rounded-lg border border-emerald-200 en">
         <strong>Model Answer:</strong><br>
         1. <strong>Keyboard Shortcuts / Quick Search with AutoComplete:</strong> Reduces pointing and menu navigation steps (minimizing Fitts' Law distance &amp; Steering Law overhead), allowing frequent users to jump directly to data or actions.<br>
         2. <strong>History (Recent/Frequent items) &amp; Smart Defaults / Anticipation:</strong> Places commonly needed tools and recent customer records within immediate reach, reducing cognitive load and repetitive clicks.
       </div>
     </div>
-    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-      <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">النمط 3: أسئلة اختيار من متعدد ومقالي عن <span class="en">Fitts' Law</span> و<span class="en">Steering Law</span></div>
+    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+      <div class="font-bold text-indigo-700 mb-1">النمط 3: أسئلة اختيار من متعدد ومقالي عن <span class="en">Fitts' Law</span> و<span class="en">Steering Law</span></div>
       <p class="text-sm">مثلاً: لماذا زوايا الشاشة ميزة؟ (<span class="en">infinite-width/height targets</span>)، لماذا الـ <span class="en">Pie menu</span> أسرع؟، ما مبدأ القوائم المتداخلة؟ (<span class="en">Steering Law</span>)، ومميزات وعيوب شريط MacOS العلوي.</p>
     </div>
   </div>
 </section>
 
 <!-- 5. Keep in mind -->
-<section class="mb-8 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-amber-900 dark:text-amber-200 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
+<section class="mb-8 bg-amber-50/70 border border-amber-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-amber-900 mb-3">5. احفظ صمّ (<span class="en">Keep in Mind</span>)</h2>
   <ul class="list-disc pr-6 space-y-2 text-sm sm:text-base">
     <li><span class="en font-bold">Working Memory:</span> <span class="en">7 &plusmn; 2 chunks, ~10 seconds</span>.</li>
     <li><span class="en font-bold">Fitts' Law:</span> <span class="en">T = RT + MT = a + b log₂(D/S + 1)</span> — <span class="en">Make UI elements large (S↑) and close (D↓)</span>.</li>
@@ -403,315 +373,372 @@
 </section>
 
 <!-- 6. Mnemonics -->
-<section class="mb-8 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5">
-  <h2 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
+<section class="mb-8 bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5">
+  <h2 class="text-xl font-extrabold text-emerald-900 mb-3">6. حيل للحفظ (<span class="en">Mnemonics</span>)</h2>
   <div class="grid sm:grid-cols-2 gap-4 text-sm">
-    <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-800">
-      <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">مبادئ التسريع الستة: <span class="en">S-D-H-A-A-A</span></div>
+    <div class="p-3 bg-white rounded-xl border border-emerald-200">
+      <div class="font-bold text-emerald-700 mb-1">مبادئ التسريع الستة: <span class="en">S-D-H-A-A-A</span></div>
       <p><strong>S</strong>hortcuts — <strong>D</strong>efaults (Pending Delete) — <strong>H</strong>istory — <strong>A</strong>utoComplete — <strong>A</strong>ggregation — <strong>A</strong>nticipation.<br>(اختصارها بالعربي: "<strong>س</strong>رعة <strong>د</strong>خول <strong>هـ</strong>نا <strong>أ</strong>سرع <strong>أ</strong>داء <strong>أ</strong>كيد" — 3 بحرف الـ A!)</p>
     </div>
-    <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-800">
-      <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">عوامل KLM الستة: <span class="en">K-B-P-H-D-M</span></div>
+    <div class="p-3 bg-white rounded-xl border border-emerald-200">
+      <div class="font-bold text-emerald-700 mb-1">عوامل KLM الستة: <span class="en">K-B-P-H-D-M</span></div>
       <p>احفظها بجملة: <span class="en font-semibold">"Keep Big Points High, Don't Miss"</span><br>(K key, B button, P point, H home, D draw, M mental).</p>
     </div>
   </div>
 </section>
 
 <!-- 7. Self Test -->
-<section id="sec-self-test" class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+<section id="sec-self-test" class="mb-8 bg-white p-5 rounded-xl border border-slate-200">
   <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
     <div>
-      <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">7. اختبر نفسك — بنك 20 سؤالاً يغطي المحاضرة بالكامل (<span class="en">20-Question Practice Bank</span>)</h2>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">أسئلة متنوعة بنفس أسلوب الفاينال (<span class="en">MCQ, True/False, Complete, Short Answer</span>) شاملة كل أجزاء المحاضرة.</p>
+      <h2 class="text-xl font-extrabold text-slate-900">7. اختبر نفسك (<span class="en">20 Questions</span>)</h2>
     </div>
-    <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold hover:opacity-90">إظهار كل الإجابات (20)</button>
+    <div class="flex flex-wrap items-center gap-2">
+      <span id="quiz-score-badge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200">0 / 14</span>
+      <button id="reset-quiz-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-200">إعادة المحاولة</button>
+      <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">إظهار كل الإجابات (20)</button>
+    </div>
   </div>
   <div class="space-y-4">
     
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q1</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q1</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Efficiency in HCI primarily refers to:</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. How fast a first-time user learns the system</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Speed of performance after the interface has been learned</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. How colorful the interface looks</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Eliminating all keyboard shortcuts</div></div>
-      <button type="button" data-toggle-answer="l3-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Efficiency in HCI primarily refers to:</p>
+      <div data-mcq-group data-target="l3-q1" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. How fast a first-time user learns the system</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Speed of performance after the interface has been learned</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. How colorful the interface looks</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Eliminating all keyboard shortcuts</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Speed of performance after the interface has been learned</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الكفاءة معناها سرعة الأداء بعد ما المستخدم يتعلم السيستم خلاص.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> الكفاءة معناها سرعة الأداء بعد ما المستخدم يتعلم السيستم خلاص.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q2</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q2</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">What is the capacity and typical decay duration of Human Working Memory?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. 100±10 chunks for 10 minutes</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. 7±2 chunks for ~10 seconds</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Infinite capacity and permanent duration</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. 2±1 chunks for 1 second</div></div>
-      <button type="button" data-toggle-answer="l3-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">What is the capacity and typical decay duration of Human Working Memory?</p>
+      <div data-mcq-group data-target="l3-q2" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. 100±10 chunks for 10 minutes</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. 7±2 chunks for ~10 seconds</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Infinite capacity and permanent duration</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. 2±1 chunks for 1 second</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. 7±2 chunks for ~10 seconds</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الذاكرة العاملة (Working Memory) صغيرة جداً بتشيل 7±2 chunks لمدة ~10 ثواني فقط.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> الذاكرة العاملة (Working Memory) صغيرة جداً بتشيل 7±2 chunks لمدة ~10 ثواني فقط.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q3</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q3</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which process transfers information from Working Memory into Long-Term Memory?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Maintenance rehearsal</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Elaborative rehearsal</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Pending delete</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Homing</div></div>
-      <button type="button" data-toggle-answer="l3-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which process transfers information from Working Memory into Long-Term Memory?</p>
+      <div data-mcq-group data-target="l3-q3" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Maintenance rehearsal</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Elaborative rehearsal</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Pending delete</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Homing</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Elaborative rehearsal</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الـ Maintenance rehearsal بتحافظ على المعلومة مؤقتاً في Working Memory، أما Elaborative rehearsal (الفهم والربط) بتنقلها للـ Long-Term Memory.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> الـ Maintenance rehearsal بتحافظ على المعلومة مؤقتاً في Working Memory، أما Elaborative rehearsal (الفهم والربط) بتنقلها للـ Long-Term Memory.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q4</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q4</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">According to Fitts&#x27; Law, T = a + b log₂(D/S + 1). To decrease pointing time T, a designer should:</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Increase D and decrease S</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Make target size S larger and distance D smaller</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Use cascading submenus</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Hide buttons behind tooltips</div></div>
-      <button type="button" data-toggle-answer="l3-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">According to Fitts&#x27; Law, T = a + b log₂(D/S + 1). To decrease pointing time T, a designer should:</p>
+      <div data-mcq-group data-target="l3-q4" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Increase D and decrease S</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Make target size S larger and distance D smaller</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Use cascading submenus</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Hide buttons behind tooltips</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Make target size S larger and distance D smaller</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> كل ما حجم الهدف S يكبر والمسافة D تقل، زمن الوصول T يقل.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> كل ما حجم الهدف S يكبر والمسافة D تقل، زمن الوصول T يقل.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q5</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q5</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Why are screen corners even faster to acquire than screen edges under Fitts&#x27; Law?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Corners have larger text</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Corners constrain pointer movement in two dimensions (infinite width and height)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Corners use Steering Law</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Corners reduce typing speed</div></div>
-      <button type="button" data-toggle-answer="l3-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Why are screen corners even faster to acquire than screen edges under Fitts&#x27; Law?</p>
+      <div data-mcq-group data-target="l3-q5" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Corners have larger text</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Corners constrain pointer movement in two dimensions (infinite width and height)</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Corners use Steering Law</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Corners reduce typing speed</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Corners constrain pointer movement in two dimensions (infinite width and height)</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الحافة بتصد الماوس في بُعد واحد، لكن الزاوية بتصده في البُعدين الأفقي والرأسي.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> الحافة بتصد الماوس في بُعد واحد، لكن الزاوية بتصده في البُعدين الأفقي والرأسي.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q6</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q6</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Which menu style minimizes expected movement time from the menu trigger to any random option?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Linear dropdown menu</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Cascading submenu</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Pie menu</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Scrolling listbox</div></div>
-      <button type="button" data-toggle-answer="l3-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Which menu style minimizes expected movement time from the menu trigger to any random option?</p>
+      <div data-mcq-group data-target="l3-q6" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Linear dropdown menu</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Cascading submenu</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Pie menu</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Scrolling listbox</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. Pie menu</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> في الـ Pie menu كل الخيارات على مسافة D واحدة قصيرة وبقطاعات كبيرة حوالين المؤشر.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> في الـ Pie menu كل الخيارات على مسافة D واحدة قصيرة وبقطاعات كبيرة حوالين المؤشر.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q7</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q7</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">In Steering Law (T = a + b D/S), how does Index of Difficulty scale compared to Fitts&#x27; Law?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Linearly (harder than pointing)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Logarithmically (easier than pointing)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Exponentially faster</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Constant time</div></div>
-      <button type="button" data-toggle-answer="l3-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">In Steering Law (T = a + b D/S), how does Index of Difficulty scale compared to Fitts&#x27; Law?</p>
+      <div data-mcq-group data-target="l3-q7" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Linearly (harder than pointing)</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Logarithmically (easier than pointing)</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Exponentially faster</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Constant time</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. Linearly (harder than pointing)</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> التوجيه داخل نفق (زي Cascading submenus) صعوبته خطية D/S مش لوغاريتمية، عشان كده أصعب بكتير من Pointing.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> التوجيه داخل نفق (زي Cascading submenus) صعوبته خطية D/S مش لوغاريتمية، عشان كده أصعب بكتير من Pointing.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q8</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q8</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">What does &#x27;defaults should be fragile&#x27; (Pending Delete) mean?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Defaults should never be editable</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. The default text is pre-selected so typing immediately replaces it</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Defaults disappear after 10 seconds</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Defaults cause an error message</div></div>
-      <button type="button" data-toggle-answer="l3-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">What does &#x27;defaults should be fragile&#x27; (Pending Delete) mean?</p>
+      <div data-mcq-group data-target="l3-q8" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Defaults should never be editable</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. The default text is pre-selected so typing immediately replaces it</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Defaults disappear after 10 seconds</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. Defaults cause an error message</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. The default text is pre-selected so typing immediately replaces it</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> تقنية Pending Delete بتخلي القيمة الافتراضية متظللة بحيث بمجرد ما تكتب تستبدلها من غير ما تمسح الأول.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> تقنية Pending Delete بتخلي القيمة الافتراضية متظللة بحيث بمجرد ما تكتب تستبدلها من غير ما تمسح الأول.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q9</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q9</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Allowing users to select multiple emails with checkboxes and delete them in one click demonstrates:</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Anticipation</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Aggregation</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Steering Law</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. History</div></div>
-      <button type="button" data-toggle-answer="l3-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">Allowing users to select multiple emails with checkboxes and delete them in one click demonstrates:</p>
+      <div data-mcq-group data-target="l3-q9" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. Anticipation</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. Aggregation</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. Steering Law</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. History</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Aggregation</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الـ Aggregation يعني تجميع عدة عناصر وتنفيذ أمر واحد عليها مرة واحدة.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> الـ Aggregation يعني تجميع عدة عناصر وتنفيذ أمر واحد عليها مرة واحدة.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q10</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q10</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 en">MCQ</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">In KLM, what is the standard estimated time for a complete mouse click (press + release)?</p>
-      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. 0.1 s (one B)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. 0.2 s (two B operators: BB)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. 0.28 s (one K)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. 1.1 s (one P)</div></div>
-      <button type="button" data-toggle-answer="l3-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">In KLM, what is the standard estimated time for a complete mouse click (press + release)?</p>
+      <div data-mcq-group data-target="l3-q10" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">A. 0.1 s (one B)</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">B. 0.2 s (two B operators: BB)</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">C. 0.28 s (one K)</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">D. 1.1 s (one P)</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. 0.2 s (two B operators: BB)</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> فخ مهم: كل B بـ 0.1s (ضغطة أو إفلات)، والكليك الكامل = BB = 0.2s كما في سلايد 42.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> فخ مهم: كل B بـ 0.1s (ضغطة أو إفلات)، والكليك الكامل = BB = 0.2s كما في سلايد 42.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q11</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q11</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Maintenance rehearsal keeps items in Working Memory without costing any user attention.</p>
-      
-      <button type="button" data-toggle-answer="l3-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: Maintenance rehearsal keeps items in Working Memory without costing any user attention.</p>
+      <div data-mcq-group data-target="l3-q11" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> في سلايد 11: Maintenance rehearsal fends off decay, BUT costs attention!</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> في سلايد 11: Maintenance rehearsal fends off decay, BUT costs attention!</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q12</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q12</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: A key benefit of defaults is that they both save time and teach users examples of legal entries.</p>
-      
-      <button type="button" data-toggle-answer="l3-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: A key benefit of defaults is that they both save time and teach users examples of legal entries.</p>
+      <div data-mcq-group data-target="l3-q12" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 27: القيم الافتراضية بتسرّع المبتدئ والخبير وبتعلم اليوزر شكل الإدخال القانوني/الصحيح.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 27: القيم الافتراضية بتسرّع المبتدئ والخبير وبتعلم اليوزر شكل الإدخال القانوني/الصحيح.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q13</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q13</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: In KLM, a Pointing operator (P) is always preceded by a Mental preparation (M), even when the button location is well-known from routine practice.</p>
-      
-      <button type="button" data-toggle-answer="l3-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: In KLM, a Pointing operator (P) is always preceded by a Mental preparation (M), even when the button location is well-known from routine practice.</p>
+      <div data-mcq-group data-target="l3-q13" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 41: لو مكان العنصر معروف جداً بالتكرار، البحث البصري بيتداخل مع الحركة وممكن ما نحتاجش M قبله.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 41: لو مكان العنصر معروف جداً بالتكرار، البحث البصري بيتداخل مع الحركة وممكن ما نحتاجش M قبله.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q14</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q14</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 en">True / False</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Steering tasks should be designed as wide and short tunnels whenever possible.</p>
-      
-      <button type="button" data-toggle-answer="l3-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      <p class="font-semibold en text-sm sm:text-base mb-3">True or False: Steering tasks should be designed as wide and short tunnels whenever possible.</p>
+      <div data-mcq-group data-target="l3-q14" class="grid sm:grid-cols-2 gap-2 mb-2.5"><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50:bg-indigo-950/40 transition-colors cursor-pointer">False</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 22: تقليل D وزيادة S بيقلل وقت وصعوبة الحركة جوه النفق.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> سلايد 22: تقليل D وزيادة S بيقلل وقت وصعوبة الحركة جوه النفق.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q15</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q15</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 en">Complete</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Offering &#x27;Open Recent&#x27; files and recently used fonts in Word is an example of the ______ efficiency principle, while suggesting search queries as you type is ______.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Offering &#x27;Open Recent&#x27; files and recently used fonts in Word is an example of the ______ efficiency principle, while suggesting search queries as you type is ______.</p>
       
-      <button type="button" data-toggle-answer="l3-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">History ; AutoComplete</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> عرض العناصر المستخدمة مؤخراً هو History، واقتراح التكملة أثناء الكتابة هو AutoComplete.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> عرض العناصر المستخدمة مؤخراً هو History، واقتراح التكملة أثناء الكتابة هو AutoComplete.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q16</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q16</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 en">Complete</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Putting all needed information and tools (such as file preview inside an Open dialog) within the user&#x27;s easy reach is called ______.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Putting all needed information and tools (such as file preview inside an Open dialog) within the user&#x27;s easy reach is called ______.</p>
       
-      <button type="button" data-toggle-answer="l3-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Anticipation</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> تعريف Anticipation الحرفي من سلايد 31.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> تعريف Anticipation الحرفي من سلايد 31.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q17</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q17</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">State one advantage and one disadvantage of MacOS placing a single menu bar at the top edge of the screen.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">State one advantage and one disadvantage of MacOS placing a single menu bar at the top edge of the screen.</p>
       
-      <button type="button" data-toggle-answer="l3-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Advantage: Top screen edge gives infinite vertical target height (Fitts&#x27; Law), preventing overshooting. Disadvantage: Longer pointing distance D on large screens and possible context confusion across multiple windows.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> تطبيق مباشر لقانون Fitts&#x27; Law على حواف الشاشة (جاء في Final 2024-25 Q2.6).</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> تطبيق مباشر لقانون Fitts&#x27; Law على حواف الشاشة (جاء في Final 2024-25 Q2.6).</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q18</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q18</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 en">Short Answer</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Explain how Chunking helps overcome Working Memory limitations with an everyday UI example.</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Explain how Chunking helps overcome Working Memory limitations with an everyday UI example.</p>
       
-      <button type="button" data-toggle-answer="l3-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Working memory holds only 7±2 chunks; grouping raw digits/items into meaningful units (e.g., formatting phone numbers as 010-1234-5678 or grouping menu items) reduces chunks so users recall them accurately.</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الـ Chunking يجمع عدة أرقام في وحدة ذهنية واحدة لتقليل الحمل على الذاكرة العاملة.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> الـ Chunking يجمع عدة أرقام في وحدة ذهنية واحدة لتقليل الحمل على الذاكرة العاملة.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q19</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200 en">Calculation / Problem</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q19</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 en">Calculation / Problem</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Calculate the KLM time for typing &#x27;Hi&#x27; in an already-focused text box and pressing Enter (hand starts and ends on keyboard; K=0.28s, M=1.2s).</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Calculate the KLM time for typing &#x27;Hi&#x27; in an already-focused text box and pressing Enter (hand starts and ends on keyboard; K=0.28s, M=1.2s).</p>
       
-      <button type="button" data-toggle-answer="l3-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">M + K[H] + K[i] + K[Enter] = 1.2 + 3(0.28) = 2.04 sec (or +1K if Shift for capital H is counted = 2.32 sec; no H operator because hand stays on keyboard).</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> بما إن اليد تبدأ وتنتهي على الكيبورد ولا يوجد ماوس، لا نستخدم P أو B أو H.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> بما إن اليد تبدأ وتنتهي على الكيبورد ولا يوجد ماوس، لا نستخدم P أو B أو H.</div>
       </div>
     </div>
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q20</span>
-        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200 en">Calculation / Problem</span>
+        <span class="font-extrabold text-sm text-indigo-700">Q20</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 en">Calculation / Problem</span>
       </div>
-      <p class="font-semibold en text-sm sm:text-base mb-2">Suppose Method A takes 4.1 + 0.28n seconds and Method B takes 8.76 seconds (like Del n times vs Shift-click in Slide 43). For what values of n is Method A faster?</p>
+      <p class="font-semibold en text-sm sm:text-base mb-3">Suppose Method A takes 4.1 + 0.28n seconds and Method B takes 8.76 seconds (like Del n times vs Shift-click in Slide 43). For what values of n is Method A faster?</p>
       
-      <button type="button" data-toggle-answer="l3-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l3-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+      
+      <div class="mt-2">
+        <button type="button" data-toggle-answer="l3-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="l3-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">4.1 + 0.28n &lt; 8.76 -&gt; 0.28n &lt; 4.66 -&gt; n &lt; 16.64 (so for n ≤ 16 characters, Method A is faster; for n ≥ 17, Method B is faster).</span></div>
-        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> ده تطبيق الـ Parametric Analysis في Slide 43 للمقارنة بين طريقتين حسب حجم المدخل n.</div>
+        <div class="text-xs text-slate-700"><strong>التوضيح:</strong> ده تطبيق الـ Parametric Analysis في Slide 43 للمقارنة بين طريقتين حسب حجم المدخل n.</div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
-  <a href="index.html" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">← الرئيسية</a>
+<div class="flex justify-between items-center pt-4 border-t border-slate-200">
+  <a href="index.html" class="px-4 py-2 rounded-xl bg-slate-200 text-sm font-bold">← الرئيسية</a>
   <a href="lec02.html" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">التالي: Lecture 2 →</a>
 </div>
 
   </main>
 
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
-    بوابة مراجعة مادة <span class="en font-semibold">Human Computer Interaction (INF416)</span> — مبنية بالكامل على ملفات المحاضرات والامتحانات السابقة
-  </footer>
-
-  <!-- Lightbox Modal -->
   <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 p-4 items-center justify-center">
     <div class="relative max-w-5xl max-h-[92vh] bg-white rounded-xl p-3 shadow-2xl flex flex-col items-center">
-      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">✕ إغلاق</button>
+      <button id="lightbox-close" type="button" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-bold hover:bg-slate-700">إغلاق</button>
       <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain rounded" />
       <p id="lightbox-caption" class="mt-2 text-sm text-slate-800 text-center max-w-3xl"></p>
     </div>
   </div>
 
-  <script src="assets/search-data.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
