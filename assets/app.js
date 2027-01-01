@@ -92,6 +92,19 @@
         btn.textContent = isOpen ? 'إخفاء الإجابة' : 'إظهار الإجابة';
       });
     });
+
+    const toggleAllBtn = document.getElementById('toggle-all-answers');
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', () => {
+        const boxes = document.querySelectorAll('.hidden-answer');
+        const anyClosed = Array.from(boxes).some((b) => !b.classList.contains('open'));
+        boxes.forEach((b) => b.classList.toggle('open', anyClosed));
+        document.querySelectorAll('[data-toggle-answer]').forEach((btn) => {
+          btn.textContent = anyClosed ? 'إخفاء الإجابة' : 'إظهار الإجابة';
+        });
+        toggleAllBtn.textContent = anyClosed ? 'إخفاء كل الإجابات (20)' : 'إظهار كل الإجابات (20)';
+      });
+    }
   }
 
   function initLightbox() {

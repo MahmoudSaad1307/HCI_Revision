@@ -347,14 +347,275 @@
 </section>
 
 <!-- 7. Self Test -->
-<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">7. اختبر نفسك (<span class="en">Quick Self-Test</span>)</h2>
-  <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-    <p class="font-semibold en mb-2">Q1 (MCQ): Which simplicity technique does a scrollbar thumb (showing position, viewport size, and allowing drag) demonstrate?</p>
-    <p class="text-sm en text-slate-600 dark:text-slate-300 mb-2">A. Reduction &nbsp;|&nbsp; B. Double-Duty &nbsp;|&nbsp; C. Regularity &nbsp;|&nbsp; D. Symmetry</p>
-    <button type="button" data-toggle-answer="l6-q1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">إظهار الإجابة</button>
-    <div id="l6-q1" class="hidden-answer mt-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-sm">
-      <strong>الإجابة: B (Double-Duty)</strong> — لأنه بيؤدي كذا وظيفة في نفس العنصر (يعرض مكانك، نسبة المعروض، ويساعدك تسحب).
+<section id="sec-self-test" class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div>
+      <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">7. اختبر نفسك — بنك 20 سؤالاً يغطي المحاضرة بالكامل (<span class="en">20-Question Practice Bank</span>)</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">أسئلة متنوعة بنفس أسلوب الفاينال (<span class="en">MCQ, True/False, Complete, Short Answer</span>) شاملة كل أجزاء المحاضرة.</p>
+    </div>
+    <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold hover:opacity-90">إظهار كل الإجابات (20)</button>
+  </div>
+  <div class="space-y-4">
+    
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q1</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which of the following is NOT part of a Storyboard?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Scenario</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Persona</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. User Interface Toolkit</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Sketches with short text</div></div>
+      <button type="button" data-toggle-answer="l6-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. User Interface Toolkit</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الـ Storyboard تصميم مفاهيمي لا يدخل فيه أي أدوات برمجة واجهة (UI Toolkit) — جاء في Final 2024-25 Q1.3.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q2</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">What is a key limitation of Storyboards in HCI?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. They cannot show emotion</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. They do not show detailed step-by-step interaction</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. They are more expensive than final coding</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. They cannot represent real-world context</div></div>
+      <button type="button" data-toggle-answer="l6-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. They do not show detailed step-by-step interaction</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 19 + Final 2025-26 Q1.4: لا تعرض تفاصيل التفاعل الدقيقة.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q3</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">According to Scott McCloud&#x27;s guideline in Storyboarding, why shouldn&#x27;t characters have overly realistic facial details?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Too much detail can lose universality</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Realistic faces cannot be scanned</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Color ink is expensive</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Users dislike smiling faces</div></div>
+      <button type="button" data-toggle-answer="l6-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. Too much detail can lose universality</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 15: كل ما الرسم يكون أبسط (cartoony)، يعبر عن فئة أوسع من الناس (Universality).</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q4</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which structural pattern guides infrequent users step-by-step through a complex sequence?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Center Stage</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Wizard</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. High-density display</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Accordion</div></div>
+      <button type="button" data-toggle-answer="l6-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Wizard</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 22: الـ Wizard بيقسم العملية المعقدة لخطوات متتالية.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q5</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which widget is BEST for a &#x27;1-of-N&#x27; choice when options are 3–4 items and you want them all visible?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Checkboxes</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Radio buttons</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Multiple-selection listbox</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Accordion</div></div>
+      <button type="button" data-toggle-answer="l6-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Radio buttons</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 25: Radio buttons, Dropdown, Single-select listbox, Toggle buttons للاختيار المفرد 1-of-N.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q6</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which widget should you use for &#x27;K-of-N&#x27; (multiple independent) choices?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Radio buttons</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. N Checkboxes or Multiple-selection listbox</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Dropdown menu</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Breadcrumbs</div></div>
+      <button type="button" data-toggle-answer="l6-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. N Checkboxes or Multiple-selection listbox</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 27: Checkboxes أو Multiple-selection listbox للاختيار المتعدد K-of-N.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q7</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">What is the main drawback of using Standard Widgets?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. They waste programmer time</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. They decrease external consistency</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. They limit design flexibility and creativity</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. They prevent menus from opening</div></div>
+      <button type="button" data-toggle-answer="l6-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. They limit design flexibility and creativity</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 29 + Final 2025-26 Q1.5: القيود على مرونة التصميم.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q8</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which Simplicity technique combines multiple roles into a single element (e.g., scrollbar thumb or breadcrumbs)?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Reduction</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Double-Duty</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Regularity</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Symmetry</div></div>
+      <button type="button" data-toggle-answer="l6-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Double-Duty</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 36: Double-Duty بتخلّي عنصر واحد يخدم أكثر من غرض.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q9</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Aligning controls and using uniform fonts/widths applies Regularity, which falls under which overall visual design principle?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Simplicity</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Feedback</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Affordance</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Metaphor</div></div>
+      <button type="button" data-toggle-answer="l6-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. Simplicity</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 37 + Final 2025-26 Q1.7: المحاذاة وRegularity جزء من المبدأ الشامل Simplicity.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q10</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Instead of drawing heavy borders and boxes around every group of fields, Lecture 6 recommends using:</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Bright neon backgrounds</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. White space for grouping</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Flashing text</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Extra cascading menus</div></div>
+      <button type="button" data-toggle-answer="l6-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. White space for grouping</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 40 و42: استخدم الفراغ الأبيض (White Space) للتجميع وإزالة الضوضاء البصرية.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q11</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Conceptual design focuses on what the user wants to accomplish from their perspective rather than low-level widgets.</p>
+      
+      <button type="button" data-toggle-answer="l6-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 6: التصميم المفاهيمي يركز على أهداف وسيناريو المستخدم قبل تفاصيل الشاشة.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q12</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Checkboxes are a good widget for mutually exclusive choices like &#x27;Insert vs. Overstrike&#x27;.</p>
+      
+      <button type="button" data-toggle-answer="l6-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 26: يجب تجنب الـ Checkbox في الاختيارات اللي لها حالتين متضادتين غير واضحتين مثل Insert vs. overstrike!</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q13</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Crowding controls together creates spatial tension and inhibits visual scanning.</p>
+      
+      <button type="button" data-toggle-answer="l6-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 40: الازدحام بيعطل العين عن المسح السريع.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q14</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Symmetry requires equalizing both mass (quantity of nonwhite pixels) and extent (area covered) around an axis.</p>
+      
+      <button type="button" data-toggle-answer="l6-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 44: التماثل يوازن الكتلة والمساحة حول محور (غالباً رأسي).</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q15</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">The three techniques for Simplicity are ______, ______, and ______.</p>
+      
+      <button type="button" data-toggle-answer="l6-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Reduction ; Double-Duty ; Regularity</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 6 Slides 34–37.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q16</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Three common widgets for Window Organization are ______, ______, and ______.</p>
+      
+      <button type="button" data-toggle-answer="l6-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Tab widget ; Accordion widget ; Table of contents</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 6 Slide 28.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q17</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">In no more than 2 sentences, define &#x27;Simplicity&#x27; in UI design.</p>
+      
+      <button type="button" data-toggle-answer="l6-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Simplicity means achieving maximum communicative effect with minimal elements by eliminating clutter and unnecessary variation (via reduction, double-duty, and regularity). It keeps the interface clean, scannable, and focused on essential user tasks.</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> تعريف Simplicity المطلوب في الامتحان (2025-26 Q3.1-ii).</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q18</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">State the three steps of applying the &#x27;Reduction&#x27; technique for Simplicity.</p>
+      
+      <button type="button" data-toggle-answer="l6-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">(1) Decide what essentially needs to be conveyed. (2) Critically examine every element (label, control, color, line) to see if it serves an essential purpose. (3) Remove it if it isn&#x27;t essential (even test removing seemingly essential items).</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 6 Slide 35.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q19</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Give one advantage and one disadvantage of using Standard Widgets.</p>
+      
+      <button type="button" data-toggle-answer="l6-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Advantage: Saves programmer/development time and ensures external consistency. Disadvantage: Limits design flexibility/creativity and suits menus/forms better than custom direct manipulation.</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 6 Slide 29.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q20</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Why are Grid layouts effective in visual design (Slide 47)?</p>
+      
+      <button type="button" data-toggle-answer="l6-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l6-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Grids enforce consistent alignment, sizing, and spacing across labels and controls, reducing visual noise and speeding up scanning.</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Slides 46–47.</div>
+      </div>
     </div>
   </div>
 </section>

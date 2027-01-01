@@ -236,13 +236,275 @@
 </section>
 
 <!-- 7. Self Test -->
-<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">7. اختبر نفسك (<span class="en">Quick Self-Test</span>)</h2>
-  <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-    <p class="font-semibold en mb-2">Q1: A user accidentally types all uppercase letters because Caps Lock was left on. What type of human error is this, and how can UI prevent/mitigate it?</p>
-    <button type="button" data-toggle-answer="l4-q1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">إظهار الإجابة</button>
-    <div id="l4-q1" class="hidden-answer mt-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-sm">
-      <strong>Mode Error:</strong> حلّها إظهار تنبيه واضح داخل حقل الباسورد في نطاق انتباه المستخدم (<span class="en">Visible mode indicator in locus of attention</span>).
+<section id="sec-self-test" class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div>
+      <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">7. اختبر نفسك — بنك 20 سؤالاً يغطي المحاضرة بالكامل (<span class="en">20-Question Practice Bank</span>)</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">أسئلة متنوعة بنفس أسلوب الفاينال (<span class="en">MCQ, True/False, Complete, Short Answer</span>) شاملة كل أجزاء المحاضرة.</p>
+    </div>
+    <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold hover:opacity-90">إظهار كل الإجابات (20)</button>
+  </div>
+  <div class="space-y-4">
+    
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q1</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">What is the key difference between a &#x27;Slip&#x27; and a &#x27;Mistake&#x27;?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. A slip is a hardware failure; a mistake is a software bug</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. A slip is failing to execute a correct plan; a mistake is choosing the wrong plan/goal</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Slips only happen to beginners; mistakes only to experts</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. There is no difference</div></div>
+      <button type="button" data-toggle-answer="l4-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. A slip is failing to execute a correct plan; a mistake is choosing the wrong plan/goal</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الـ Slip: نيتك وخطتك صح بس إيدك نفذت غلط؛ الـ Mistake: فهمك وخُطتك أصلاً غلط.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q2</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Pouring orange juice into a coffee cup instead of a glass, or pressing volume-up instead of brightness-up because both keys look alike and sit next to each other, is a:</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Mode error</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Capture slip</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Description slip</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Mistake</div></div>
+      <button type="button" data-toggle-answer="l4-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. Description slip</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> تشابه الشكل/المكان/الوصف بين عنصرين بيسبب Description Slip (جاء في 2025 Q2.3 و2026 Q2.3).</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q3</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Typing &#x27;:wq&#x27; out of pure habit in a text box that isn&#x27;t Vim is an example of:</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Capture slip</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Description slip</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Mode error</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Error prevention</div></div>
+      <button type="button" data-toggle-answer="l4-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. Capture slip</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> العادة المتكررة خطفتك وكملت المسار المعتاد بدل اللي كنت ناوي تعمله -&gt; Capture Slip.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q4</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Typing in ALL CAPS because Caps Lock was left on without noticing is a:</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Capture slip</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Description slip</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Mode error</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Confirmation habituation</div></div>
+      <button type="button" data-toggle-answer="l4-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. Mode error</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> النظام في وضع (Mode) مختلف عن اللي في دماغ المستخدم -&gt; Mode Error.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q5</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">What is the best way to prevent Mode Errors?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Eliminate modes or make modes highly visible / spring-loaded (e.g., holding Shift)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Hide all mode indicators</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Show a &#x27;Fatal Error&#x27; popup</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Remove the Undo button</div></div>
+      <button type="button" data-toggle-answer="l4-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. Eliminate modes or make modes highly visible / spring-loaded (e.g., holding Shift)</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> تقليل الأوضاع أو إظهارها بوضوح أو جعلها مؤقتة بالضغط المستمر (Spring-loaded).</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q6</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Deleting a file permanently with no Undo or Trash recovery violates which principle?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Natural mapping</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. User control and freedom</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Steering Law</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Regularity</div></div>
+      <button type="button" data-toggle-answer="l4-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. User control and freedom</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> غياب التراجع أو المخرج الآمن يخالف User control and freedom (جاء في 2025-26 Q1.6).</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q7</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">What is a major risk of showing Confirmation Dialogs too frequently?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Users start reading every word carefully</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Users get habituated and click OK/Yes automatically without reading</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. The CPU overheats</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Confirmation dialogs prevent Undo</div></div>
+      <button type="button" data-toggle-answer="l4-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Users get habituated and click OK/Yes automatically without reading</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 15: تكرار رسائل التأكيد بيخلي المستخدم يضغط موافق أوتوماتيك، والأفضل توفير Undo.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q8</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Why is &#x27;Are you sure you want to delete? [Yes] [No]&#x27; poorly designed compared to &#x27;[Delete] [Cancel]&#x27;?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Generic Yes/No buttons do not describe the action, increasing accidental deletion</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. &#x27;No&#x27; is too long to read</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Users don&#x27;t know what &#x27;Cancel&#x27; means</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Confirmation dialogs should have no buttons</div></div>
+      <button type="button" data-toggle-answer="l4-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. Generic Yes/No buttons do not describe the action, increasing accidental deletion</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الأزرار الواضحة بالأفعال (Delete / Cancel) بتمنع الغلط، وكمان الخيار الآمن لازم يكون الافتراضي.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q9</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">In Lecture 4, &#x27;Wizard vs. Center Stage&#x27; illustrates a tradeoff regarding:</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Who is in control (system-guided steps vs. user-controlled workspace)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Font color contrast</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. KLM typing speed</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Storyboard detail</div></div>
+      <button type="button" data-toggle-answer="l4-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. Who is in control (system-guided steps vs. user-controlled workspace)</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 19: في الـ Wizard النظام هو اللي بيقود الخطوات، أما Center Stage فالمستخدم متحكم بالكامل.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q10</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which wording violates the &#x27;Be Polite&#x27; rule for error messages?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. &#x27;Cannot open paper.doc because it is in use.&#x27;</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. &#x27;Fatal illegal operation: application will be terminated.&#x27;</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. &#x27;Please check the card number digits.&#x27;</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. &#x27;Click Retry or Save As another name.&#x27;</div></div>
+      <button type="button" data-toggle-answer="l4-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. &#x27;Fatal illegal operation: application will be terminated.&#x27;</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 32: تجنب الكلمات العنيفة والمتهمة للمستخدم مثل Fatal, illegal, aborted, terminated.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q11</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: &#x27;The best error message is none at all&#x27; — errors should be prevented or handled flexibly whenever possible.</p>
+      
+      <button type="button" data-toggle-answer="l4-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 29: امنع الخطأ أو اقبل التنسيقات المرنة (مثل مسافات رقم الكارت) بدل إزعاج المستخدم برسالة خطأ.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q12</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Long operations should always be cancelable, and dialogs should have clearly marked exits.</p>
+      
+      <button type="button" data-toggle-answer="l4-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 18: Clearly Marked Exits جزء أساسي من User Control &amp; Freedom.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q13</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Error messages should show full stack traces and exception class names like FileNotFoundException immediately to all users.</p>
+      
+      <button type="button" data-toggle-answer="l4-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 30: Speak the user&#x27;s language — أخفِ التفاصيل التقنية إلا إذا طلبها المستخدم.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q14</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Users should have full CRUD control (Create, Read, Update, Delete) over data they enter without arbitrary restrictions.</p>
+      
+      <button type="button" data-toggle-answer="l4-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 22–23: لا تضع قيوداً تعسفية على أسماء المستخدمين أو بياناتهم.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q15</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">The four operations users should be able to perform on data they enter (User Control Over Data) are ______, ______, ______, and ______.</p>
+      
+      <button type="button" data-toggle-answer="l4-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Create ; Read ; Update ; Delete</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 4 Slide 22.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q16</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Three types of human Slips covered in Lecture 4 are ______ slip, ______ slip, and ______ error.</p>
+      
+      <button type="button" data-toggle-answer="l4-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Capture ; Description ; Mode</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الأنواع الثلاثة من Slips في بداية المحاضرة 4.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q17</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Why should automatic systems (like GPS routing or Find/Replace) support &#x27;Manual Overrides&#x27;?</p>
+      
+      <button type="button" data-toggle-answer="l4-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Because the user is sentient and the computer is not; users need ultimate control to adjust automatic decisions (e.g., dragging a Google Maps route or choosing &#x27;Find Next/Replace&#x27; instead of &#x27;Replace All&#x27;).</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Slides 17 و20.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q18</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Give three examples of how &#x27;Support Undo&#x27; appears across Desktop apps, Web apps, and Collaborative docs.</p>
+      
+      <button type="button" data-toggle-answer="l4-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Desktop: Edit -&gt; Undo / Ctrl+Z. Web (e.g., Gmail): &#x27;Undo&#x27; action banner after moving items to Trash. Collaborative docs (e.g., Wiki): Revision history.</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 4 Slide 25.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q19</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Critique this error message using Lecture 4 guidelines: &#x27;Error 404: NullReferenceException! Bad input.&#x27;</p>
+      
+      <button type="button" data-toggle-answer="l4-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Violates &#x27;Speak user&#x27;s language&#x27; (exposes technical exception), &#x27;Be precise &amp; restate user&#x27;s input&#x27; (doesn&#x27;t say which input failed), and &#x27;Suggest reasons/solutions&#x27; (gives no constructive help).</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> تطبيق قواعد كتابة رسائل الخطأ من Slides 30–32.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q20</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">A user intends to click &#x27;Save&#x27; right next to &#x27;Delete All&#x27; (same gray icon style) and wipes their work. Classify the error and propose two fixes.</p>
+      
+      <button type="button" data-toggle-answer="l4-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l4-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Description Slip (similar adjacent controls). Fixes: (1) Separate destructive actions spatially from frequent safe ones and make them visually distinct (red/different icon); (2) Support Undo or require clear action-labeled confirmation.</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> تطبيق عملي لمنع الـ Description Slips.</div>
+      </div>
     </div>
   </div>
 </section>

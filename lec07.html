@@ -263,13 +263,275 @@
 </section>
 
 <!-- 7. Self Test -->
-<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">7. اختبر نفسك (<span class="en">Quick Self-Test</span>)</h2>
-  <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-    <p class="font-semibold en mb-2">Q1: A prototype covers 10 screens of an e-commerce app, but clicking "Checkout" shows a dummy message with no database logic. How do you classify its breadth and depth?</p>
-    <button type="button" data-toggle-answer="l7-q1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">إظهار الإجابة</button>
-    <div id="l7-q1" class="hidden-answer mt-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-sm">
-      <strong>Horizontal Prototype:</strong> <span class="en">High breadth (covers many features) and Low depth (no backend/real functionality)</span>.
+<section id="sec-self-test" class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div>
+      <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">7. اختبر نفسك — بنك 20 سؤالاً يغطي المحاضرة بالكامل (<span class="en">20-Question Practice Bank</span>)</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">أسئلة متنوعة بنفس أسلوب الفاينال (<span class="en">MCQ, True/False, Complete, Short Answer</span>) شاملة كل أجزاء المحاضرة.</p>
+    </div>
+    <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold hover:opacity-90">إظهار كل الإجابات (20)</button>
+  </div>
+  <div class="space-y-4">
+    
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q1</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which prototyping dimension measures the fraction of features covered in a prototype?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Depth</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Breadth</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Look and feel</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Interactivity</div></div>
+      <button type="button" data-toggle-answer="l7-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Breadth</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> في سلايد 14: Breadth هي نسبة المميزات المغطاة، وDepth هي درجة عمق تنفيذ كل ميزة.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q2</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">A prototype that covers almost all screens of an app but has no working backend is called:</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Vertical prototype</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Horizontal prototype</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Full system</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Wizard of Oz</div></div>
+      <button type="button" data-toggle-answer="l7-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Horizontal prototype</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الـ Horizontal prototype بيغطي شاشات ومميزات كتير (High breadth) بدون عمق برمجي (Low depth).</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q3</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">A prototype focusing on only 1 or 2 features implemented end-to-end is a:</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Horizontal prototype</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Vertical prototype</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Wireframe</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Scenario</div></div>
+      <button type="button" data-toggle-answer="l7-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Vertical prototype</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 14: Vertical = Low breadth + High depth (تفاصيل وتنفيذ كامل لميزة محددة).</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q4</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">What is a major advantage of Low-Fidelity Wireframes early in a project?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. They establish page structure and test concepts before adding visual polish</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. They measure exact CPU latency</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. They replace final production code</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. They guarantee high user expectations</div></div>
+      <button type="button" data-toggle-answer="l7-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. They establish page structure and test concepts before adding visual polish</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 10: الـ Wireframes بتحدد الهيكل الأساسي وتوفر وقت وموارد لتجربة بدائل كتير.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q5</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which of the following is a problem with HIGH-fidelity prototypes (and NOT low-fidelity)?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Testers comment on trivial visual aspects instead of content</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. They take too long to build</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. User expectations can be too high</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. All of the above</div></div>
+      <button type="button" data-toggle-answer="l7-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">D. All of the above</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 28–29 + سؤال 2025 Q1.10: الثلاثة عيوب دول يخصوا الـ High-fidelity prototypes.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q6</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Why do paper prototypes give testers &#x27;more license to suggest changes&#x27;?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Because paper looks unfinished, so users feel comfortable criticizing the design</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Because paper is interactive like real software</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Because paper cannot be changed</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Because paper tests scrolling speed</div></div>
+      <button type="button" data-toggle-answer="l7-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">A. Because paper looks unfinished, so users feel comfortable criticizing the design</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الشكل اليدوي البسيط بيوضح إن التصميم لسه مبدئي، فالمستخدم ما بيتكسفش ينتقده.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q7</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which prototyping technique is best for evaluating UI efficiency issues (like button size and spacing)?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Paper prototype</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Computer prototype</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Storyboard</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Scenario</div></div>
+      <button type="button" data-toggle-answer="l7-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Computer prototype</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 32: Computer prototype هو اللي بيكشف مشاكل الكفاءة (Efficiency issues) والـ Interactive feedback.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q8</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">In a Wizard of Oz prototype, who simulates the intelligent backend or speech recognition?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. A compiled AI model</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. A human sitting behind the scenes (two connected computers)</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. A paper sticky note</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. A CSS animation</div></div>
+      <button type="button" data-toggle-answer="l7-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. A human sitting behind the scenes (two connected computers)</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 35: &#x27;man behind the curtain&#x27; — إنسان بيتحكم في الردود من غرفة تانية.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q9</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">What is a special UI challenge in Wizard of Oz prototyping?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. No user interface is needed</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. You have TWO UIs to worry about: the user&#x27;s UI and the wizard&#x27;s UI</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. It only works on paper</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. It cannot test voice systems</div></div>
+      <button type="button" data-toggle-answer="l7-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. You have TWO UIs to worry about: the user&#x27;s UI and the wizard&#x27;s UI</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 36: لازم تصمم واجهة مريحة للمستخدم وكمان واجهة سريعة للساحر عشان يرد بسرعة!</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q10</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Why was the Palm Pilot initially prototyped using a wooden block?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. To test database speed</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Because low-fidelity prototypes aren&#x27;t always paper — physical size and feel matter</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. To write C++ code</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. To replace Wizard of Oz</div></div>
+      <button type="button" data-toggle-answer="l7-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Because low-fidelity prototypes aren&#x27;t always paper — physical size and feel matter</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 25: النموذج الخشبي اختبر حمل الجهاز في الجيب وحجمه.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q11</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Paper prototypes are great for testing hover effects and exact reaction-time efficiency.</p>
+      
+      <button type="button" data-toggle-answer="l7-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 29: النماذج الورقية لا تختبر الكفاءة ولا التأثيرات الدقيقة زي Hover.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q12</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Computer prototypes are typically high-fidelity in look &amp; feel, and low-fidelity in depth.</p>
+      
+      <button type="button" data-toggle-answer="l7-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 31: شكلها وتفاعلها قريب من الحقيقي، لكنها غالباً من غير Backend عميق.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q13</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: In paper prototyping, presenting multiple design alternatives generates better feedback than presenting a single design.</p>
+      
+      <button type="button" data-toggle-answer="l7-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 26: مقارنة عدة بدائل بتخلي المستخدم يقارن ويعطي ملاحظات أدق.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q14</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Low-fidelity prototypes have a very high cost to fix sequencing errors compared to high-fidelity prototypes.</p>
+      
+      <button type="button" data-toggle-answer="l7-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> جدول سلايد 15: في Low-fidelity تكلفة تعديل الشكل أو التسلسل منخفضة جداً (Almost none / Low).</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q15</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">In Paper Prototyping, you should write ______ and ______ so observers and users can read screens easily, and use ______ glue and transparencies for interactive overlays.</p>
+      
+      <button type="button" data-toggle-answer="l7-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">big ; dark ; Post-it</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من نصائح سلايد 22 و23 لبناء النماذج الورقية.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q16</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">A ______ prototype covers a few features deeply, while a ______ prototype covers many features with little backend depth.</p>
+      
+      <button type="button" data-toggle-answer="l7-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Vertical ; Horizontal</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من سلايد 14 وسلايد 37.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q17</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">List three things you can learn from a Computer Prototype that a Paper Prototype cannot easily show.</p>
+      
+      <button type="button" data-toggle-answer="l7-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">1. Screen layout clarity &amp; visual hierarchy. 2. Colors, fonts, and icons appropriateness. 3. Interactive feedback (status bar, cursor changes) and efficiency issues (target sizes, scrolling length).</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 7 Slide 32.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q18</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Explain why prototyping tools are preferred over coding early in the UI lifecycle.</p>
+      
+      <button type="button" data-toggle-answer="l7-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">They are faster than coding, require no debugging, are easier to change or throw away, and prevent your UI toolkit from dictating your graphic design.</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 7 Slide 33.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q19</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">A team wants to test a smart AI medical triage chatbot before training any ML model. Which prototype should they use and why?</p>
+      
+      <button type="button" data-toggle-answer="l7-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Wizard of Oz prototype, because it simulates complex/unpredictable natural language or future technology with high interactivity using a human behind the curtain before expensive coding.</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> تطبيق مباشر لـ Wizard of Oz من Slides 35–36.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q20</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Contrast the cost to fix appearance and cost to fix sequencing between Low-fidelity and High-fidelity prototypes.</p>
+      
+      <button type="button" data-toggle-answer="l7-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l7-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Low-fidelity: almost no cost to fix appearance and low cost to fix sequencing. High-fidelity: intermediate cost to fix appearance and high cost to fix sequencing.</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من جدول مقارنة Lecture 7 Slide 15.</div>
+      </div>
     </div>
   </div>
 </section>

@@ -259,15 +259,274 @@
 </section>
 
 <!-- 7. Self Test -->
-<section class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4">7. اختبر نفسك (<span class="en">Quick Self-Test</span>)</h2>
+<section id="sec-self-test" class="mb-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div>
+      <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">7. اختبر نفسك — بنك 20 سؤالاً يغطي المحاضرة بالكامل (<span class="en">20-Question Practice Bank</span>)</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">أسئلة متنوعة بنفس أسلوب الفاينال (<span class="en">MCQ, True/False, Complete, Short Answer</span>) شاملة كل أجزاء المحاضرة.</p>
+    </div>
+    <button id="toggle-all-answers" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold hover:opacity-90">إظهار كل الإجابات (20)</button>
+  </div>
   <div class="space-y-4">
-    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-      <p class="font-semibold en mb-2">Q1 (MCQ): Nielsen recommends how many evaluators for a Heuristic Evaluation, and why?</p>
-      <p class="text-sm en text-slate-600 dark:text-slate-300 mb-2">A. 1 expert &nbsp;|&nbsp; B. 3–5 evaluators because different evaluators find different problems &nbsp;|&nbsp; C. 50 users &nbsp;|&nbsp; D. Only developers</p>
-      <button type="button" data-toggle-answer="l8-q1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">إظهار الإجابة</button>
-      <div id="l8-q1" class="hidden-answer mt-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-sm">
-        <strong>الإجابة: B</strong> — من 3 إلى 5 مقيّمين لأن كل واحد بيكتشف مشاكل مختلفة عن غيره قبل ما توصل لنقطة تناقص العائد.
+    
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q1</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which type of evaluation is conducted DURING design to find and fix usability problems?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Summative evaluation</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Formative evaluation</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Stress testing</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Acceptance billing</div></div>
+      <button type="button" data-toggle-answer="l8-q1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q1" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Formative evaluation</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> التقييم البنائي (Formative) بيتم أثناء التطوير لاكتشاف وإصلاح مشاكل الاستخدام.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q2</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">What is a &#x27;Critical Incident&#x27; in user testing?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. A server hardware crash</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. An event during task performance indicating a possible UX problem</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. A participant arriving 5 minutes late</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Paying participants at the end</div></div>
+      <button type="button" data-toggle-answer="l8-q2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q2" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. An event during task performance indicating a possible UX problem</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 12: الحدث الحرج هو أهم مصدر للبيانات النوعية لأنه بيكشف وجود مشكلة محتملة في تجربة المستخدم.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q3</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Who is responsible for making the user comfortable and reminding them &#x27;we are testing the system, not you&#x27;?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. The Observer</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. The Facilitator</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. The Developer</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. The CEO</div></div>
+      <button type="button" data-toggle-answer="l8-q3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q3" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. The Facilitator</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الـ Facilitator هو اللي بيدير الجلسة وبيدي التعليمات ويريح المشارك.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q4</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">If a test participant feels stressed and asks to stop and leave early, what is the ethically right action?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Refuse until they finish all tasks</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Offer extra money to force them to stay</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Allow them to leave immediately because participation is voluntary</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Publish their name as a failure</div></div>
+      <button type="button" data-toggle-answer="l8-q4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q4" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. Allow them to leave immediately because participation is voluntary</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من أخلاقيات الاختبار (Slides 16–17) وسؤال Q2.4 فاينال 2026: المشارك متطوع وله حق الانسحاب في أي وقت.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q5</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which of the following is NOT one of Nielsen&#x27;s 10 Usability Heuristics?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Visibility of system status</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Match the real world</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Maximize system complexity</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Error prevention</div></div>
+      <button type="button" data-toggle-answer="l8-q5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q5" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. Maximize system complexity</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> نيلسن بينادي بـ Aesthetic &amp; minimalist design وتقليل التعقيد مش زيادته.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q6</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which rule belongs to Shneiderman&#x27;s 8 Golden Rules?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Reduce short-term memory load</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Strive for consistency</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Permit easy reversal of actions</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. All of the above</div></div>
+      <button type="button" data-toggle-answer="l8-q6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q6" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">D. All of the above</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الثلاثة موجودين في قائمة Shneiderman&#x27;s 8 Golden Rules (Slide 25).</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q7</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">How many evaluators does Nielsen recommend for Heuristic Evaluation?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Only 1 evaluator</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. 3–5 evaluators</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. At least 50 evaluators</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Zero evaluators</div></div>
+      <button type="button" data-toggle-answer="l8-q7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q7" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. 3–5 evaluators</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 30: نيلسن ينصح بـ 3–5 مقيمين لأن كل مقييم بيكتشف مشاكل مختلفة.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q8</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which statement accurately compares Heuristic Evaluation and User Testing?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Heuristic evaluation replaces user testing completely</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. User testing is cheaper than heuristic evaluation</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. User testing is the gold standard, while heuristic evaluation is complementary</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Heuristic evaluation cannot find font or Fitts&#x27; Law problems</div></div>
+      <button type="button" data-toggle-answer="l8-q8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q8" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. User testing is the gold standard, while heuristic evaluation is complementary</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 29–30: اختبار المستخدم هو المعيار الذهبي، والتقييم الإرشادي أرخص ومكمّل ليه.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q9</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">In the Formal Heuristic Evaluation process, when do evaluators work separately for 1–2 hours?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Training phase</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Evaluation phase</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Severity Rating phase</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Debriefing phase</div></div>
+      <button type="button" data-toggle-answer="l8-q9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q9" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">B. Evaluation phase</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 31: في مرحلة الـ Evaluation كل مقيم بيشتغل لوحده 1–2 ساعة قبل تجميع التقارير.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q10</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200 en">MCQ</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Which of the following makes a Heuristic Evaluation report BETTER?</p>
+      <div class="grid sm:grid-cols-2 gap-1.5 mb-3 pr-2"><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">A. Saying &#x27;the menu organization is a complete mess&#x27;</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">B. Saying &#x27;text is unreadable&#x27;</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">C. Being tactful, specific, and including positive comments too</div><div class="en text-xs sm:text-sm text-slate-700 dark:text-slate-300">D. Omitting severity ratings</div></div>
+      <button type="button" data-toggle-answer="l8-q10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q10" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">C. Being tactful, specific, and including positive comments too</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 32: التقرير الجيد يكون مهذباً (tactful)، محدداً (specific)، ويذكر الإيجابيات بجانب العيوب.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q11</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Summative evaluation is performed after a design is complete to evaluate overall quality or compare alternatives.</p>
+      
+      <button type="button" data-toggle-answer="l8-q11" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q11" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 5: التقييم النهائي (Summative) بيتم بعد اكتمال التصميم.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q12</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Heuristic evaluation is especially useful in the tight inner loops of iterative design when prototypes are low-fidelity.</p>
+      
+      <button type="button" data-toggle-answer="l8-q12" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q12" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">True</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 30: التقييم الإرشادي سريع ورخيص ومثالي مع النماذج الأولية البسيطة.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q13</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: Think-aloud is the best technique for measuring exact expert task completion times.</p>
+      
+      <button type="button" data-toggle-answer="l8-q13" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q13" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الكلام بصوت عالي بيبطّأ المستخدم وبيشتته، فما ينفعش لقياس السرعة بدقة.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q14</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 en">True / False</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">True or False: During Severity Rating in formal heuristic evaluation, evaluators only rate the problems they personally found.</p>
+      
+      <button type="button" data-toggle-answer="l8-q14" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q14" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">False</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> سلايد 31: كل المقيمين بيقيّموا خطورة *كل المشاكل المكتشفة* (not just their own) وبعدين ناخد المتوسط.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q15</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">The 4 stages of the Formal Heuristic Evaluation Process are ______, ______, ______, and ______.</p>
+      
+      <button type="button" data-toggle-answer="l8-q15" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q15" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Training ; Evaluation ; Severity Rating ; Debriefing</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> الترتيب الرسمي من Lecture 8 Slide 31.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q16</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 en">Complete</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">The six items to include in a Suggested Heuristic Report entry are Problem, ______, Description, ______, Recommendation, and ______.</p>
+      
+      <button type="button" data-toggle-answer="l8-q16" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q16" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Heuristic ; Severity ; Screenshot</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> مكونات التقرير من Lecture 8 Slide 33.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q17</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">List the two ways Usability Heuristics can be used in HCI.</p>
+      
+      <button type="button" data-toggle-answer="l8-q17" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q17" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">1. During design: to help choose among alternative designs. 2. During heuristic evaluation: to find and justify usability problems in interfaces.</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 8 Slide 20.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q18</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Why is testing a medical interface with computer science students a mistake in Formative Evaluation?</p>
+      
+      <button type="button" data-toggle-answer="l8-q18" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q18" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">CS students do not represent the intended user community (doctors/nurses) in domain knowledge, workflow, or mental models, so tests will miss domain-specific usability issues.</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> شرط أساسي في User Testing (Slide 6) وجود Representative Users.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q19</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Give one example of a problem Heuristic Evaluation catches that User Testing often misses, and explain why they should be alternated.</p>
+      
+      <button type="button" data-toggle-answer="l8-q19" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q19" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Heuristic evaluation catches inconsistent fonts/terminology and subtle Fitts&#x27; Law issues that users might work around without noticing; alternating them finds different kinds of problems more cost-effectively.</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> من Lecture 8 Slides 29–30.</div>
+      </div>
+    </div>
+    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Q20</span>
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 en">Short Answer</span>
+      </div>
+      <p class="font-semibold en text-sm sm:text-base mb-2">Rewrite this poor evaluation comment to be tactful and specific: &#x27;Your screen is ugly and the text is unreadable.&#x27;</p>
+      
+      <button type="button" data-toggle-answer="l8-q20" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      <div id="l8-q20" class="hidden-answer mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm space-y-1">
+        <div><strong>الإجابة النموذجية:</strong> <span class="en font-semibold">Specific &amp; tactful version: &#x27;The body text is too small and has low contrast (dark gray text on a dark blue background), making it difficult to scan; increasing font size and contrast is recommended.&#x27;</span></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300"><strong>التوضيح:</strong> تطبيق قواعد كتابة التقرير الجيد من Slide 32.</div>
       </div>
     </div>
   </div>
