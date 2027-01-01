@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حل امتحان Final 2025-26 (4/1/2026) — HCI</title>
+  <title>حل امتحان الفاينال 2026 — HCI</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
@@ -31,142 +31,188 @@
 
 <!-- Question 1 -->
 <section class="mb-8 space-y-4">
-  <h2 class="text-xl font-extrabold border-b pb-2">Question 1: Choose the Correct Answer (10 Marks)</h2>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2 border-slate-200">
+    <h2 class="text-xl font-extrabold">Question 1: Choose the Correct Answer (10 Marks)</h2>
+    <div class="flex items-center gap-2">
+      <span id="quiz-score-badge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200">0 / 14</span>
+      <button id="reset-quiz-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-200">إعادة المحاولة</button>
+    </div>
+  </div>
   
-    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-bold text-indigo-700">Q1.1 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
-        <a href="lec05.html#sec-personas" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">🔗 Lec 5: Personas</a>
+        <a href="lec05.html#sec-personas" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">Lec 5: Personas</a>
       </div>
       <p class="en font-semibold text-sm sm:text-base">Why are personas used during the design phase in User-Centered Design?</p>
-      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A. To represent system roles</li><li class="en text-sm">B. To replace real users</li><li class="en text-sm">C. To keep the design focused on target users</li><li class="en text-sm">D. None of the Above</li></ul>
-      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+      <div data-mcq-group data-target="ex26-q1-1" class="grid sm:grid-cols-2 gap-2"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">A. To represent system roles</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">B. To replace real users</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">C. To keep the design focused on target users</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">D. None of the Above</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div>
+        <button type="button" data-toggle-answer="ex26-q1-1" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="ex26-q1-1" class="hidden-answer p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">C. To keep the design focused on target users</span></div>
         <div><strong>الشرح:</strong> الـ Persona شخصية خيالية بتساعد الفريق يفضل مركز على احتياجات المستخدم المستهدف ويبني تعاطف معاه.</div>
-        <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> A غلط لأنها بتمثل المستخدمين مش أدوار السيستم؛ B فخ مشهور لأن Personas عمرها ما بتستبدل المستخدمين الحقيقيين في التقييم!</div>
+        <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> A غلط لأنها بتمثل المستخدمين مش أدوار السيستم؛ B فخ مشهور لأن Personas عمرها ما بتستبدل المستخدمين الحقيقيين في التقييم.</div>
       </div>
     </div>
   
-    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-bold text-indigo-700">Q1.2 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
-        <a href="lec08.html#sec-think-aloud" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">🔗 Lec 8: Think Aloud</a>
+        <a href="lec08.html#sec-think-aloud" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">Lec 8: Think Aloud</a>
       </div>
       <p class="en font-semibold text-sm sm:text-base">The primary purpose of the Think-aloud technique is to:</p>
-      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A. Measure task completion time</li><li class="en text-sm">B. Identify users' mental processes and usability problems</li><li class="en text-sm">C. Compare system performance</li><li class="en text-sm">D. All of the Above</li></ul>
-      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
-        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B. Identify users' mental processes and usability problems</span></div>
+      <div data-mcq-group data-target="ex26-q1-2" class="grid sm:grid-cols-2 gap-2"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">A. Measure task completion time</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">B. Identify users&#x27; mental processes and usability problems</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">C. Compare system performance</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">D. All of the Above</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div>
+        <button type="button" data-toggle-answer="ex26-q1-2" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="ex26-q1-2" class="hidden-answer p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B. Identify users&#x27; mental processes and usability problems</span></div>
         <div><strong>الشرح:</strong> في Think-Aloud المستخدم بيتكلم بصوت عالي عن أفكاره ودوافعه أثناء التفاعل عشان نكتشف مشاكل الاستخدام وطريقة تفكيره.</div>
         <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> A وC غلط لأن الكلام بصوت عالي بيبطّأ المستخدم وبيشتته، فما ينفعش لقياس وقت الإنجاز أو سرعة الأداء بدقة.</div>
       </div>
     </div>
   
-    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-bold text-indigo-700">Q1.3 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
-        <a href="lec09.html#sec-mobile-challenges" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">🔗 Lec 9: Mobile Challenges</a>
+        <a href="lec09.html#sec-mobile-challenges" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">Lec 9: Mobile Challenges</a>
       </div>
       <p class="en font-semibold text-sm sm:text-base">Which challenge arises due to touch-based input in mobile applications?</p>
-      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A. "Fat-Finger"</li><li class="en text-sm">B. Small keyboards increase errors</li><li class="en text-sm">C. Touch Gestures</li><li class="en text-sm">D. All of the above</li></ul>
-      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+      <div data-mcq-group data-target="ex26-q1-3" class="grid sm:grid-cols-2 gap-2"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">A. &quot;Fat-Finger&quot;</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">B. Small keyboards increase errors</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">C. Touch Gestures</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">D. All of the above</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div>
+        <button type="button" data-toggle-answer="ex26-q1-3" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="ex26-q1-3" class="hidden-answer p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">D. All of the above</span></div>
         <div><strong>الشرح:</strong> كل الثلاثة من تحديات الإدخال باللمس في الموبايل المذكورة في محاضرة 9: الصابع العريض، صغر الكيبورد، وصعوبة/اكتشاف الإيماءات.</div>
         <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> كل اختيار لوحده صحيح جزئياً، والاختيار الأشمل D يجمعها كلها.</div>
       </div>
     </div>
   
-    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-bold text-indigo-700">Q1.4 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
-        <a href="lec06.html#sec-storyboarding" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">🔗 Lec 6: Storyboarding</a>
+        <a href="lec06.html#sec-storyboarding" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">Lec 6: Storyboarding</a>
       </div>
       <p class="en font-semibold text-sm sm:text-base">Which of the following is a limitation of storyboards in HCI?</p>
-      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A. They are expensive to create</li><li class="en text-sm">B. They cannot represent context</li><li class="en text-sm">C. They do not show detailed interaction</li><li class="en text-sm">D. Slower in building than a prototype</li></ul>
-      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+      <div data-mcq-group data-target="ex26-q1-4" class="grid sm:grid-cols-2 gap-2"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">A. They are expensive to create</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">B. They cannot represent context</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">C. They do not show detailed interaction</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">D. Slower in building than a prototype</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div>
+        <button type="button" data-toggle-answer="ex26-q1-4" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="ex26-q1-4" class="hidden-answer p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">C. They do not show detailed interaction</span></div>
         <div><strong>الشرح:</strong> الـ Storyboard بيعرض القصة والسياق والمشاعر بشكل عام، لكنه مش بيوريك تفاصيل التفاعل والضغطات جوه الواجهة خطوة بخطوة.</div>
         <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> A غلط لأنها رخيصة (ورق وقلم)؛ B غلط لأن تمثيل السياق هو أهم ميزة ليها؛ D غلط لأنها أسرع من الـ Prototype.</div>
       </div>
     </div>
   
-    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-bold text-indigo-700">Q1.5 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
-        <a href="lec06.html#sec-widgets" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">🔗 Lec 6: Standard Widgets</a>
+        <a href="lec06.html#sec-widgets" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">Lec 6: Standard Widgets</a>
       </div>
       <p class="en font-semibold text-sm sm:text-base">What is a drawback of using standard widgets in HCI?</p>
-      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A. They increase External Consistency</li><li class="en text-sm">B. They limit design flexibility</li><li class="en text-sm">C. They reduce development time</li><li class="en text-sm">D. They prevent user interaction</li></ul>
-      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+      <div data-mcq-group data-target="ex26-q1-5" class="grid sm:grid-cols-2 gap-2"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">A. They increase External Consistency</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">B. They limit design flexibility</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">C. They reduce development time</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">D. They prevent user interaction</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div>
+        <button type="button" data-toggle-answer="ex26-q1-5" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="ex26-q1-5" class="hidden-answer p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B. They limit design flexibility</span></div>
         <div><strong>الشرح:</strong> العناصر الجاهزة بتقيد حرية المصمم وإبداعه لأنك ملتزم بشكلها وسلوكها الثابت.</div>
-        <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> A وC دي مميزات Standard Widgets مش عيوب! وD غلط لأنها بتساعد التفاعل مش بتمنعه.</div>
+        <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> A وC دي مميزات Standard Widgets مش عيوب؛ وD غلط لأنها بتساعد التفاعل مش بتمنعه.</div>
       </div>
     </div>
   
-    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-bold text-indigo-700">Q1.6 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
-        <a href="lec04.html#sec-user-control" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">🔗 Lec 4: User Control & Undo</a>
+        <a href="lec04.html#sec-user-control" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">Lec 4: User Control & Undo</a>
       </div>
       <p class="en font-semibold text-sm sm:text-base">A user accidentally deletes an important file, and there is no option to undo or recover it. Which principle is being violated?</p>
-      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A. Visibility of system status</li><li class="en text-sm">B. Feedback</li><li class="en text-sm">C. User control and freedom</li><li class="en text-sm">D. All of the above</li></ul>
-      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+      <div data-mcq-group data-target="ex26-q1-6" class="grid sm:grid-cols-2 gap-2"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">A. Visibility of system status</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">B. Feedback</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">C. User control and freedom</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">D. All of the above</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div>
+        <button type="button" data-toggle-answer="ex26-q1-6" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="ex26-q1-6" class="hidden-answer p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">C. User control and freedom</span></div>
         <div><strong>الشرح:</strong> غياب الـ Undo أو مخرج آمن للتراجع عن خطأ الحذف هو مخالفة مباشرة لمبدأ User Control and Freedom.</div>
         <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> A وB بيتكلموا عن إظهار حالة النظام ورد فعله، مش عن وجود آلية للتراجع عن الغلط.</div>
       </div>
     </div>
   
-    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-bold text-indigo-700">Q1.7 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
-        <a href="lec06.html#sec-visual-design" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">🔗 Lec 6: Simplicity & Alignment</a>
+        <a href="lec06.html#sec-visual-design" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">Lec 6: Simplicity & Alignment</a>
       </div>
       <p class="en font-semibold text-sm sm:text-base">Aligning controls with each other is an example of applying which overall visual design principle:</p>
-      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A. Regularity</li><li class="en text-sm">B. Simplicity</li><li class="en text-sm">C. Double-duty</li><li class="en text-sm">D. None of the above</li></ul>
-      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
-        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B. Simplicity (مع ملاحظة أن Regularity هي التقنية الفرعية تحتها)</span></div>
+      <div data-mcq-group data-target="ex26-q1-7" class="grid sm:grid-cols-2 gap-2"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">A. Regularity</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">B. Simplicity</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">C. Double-duty</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">D. None of the above</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div>
+        <button type="button" data-toggle-answer="ex26-q1-7" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="ex26-q1-7" class="hidden-answer p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+        <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B. Simplicity</span></div>
         <div><strong>الشرح:</strong> في المحاضرة 6 (Slide 37)، المحاذاة بتطبق Regularity اللي هي إحدى التقنيات الثلاثة لمبدأ التصميم البصري الشامل (overall principle): Simplicity. وبما إن السؤال قال 'overall visual design principle' فالإجابة الأدق هي B. Simplicity.</div>
         <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> C (Double-duty) معناها عنصر بيعمل وظيفتين؛ وA (Regularity) هي التقنية الفرعية وليست المبدأ الشامل (overall principle).</div>
       </div>
     </div>
   
-    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-bold text-indigo-700">Q1.8 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
-        <a href="lec03.html#sec-fitts-law" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">🔗 Lec 3: Fitts' Law</a>
+        <a href="lec03.html#sec-fitts-law" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">Lec 3: Fitts' Law</a>
       </div>
-      <p class="en font-semibold text-sm sm:text-base">Why are interface corners advantageous for Fitts' Law?</p>
-      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A. Corners reduce cognitive load</li><li class="en text-sm">B. Corners act as infinite-width targets, making them faster to acquire</li><li class="en text-sm">C. Corners confuse users</li><li class="en text-sm">D. Corners are difficult to tap accurately</li></ul>
-      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+      <p class="en font-semibold text-sm sm:text-base">Why are interface corners advantageous for Fitts&#x27; Law?</p>
+      <div data-mcq-group data-target="ex26-q1-8" class="grid sm:grid-cols-2 gap-2"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">A. Corners reduce cognitive load</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">B. Corners act as infinite-width targets, making them faster to acquire</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">C. Corners confuse users</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">D. Corners are difficult to tap accurately</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div>
+        <button type="button" data-toggle-answer="ex26-q1-8" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="ex26-q1-8" class="hidden-answer p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B. Corners act as infinite-width targets, making them faster to acquire</span></div>
         <div><strong>الشرح:</strong> الزاوية بتصد مؤشر الماوس من الاتجاهين الأفقي والرأسي، فبتشتغل كهدف بحجم لا نهائي (S كبير جداً) وبنوصله أسرع.</div>
         <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> A غير دقيق (قانون Fitts حركي مش معرفي)، وC وD عكس الحقيقة تماماً.</div>
       </div>
     </div>
   
-    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-bold text-indigo-700">Q1.9 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
-        <a href="lec08.html#sec-he-process" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">🔗 Lec 8: Heuristic vs User Testing</a>
+        <a href="lec08.html#sec-he-process" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">Lec 8: Heuristic vs User Testing</a>
       </div>
       <p class="en font-semibold text-sm sm:text-base">Which statement about heuristic evaluation is TRUE?</p>
-      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A. It replaces usability testing</li><li class="en text-sm">B. It requires functional software</li><li class="en text-sm">C. It is complementary to usability testing</li><li class="en text-sm">D. It can only be used once</li></ul>
-      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+      <div data-mcq-group data-target="ex26-q1-9" class="grid sm:grid-cols-2 gap-2"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">A. It replaces usability testing</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">B. It requires functional software</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">C. It is complementary to usability testing</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">D. It can only be used once</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div>
+        <button type="button" data-toggle-answer="ex26-q1-9" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="ex26-q1-9" class="hidden-answer p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">C. It is complementary to usability testing</span></div>
         <div><strong>الشرح:</strong> في محاضرة 8 (Slides 29–30): التقييم الإرشادي بيكمّل اختبار المستخدمين وكل طريقة بتكتشف مشاكل مختلفة.</div>
         <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> A غلط (لا يستبدل User Testing)؛ B غلط (يشتغل على نماذج ورقية ومنخفضة الدقة)؛ D غلط (يُستخدم في كل دورة تكرارية).</div>
       </div>
     </div>
   
-    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+    <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="font-bold text-indigo-700">Q1.10 <span class="text-xs font-normal text-slate-500">[1 mark]</span></span>
-        <a href="lec09.html#sec-ubicomp" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">🔗 Lec 9: Ubiquitous Computing</a>
+        <a href="lec09.html#sec-ubicomp" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 hover:underline">Lec 9: Ubiquitous Computing</a>
       </div>
       <p class="en font-semibold text-sm sm:text-base">Ubiquitous computing is the method of ________________</p>
-      <ul class="grid sm:grid-cols-2 gap-1 pr-4 list-none"><li class="en text-sm">A. wireless communication and carry-around computers.</li><li class="en text-sm">B. enhancing computer use by making many computers available throughout the physical environment.</li><li class="en text-sm">C. allowing transmission of data, voice and video via a computer.</li><li class="en text-sm">D. interact with a variety of users via the internet.</li></ul>
-      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+      <div data-mcq-group data-target="ex26-q1-10" class="grid sm:grid-cols-2 gap-2"><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">A. wireless communication and carry-around computers.</button><button type="button" data-mcq-opt data-correct="true" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">B. enhancing computer use by making many computers available throughout the physical environment.</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">C. allowing transmission of data, voice and video via a computer.</button><button type="button" data-mcq-opt data-correct="false" class="en text-left text-xs sm:text-sm px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">D. interact with a variety of users via the internet.</button></div>
+      <div data-mcq-feedback class="hidden mt-2 text-xs font-bold"></div>
+      <div>
+        <button type="button" data-toggle-answer="ex26-q1-10" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">إظهار الإجابة</button>
+      </div>
+      <div id="ex26-q1-10" class="hidden-answer p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm space-y-1">
         <div><strong>الإجابة الصحيحة:</strong> <span class="en font-bold">B. enhancing computer use by making many computers available throughout the physical environment.</span></div>
         <div><strong>الشرح:</strong> تعريف حرفي من Lecture 9 Slide 20: إتاحة حواسيب كثيرة مدمجة في البيئة الفيزيائية بشكل غير مرئي للمستخدم.</div>
         <div class="text-xs text-slate-600"><strong>ليه باقي الاختيارات غلط؟</strong> A وC وD تعريفات لأنظمة اتصالات أو شبكات عادية مش Ubiquitous Computing.</div>
@@ -176,10 +222,10 @@
 
 <!-- Question 2 -->
 <section class="mb-8 space-y-4">
-  <h2 class="text-xl font-extrabold border-b pb-2">Question 2: Scenarios &amp; Short Answers (15 Marks)</h2>
+  <h2 class="text-xl font-extrabold border-b pb-2 border-slate-200">Question 2: Scenarios &amp; Short Answers (15 Marks)</h2>
 
   <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.1 [2 marks]</span><a href="lec02.html#sec-learning-principles" class="text-xs text-indigo-600 hover:underline">🔗 Lec 2: Mapping &amp; Feedback</a></div>
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.1 [2 marks]</span><a href="lec02.html#sec-learning-principles" class="text-xs text-indigo-600 hover:underline">Lec 2: Mapping &amp; Feedback</a></div>
     <p class="en text-sm">In Google Maps application, touching the screen and rotating two fingers clockwise turns the map on-screen to the right. This is an example of ............ and ............ [Complete]</p>
     <div class="p-3 rounded-lg bg-emerald-50 text-sm">
       <div class="en"><strong>Model Answer:</strong> <strong>Natural Mapping</strong> (or Direct Mapping / Direct Manipulation) and <strong>Feedback</strong> (immediate visible feedback).</div>
@@ -188,7 +234,7 @@
   </div>
 
   <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.2 [2 marks]</span><a href="lec07.html#sec-woz" class="text-xs text-indigo-600 hover:underline">🔗 Lec 7: Wizard of Oz &amp; Fidelity</a></div>
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.2 [2 marks]</span><a href="lec07.html#sec-woz" class="text-xs text-indigo-600 hover:underline">Lec 7: Wizard of Oz &amp; Fidelity</a></div>
     <p class="en text-sm">A design team is developing an intelligent voice-based hospital assistant that focuses on a small set of end-to-end user tasks to help doctors retrieve patient information and schedule appointments. What type of prototype should be used during design and state the fidelity of the prototype.</p>
     <div class="p-3 rounded-lg bg-emerald-50 text-sm space-y-1">
       <div class="en"><strong>Model Answer:</strong><br>
@@ -208,7 +254,7 @@
   </div>
 
   <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.3 [2 marks]</span><a href="lec04.html#sec-human-error" class="text-xs text-indigo-600 hover:underline">🔗 Lec 4: Human Error (Slips)</a></div>
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.3 [2 marks]</span><a href="lec04.html#sec-human-error" class="text-xs text-indigo-600 hover:underline">Lec 4: Human Error (Slips)</a></div>
     <p class="en text-sm">A user wants to increase the screen brightness on a laptop. The keyboard has two adjacent keys: one for brightness up and one for volume up, both marked with similar sun-like icons. The user presses the volume key instead, increasing the sound unexpectedly. Regarding the previous scenario, what is it called? Justify your Answer.</p>
     <div class="p-3 rounded-lg bg-emerald-50 text-sm space-y-1">
       <div class="en"><strong>Model Answer:</strong> This is called a <strong>Description Slip</strong>.<br>
@@ -218,7 +264,7 @@
   </div>
 
   <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.4 [3 marks]</span><a href="lec08.html#sec-ethics" class="text-xs text-indigo-600 hover:underline">🔗 Lec 8: Evaluation &amp; Ethics</a></div>
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.4 [3 marks]</span><a href="lec08.html#sec-ethics" class="text-xs text-indigo-600 hover:underline">Lec 8: Evaluation &amp; Ethics</a></div>
     <p class="en text-sm">A team is conducting a formative evaluation of an early prototype of a hospital information system. They decided to test the interface with computer science students. During the evaluation session, one student requests to leave the test because he feels that he is not performing well. The facilitator agrees to let him leave, which results in postponing the test. Based on the scenario: 1. Identify the mistakes that occurred during the formative evaluation. 2. Identify the correct actions taken during the evaluation.</p>
     <div class="p-3 rounded-lg bg-emerald-50 text-sm space-y-1">
       <div class="en"><strong>Model Answer:</strong><br>
@@ -238,7 +284,7 @@
   </div>
 
   <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.5 [2 marks]</span><a href="lec02.html#sec-learning-principles" class="text-xs text-indigo-600 hover:underline">🔗 Lec 2: Feedback &amp; Model State</a></div>
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.5 [2 marks]</span><a href="lec02.html#sec-learning-principles" class="text-xs text-indigo-600 hover:underline">Lec 2: Feedback &amp; Model State</a></div>
     <p class="en text-sm">A user uploads a large file to a cloud storage application. The progress bar quickly reaches 100%, but the file is actually still uploading in the background. The user assumes the upload is complete and closes the browser. Explain what is wrong in the previous scenario. What design principle(s) have been violated?</p>
     <div class="p-3 rounded-lg bg-emerald-50 text-sm space-y-1">
       <div class="en"><strong>Model Answer:</strong><br>
@@ -249,7 +295,7 @@
   </div>
 
   <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.6 [4 marks]</span><a href="lec03.html#sec-efficiency-principles" class="text-xs text-indigo-600 hover:underline">🔗 Lec 3: Efficiency Principles</a></div>
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q2.6 [4 marks]</span><a href="lec03.html#sec-efficiency-principles" class="text-xs text-indigo-600 hover:underline">Lec 3: Efficiency Principles</a></div>
     <p class="en text-sm">You are working on improving the usability of an Enterprise CRM dashboard. The dashboard requires users to click through multiple menus to find relevant customer data, track sales, or manage leads. List two ways to make the dashboard faster and easier to use. Explain why this will make the dashboard more usable.</p>
     <div class="p-3 rounded-lg bg-emerald-50 text-sm space-y-1">
       <div class="en"><strong>Model Answer (Any two well-explained principles from Lec 3):</strong><br>
@@ -262,10 +308,10 @@
 
 <!-- Question 3 -->
 <section class="mb-8 space-y-4">
-  <h2 class="text-xl font-extrabold border-b pb-2">Question 3: Concepts, True/False &amp; KLM (15 Marks)</h2>
+  <h2 class="text-xl font-extrabold border-b pb-2 border-slate-200">Question 3: Concepts, True/False &amp; KLM (15 Marks)</h2>
 
   <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q3.1 [4 marks = 2+2]</span><a href="lec02.html#sec-metaphors" class="text-xs text-indigo-600 hover:underline">🔗 Lec 2 &amp; Lec 6</a></div>
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q3.1 [4 marks = 2+2]</span><a href="lec02.html#sec-metaphors" class="text-xs text-indigo-600 hover:underline">Lec 2 &amp; Lec 6</a></div>
     <p class="en text-sm">In no more than 2 sentences, clarify each of the following concepts: i. The importance of "metaphors" in User Interface Design. ii. Simplicity.</p>
     <div class="p-3 rounded-lg bg-emerald-50 text-sm en space-y-2">
       <div><strong>i. Metaphors:</strong> Metaphors borrow familiar concepts from the real world so the interface hooks easily into users' existing mental models. This makes the system highly learnable and intuitive for beginners when an appropriate metaphor is chosen.</div>
@@ -274,7 +320,7 @@
   </div>
 
   <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q3.2 [2 marks]</span><a href="lec07.html#sec-paper" class="text-xs text-indigo-600 hover:underline">🔗 Lec 7: Paper Prototypes</a></div>
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q3.2 [2 marks]</span><a href="lec07.html#sec-paper" class="text-xs text-indigo-600 hover:underline">Lec 7: Paper Prototypes</a></div>
     <p class="en text-sm">Mention one advantage and one disadvantage with Paper Prototypes.</p>
     <div class="p-3 rounded-lg bg-emerald-50 text-sm en">
       <strong>Advantage:</strong> Very fast and inexpensive to build and modify early in design, encouraging honest feedback on concepts rather than visual polish.<br>
@@ -282,19 +328,51 @@
     </div>
   </div>
 
-  <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q3.3 [4 marks]</span><a href="lec02.html#sec-learning-principles" class="text-xs text-indigo-600 hover:underline">🔗 Lec 2: Affordances</a></div>
+  <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q3.3 [4 marks]</span><a href="lec02.html#sec-learning-principles" class="text-xs text-indigo-600 hover:underline">Lec 2: Affordances</a></div>
     <p class="en text-sm">Determine which of the following is True or False about "Affordance" in HCI:</p>
-    <div class="p-3 rounded-lg bg-emerald-50 text-sm space-y-1.5">
-      <div><span class="en font-bold">A. It refers to the possible actions that users can perform with an interface element.</span> → <strong>True</strong> (الخصائص الفعلية والمرئية التي تحدد كيف يمكن استخدام العنصر).</div>
-      <div><span class="en font-bold">B. It depends on both the user's perception and the object's properties.</span> → <strong>True</strong> (تعريف سلايد 41: Perceived and actual properties).</div>
-      <div><span class="en font-bold">C. It guarantees that users will perform the correct action.</span> → <strong>False</strong> (الإتاحة بتوضّح إزاي تتعامل مع العنصر غير لفظياً، لكنها مش ضمان 100% إن المستخدم هينفذ الصح أو يفهم المقصود).</div>
-      <div><span class="en font-bold">D. A perceived affordance always reflects a real affordance.</span> → <strong>False</strong> (في التصميم السيء بيتعارضوا، زي باب مكتوب عليه PUSH وعليه مقبض سحب، وإنما المفروض يبقوا متفقين).</div>
+    <div class="space-y-2.5">
+      
+      <div class="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+        <p class="en font-semibold text-sm">A. It refers to the possible actions that users can perform with an interface element.</p>
+        <div data-mcq-group data-target="ex26-q3-3-A" class="grid grid-cols-2 gap-2 max-w-xs"><button type="button" data-mcq-opt data-correct="true" class="en text-center text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="false" class="en text-center text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">False</button></div>
+        <div data-mcq-feedback class="hidden text-xs font-bold"></div>
+        <div id="ex26-q3-3-A" class="hidden-answer p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs sm:text-sm">
+          <strong>True:</strong> الخصائص الفعلية والمرئية التي تحدد كيف يمكن استخدام العنصر.
+        </div>
+      </div>
+      
+      <div class="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+        <p class="en font-semibold text-sm">B. It depends on both the user&#x27;s perception and the object&#x27;s properties.</p>
+        <div data-mcq-group data-target="ex26-q3-3-B" class="grid grid-cols-2 gap-2 max-w-xs"><button type="button" data-mcq-opt data-correct="true" class="en text-center text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="false" class="en text-center text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">False</button></div>
+        <div data-mcq-feedback class="hidden text-xs font-bold"></div>
+        <div id="ex26-q3-3-B" class="hidden-answer p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs sm:text-sm">
+          <strong>True:</strong> تعريف سلايد 41: Perceived and actual properties.
+        </div>
+      </div>
+      
+      <div class="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+        <p class="en font-semibold text-sm">C. It guarantees that users will perform the correct action.</p>
+        <div data-mcq-group data-target="ex26-q3-3-C" class="grid grid-cols-2 gap-2 max-w-xs"><button type="button" data-mcq-opt data-correct="false" class="en text-center text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="true" class="en text-center text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">False</button></div>
+        <div data-mcq-feedback class="hidden text-xs font-bold"></div>
+        <div id="ex26-q3-3-C" class="hidden-answer p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs sm:text-sm">
+          <strong>False:</strong> الإتاحة بتوضّح إزاي تتعامل مع العنصر غير لفظياً، لكنها مش ضمان إن المستخدم هينفذ الصح.
+        </div>
+      </div>
+      
+      <div class="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+        <p class="en font-semibold text-sm">D. A perceived affordance always reflects a real affordance.</p>
+        <div data-mcq-group data-target="ex26-q3-3-D" class="grid grid-cols-2 gap-2 max-w-xs"><button type="button" data-mcq-opt data-correct="false" class="en text-center text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">True</button><button type="button" data-mcq-opt data-correct="true" class="en text-center text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50 transition-colors cursor-pointer">False</button></div>
+        <div data-mcq-feedback class="hidden text-xs font-bold"></div>
+        <div id="ex26-q3-3-D" class="hidden-answer p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs sm:text-sm">
+          <strong>False:</strong> في التصميم السيء بيتعارضوا، زي باب مكتوب عليه PUSH وعليه مقبض سحب.
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q3.4 KLM Calculation [5 marks]</span><a href="lec03.html#sec-klm" class="text-xs text-indigo-600 hover:underline">🔗 Lec 3: KLM</a></div>
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q3.4 KLM Calculation [5 marks]</span><a href="lec03.html#sec-klm" class="text-xs text-indigo-600 hover:underline">Lec 3: KLM</a></div>
     <p class="en text-sm">Rename a file on desktop: (i) You are now on the desktop; file icon is visible. (ii) Point to the file and press 'F2' from keyboard. (iii) Type the new name "Report", and press Enter. Hand starts and ends on mouse. (K=0.28s, B=0.1s, P=1.1s, H=0.4s, M=1.2s)</p>
     <div class="p-3 rounded-lg bg-emerald-50 text-sm space-y-2">
       <div class="en">
@@ -306,7 +384,7 @@
           <li><strong>H</strong> (0.4s) — Home hand from mouse to keyboard</li>
           <li><strong>M</strong> (1.2s) — Mentally prepare for F2 + typing the name "Report"</li>
           <li><strong>K</strong> (0.28s) — Press <code>F2</code></li>
-          <li><strong>6K</strong> (6 &times; 0.28 = 1.68s) — Type <code>Report</code> (6 characters; note: if Shift for capital R is counted separately as in Lec 3 Slide 42, add +1K = 0.28s)</li>
+          <li><strong>6K</strong> (6 &times; 0.28 = 1.68s) — Type <code>Report</code> (6 characters; if Shift for capital R is counted separately as in Lec 3 Slide 42, add +1K = 0.28s)</li>
           <li><strong>K</strong> (0.28s) — Press <code>Enter</code></li>
           <li><strong>H</strong> (0.4s) — Home hand back to mouse (since hand ends on mouse)</li>
         </ol>
@@ -315,9 +393,9 @@
       <div class="text-xs text-slate-700">
         <strong>ملاحظات دقيقة للمراجعة:</strong>
         <ul class="list-disc pr-5 mt-1">
-          <li>هذا الناتج (<span class="en font-bold">6.74 sec</span>) يطابق تماماً الناتج المكتوب في ورقة الامتحان!</li>
-          <li>لو اعتبرنا أن كلمة <code>Report</code> بها <code>Shift+R</code> كضغطة إضافية (مثل <code>K[shift]</code> في سلايد 42)، يصبح عدد <code>K</code> = 9، والوقت <code>7.02 sec</code> (ولو أضفنا <code>M</code> منفصلة قبل كتابة <code>Report</code> يكون الناتج <code>+1.2s</code>).</li>
-          <li>لو التزمنا حرفياً بكلمة "point to the file" بدون ضغطة اختيار <code>BB</code>، يقل <code>0.2s</code> ليصبح <code>6.54 sec</code> — لكن عملياً في Windows لا يعمل <code>F2</code> قبل تحديد الملف بـ <code>BB</code>، لذا اكتب خطواتك بوضوح تام في الجدول ليأخذ المصحح بها كاملة!</li>
+          <li>هذا الناتج (<span class="en font-bold">6.74 sec</span>) يطابق الناتج المكتوب في ورقة الامتحان.</li>
+          <li>لو احتسبت <code>Shift+R</code> كضغطة إضافية يصبح عدد <code>K</code> = 9 والوقت <code>7.02 sec</code> (ولو أضفت <code>M</code> منفصلة قبل كتابة <code>Report</code> يضاف <code>1.2s</code>).</li>
+          <li>لو التزمنا حرفياً بكلمة "point to the file" بدون كليك <code>BB</code> يصبح <code>6.54 sec</code> — لكن عملياً في Windows لا يعمل <code>F2</code> قبل تحديد الملف بـ <code>BB</code>.</li>
         </ul>
       </div>
     </div>
@@ -328,7 +406,7 @@
 <section class="mb-8 space-y-4">
   <h2 class="text-xl font-extrabold border-b pb-2 border-slate-200">Question 4: UI Critique (Q4.1 — 2 Marks)</h2>
   <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
-    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q4.1 [2 marks]</span><a href="lec03.html#sec-efficiency-principles" class="text-xs text-indigo-600 hover:underline">🔗 Lec 3: Efficiency Principles</a></div>
+    <div class="flex justify-between items-center"><span class="font-bold text-indigo-700">Q4.1 [2 marks]</span><a href="lec03.html#sec-efficiency-principles" class="text-xs text-indigo-600 hover:underline">Lec 3: Efficiency Principles</a></div>
     <p class="en text-sm">Microsoft Teams shows a tip popup on the top right: "Resize your side panes for a customised view — Adjust the width of the left and right panes by dragging the dividers. To return to the default width, double-click the divider." The message also contains a simple animation on how to resize the screen. Mention two <strong>efficiency</strong> principles which are applied here.</p>
     
     <figure class="my-4 bg-white border border-slate-200 rounded-xl p-3">
@@ -343,7 +421,7 @@
       <div class="en"><strong>Model Answer:</strong><br>
       1. <strong>Anticipation:</strong> The interface anticipates the user's need for multitasking across different screen sizes and proactively puts the resizing tip and visual animation within immediate reach.<br>
       2. <strong>Shortcuts / Accelerators (and Defaults):</strong> It explicitly provides and teaches a fast shortcut — <em>"double-click the divider to return to the default width"</em> — saving steps and pointing effort compared to manual dragging back.</div>
-      <div><strong>التفسير:</strong> السؤال طالب مبادئ <strong>Efficiency</strong> تحديداً (من محاضرة 3)؛ عشان كده إجابة الطالب المكتوبة في الورقة (<em>User control / Simplicity</em>) مبادئ عامة من محاضرات تانية ومش أدق حاجة لـ Efficiency، الأدق هما <span class="en font-bold">Anticipation</span> و<span class="en font-bold">Shortcuts &amp; Defaults</span>!</div>
+      <div><strong>التفسير:</strong> السؤال طالب مبادئ <strong>Efficiency</strong> تحديداً (من محاضرة 3)؛ الأدق هما <span class="en font-bold">Anticipation</span> و<span class="en font-bold">Shortcuts &amp; Defaults</span>.</div>
     </div>
   </div>
 </section>
